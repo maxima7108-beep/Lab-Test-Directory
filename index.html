@@ -1013,7 +1013,6 @@ aside{max-height:88dvh}
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" autocomplete="off" spellcheck="false" data-ph="ph" aria-label="search">
       <button class="clr" id="clr" type="button" aria-label="clear">×</button>
-      <button class="mic" id="mic" type="button" aria-label="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <div class="sugg" id="sugg" role="listbox"></div>
     </div>
     <div class="nums" id="nums"></div>
@@ -1432,65 +1431,8 @@ function waEdit(){if(!S.admin)return;let W=JSON.parse(JSON.stringify(CFG.wa||[])
  $("wrows").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){W.splice(+b.dataset.rm,1);draw()}});
  $("waAdd").onclick=()=>{W.push({ar:"",en:"",num:"",note:"",noteEn:""});draw()};
  $("waf2").onsubmit=e=>{e.preventDefault();CFG=Object.assign({},CFG,{wa:W.filter(c=>c.ar.trim()||c.num.trim()).map(c=>({ar:c.ar.trim(),en:(c.en||"").trim(),num:normNum(c.num),note:(c.note||"").trim(),noteEn:(c.noteEn||"").trim()}))});saveDraft();hideM();toast(T("waSaved"))}})}
-/* voice search v4: graceful stop, state machine, safe restart (iOS) */
-{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("mic");mic.classList.add("ok");
- let rec=null,st="idle",tmr=null,wd=null,cw=null,alts=[],live="",sess=0,pending=false,fails=0,vl="en-US";try{vl=localStorage.getItem("labvl")||"en-US"}catch(e){}
- const EN={a:["a","ay","eh","hey"],b:["b","bee","be"],c:["c","see","sea","cee","si"],d:["d","dee","de"],e:["e","ee"],f:["f","ef","eff"],g:["g","gee","ji"],h:["h","aitch","age","edge"],i:["i","eye","aye"],j:["j","jay"],k:["k","kay"],l:["l","el","ell"],m:["m","em"],n:["n","en"],o:["o","oh"],p:["p","pee","pea"],q:["q","cue","queue"],r:["r","are","ar"],s:["s","ess","es"],t:["t","tee","tea"],u:["u","you","yu"],v:["v","vee"],w:["w"],x:["x","ex"],y:["y","why","wye"],z:["z","zee","zed"]};
- const AR={a:["اي","ايه","إي","أي","إيه"],b:["بي"],c:["سي"],d:["دي"],f:["اف","إف","أف"],g:["جي"],h:["اتش","إتش","اش","ايتش"],j:["جاي","جيه"],k:["كي","كيه"],l:["ال","إل","ايل"],m:["ام","إم","ايم"],n:["ان","إن","اين"],o:["او","أو"],q:["كيو"],r:["ار","آر","أر"],s:["اس","إس","ايس"],t:["تي"],u:["يو"],v:["في","ڤي"],w:["دبليو"],x:["اكس","إكس"],y:["واي"],z:["زد","زي"]};
- const LM={};for(const M of [EN,AR])for(const k in M)for(const w of M[k])if(!(w in LM))LM[w]=k;
- function spell(tx){tx=(tx||"").replace(/double\s+(u|you)/gi,"w").replace(/[.,،؟?!]/g," ").replace(/-/g," ").trim();if(!tx)return"";
-  const tk=tx.split(/\s+/),out=[];let run=[];
-  const isL=w=>/^[a-z0-9]$/i.test(w)||/^\d+$/.test(w)||LM[w.toLowerCase()]!==undefined;
-  const asL=w=>/^\d+$/.test(w)?w:(/^[a-z]$/i.test(w)?w.toLowerCase():(LM[w.toLowerCase()]||w));
-  const flush=()=>{if(run.length>=2&&run.some(w=>!/^\d+$/.test(w)))out.push(run.map(asL).join(""));else out.push(...run);run=[]};
-  for(const w of tk){if(isL(w))run.push(w);else{flush();out.push(w)}}flush();return out.join(" ").replace(/\s+/g," ").trim()}
- const hits=q=>{const toks=norm(q).split(" ").filter(Boolean);return D.filter(t=>toks.every(k=>t.hay.includes(k))).length};
- function best(){const c=[...new Set(alts.map(spell).filter(Boolean))];if(!c.length)return live;let b=c[0],bn=-1;for(const q of c){const n=hits(q);if(n>0&&(bn<=0||n<bn)){b=q;bn=n}}
-  if(bn<=0){const nos=c[0].replace(/\s+/g,"");if(nos!==c[0]&&hits(nos)>0)return nos}return b}
- const box=document.createElement("div");box.className="vbox";box.id="vbox";$("big").appendChild(box);
- function vui(state,msg){box.className="vbox on "+state;
-  box.innerHTML=state==="listen"?`<div class="vtop"><span class="vw"><i></i><i></i><i></i><i></i><i></i></span><b>${msg==="wait"?"Starting…":"Listening…"}</b><span class="vl"><button type="button" data-vl="en-US" class="${vl==="en-US"?"on":""}">EN</button><button type="button" data-vl="ar-SA" class="${vl==="ar-SA"?"on":""}">ع</button></span><button type="button" class="vx">Stop</button></div><div class="vtx" id="vtx">${msg&&msg!=="wait"?msg:"Say the test name — or spell it, e.g. “T S H”, “C B C”"}</div>`
-  :`<div class="vtop"><span class="ve">!</span><b>${msg}</b><button type="button" class="vx">OK</button></div>`;
-  box.querySelectorAll("[data-vl]").forEach(b=>b.onclick=e=>{e.stopPropagation();vl=b.dataset.vl;try{localStorage.setItem("labvl",vl)}catch(z){}box.querySelectorAll("[data-vl]").forEach(x=>x.classList.toggle("on",x===b));pending=true;close(false)});
-  box.querySelector(".vx").onclick=e=>{e.stopPropagation();if(st==="listening"||st==="starting")finish();else vhide()}}
- function vhide(){box.className="vbox"}
- function clr(){clearTimeout(tmr);clearTimeout(wd)}
- /* end the current session gracefully: stop() (never abort) and wait for onend */
- function close(){clr();mic.classList.remove("rec");const r=rec;if(!r){st="idle";return}
-  st="closing";try{r.stop()}catch(z){}
-  clearTimeout(cw);cw=setTimeout(()=>{if(rec===r&&st==="closing"){try{r.abort()}catch(z){}ended(r)}},1500)}
- function ended(r){if(r!==rec)return;clearTimeout(cw);rec=null;st="idle";mic.classList.remove("rec");if(pending){pending=false;start()}}
- function fail(m){fails++;close();vui("err",fails>=2?m+" Tip: tap the search box and use the 🎤 key on your keyboard.":m)}
- function finish(){if(st!=="listening"&&st!=="starting")return;const q=best().trim();close();
-  if(!q){vui("err","Didn’t catch that — tap the mic and try again.");return}
-  fails=0;vhide();hideKb&&hideKb();S.q="";setQ(q,"voice");setTimeout(()=>{const r=list();if(r.length===1)open(r[0].id);else goRes()},180)}
- function start(){
-  if(!SR){vui("err","Voice search isn’t supported in this browser. Use Chrome on Android or Safari on iPhone.");return}
-  if(!window.isSecureContext){vui("err","Voice search needs the site to open over https:// (e.g. the GitHub Pages link).");return}
-  if(st==="closing"){pending=true;vui("listen","wait");return}
-  if(st!=="idle")return;
-  let r;try{r=new SR()}catch(z){fail("Voice search isn’t available here.");return}
-  rec=r;const my=++sess;alts=[];live="";st="starting";vui("listen","wait");
-  r.lang=vl;r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
-  const me=()=>my===sess&&rec===r;
-  r.onstart=()=>{if(!me())return;clearTimeout(wd);st="listening";mic.classList.add("rec");vui("listen");wd=setTimeout(()=>{if(me()&&!live)finish()},7000)};
-  r.onaudiostart=()=>{if(me()&&st==="starting")r.onstart()};
-  r.onresult=e=>{if(!me())return;if(st==="starting")r.onstart();let s="";const a=[];for(let i=0;i<e.results.length;i++){s+=e.results[i][0].transcript+" "}
-   const last=e.results[e.results.length-1];for(let j=0;j<(last.length||1);j++)if(last[j])a.push(e.results.length>1?[...e.results].slice(0,-1).map(x=>x[0].transcript).join(" ")+" "+last[j].transcript:last[j].transcript);
-   alts=a.length?a:[s];live=spell(s);const v=$("vtx");if(v)v.textContent=live||"…";$("q").value=live;$("big").classList.toggle("has",!!live);
-   clearTimeout(tmr);tmr=setTimeout(()=>{if(me())finish()},last.isFinal?250:900)};
-  r.onspeechend=()=>{if(!me())return;clearTimeout(tmr);tmr=setTimeout(()=>{if(me())finish()},300)};
-  r.onerror=e=>{if(rec!==r)return;if(e.error==="aborted")return;
-   if(st==="closing")return;
-   const m={"not-allowed":"Microphone permission is blocked. Allow the microphone for this site in your browser settings, then try again.","service-not-allowed":"Voice search is blocked on this device/browser. Open the site in Chrome or Safari and allow the microphone.","audio-capture":"The microphone is busy or not found. Close other apps using it, then tap again.","network":"Voice search needs an internet connection."}[e.error];
-   if(m)fail(m);else if(e.error==="no-speech"){if(!live)fail("Didn’t hear anything — tap the mic and speak clearly.");else finish()}};
-  r.onend=()=>{if(rec!==r)return;if(st==="listening"||st==="starting"){if(live)finish();else if(st==="starting"){fail("The microphone didn’t start. Tap the mic again.")}else{close();vui("err","Didn’t catch that — tap the mic and try again.")}}ended(r)};
-  wd=setTimeout(()=>{if(me()&&st==="starting")fail("The microphone didn’t start. Tap the mic again.")},4000);
-  try{r.start()}catch(z){rec=null;st="idle";if(z&&z.name==="InvalidStateError"){fail("The microphone was still busy. Tap the mic again.")}else fail("Couldn’t start the microphone. Tap again.")}}
- mic.onclick=e=>{e.preventDefault();if(st==="listening"||st==="starting"){finish();return}vhide();start()};
- document.addEventListener("visibilitychange",()=>{if(document.hidden&&rec){pending=false;close()}})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261204005256";
+const BUILD="20261204010303";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
