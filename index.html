@@ -1190,7 +1190,7 @@ aside{max-height:88dvh}
 <footer class="credits">
   <div class="cline"><i></i></div>
   <div class="cred2 cc"><div class="cr" style="--d:0s"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg><small>Laboratory Director</small><b>Bader Al-Anazi</b><i class="ul"></i></div><span class="sep"></span><div class="cr" style="--d:0.15s"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6L4 18a3 3 0 0 0 3 4h10a3 3 0 0 0 3-4l-5-9V3M8 3h8M6.5 15h11"/></svg><small>Head of Laboratory Technicians</small><b>Zakaria Al-Dhahiri</b><i class="ul"></i></div><span class="sep"></span><div class="cr" style="--d:0.3s"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><small>Prepared by</small><b>Ahmad Albloshi</b><i class="ul"></i></div></div>
-  <div class="vrow"><span class="ver"><i></i>Version 2.0.0</span><span>Build 20261204004133</span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 2.1.0</span><span>Build <span id="bnum">20261208190054</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy">© 2026 Laboratory Department — Maternity &amp; Children's Hospital, King Salman Medical City · Hospital photo: Saudi Press Agency (SPA)</div>
 </footer>
 
@@ -1688,7 +1688,7 @@ function shAll(){["tgrid","pnls","tiles"].forEach(id=>shUpd($(id)))}
 addEventListener("resize",()=>requestAnimationFrame(shAll),{passive:true});
 setTimeout(shAll,300);setTimeout(shAll,2100);
 /* auto-update: reload when a newer build is online */
-const BUILD="20261208183251";
+const BUILD="20261208190054";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
