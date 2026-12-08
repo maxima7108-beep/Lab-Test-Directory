@@ -1107,6 +1107,23 @@ aside{max-height:88dvh}
 .nfoot button{flex:1}
 .nfoot .nclr{flex:none;padding:0 16px;background:#ffe9ec;color:#c4173a}
 .nclr svg{width:15px;height:15px;vertical-align:-2px;margin-inline-end:4px}
+
+/* ===== v29: publish connect ===== */
+.csteps{margin:6px 0 12px;padding-inline-start:20px;text-align:start;font:500 13.5px/1.6 var(--lat);color:#33506b}
+.csteps b{color:#0b2a4a}
+.cwarn{background:#fff4e0;color:#8a4b00;border-radius:12px;padding:8px 12px;font:600 13px/1.5 var(--lat)!important}
+.cadv{margin:10px 0 4px;text-align:start;font:600 13px var(--lat);color:#5b7690}
+.cadv summary{cursor:pointer}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cgrid label{display:flex;flex-direction:column;gap:4px;font:700 11.5px var(--lat)}
+.cgrid input{width:100%;box-sizing:border-box}
+#cE{color:#c4173a;font:600 13px/1.5 var(--lat);margin:6px 0;text-align:start}#cE:empty{display:none}
+.abar .pub[data-st=ok]{background:linear-gradient(90deg,#2bd48a,#14b8c4)}
+.abar .pub[data-st=busy]{background:linear-gradient(90deg,#38bdf8,#6b55ff)}
+.abar .pub[data-st=dirty]{background:linear-gradient(90deg,#ffb020,#ff6a3d)}
+.abar .pub[data-st=err]{background:linear-gradient(90deg,#ff4d6d,#b0123a)}
+.abar .pub[data-st=off]{background:linear-gradient(90deg,#57606a,#24292f)}
+@media(max-width:760px){.abar .pub span{display:inline!important;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -1426,10 +1443,10 @@ let CFG={"wa":[{"ar":"مختبر مستشفى النساء والولادة وا
 const snap=()=>JSON.stringify({cfg:CFG,tests:strip(D)});
 function setData(x){const arr=Array.isArray(x)?x:(x&&x.tests)||[];if(x&&!Array.isArray(x)&&x.cfg)CFG=x.cfg;D.length=0;arr.forEach(r=>D.push(prep(r)))}
 function hsh(s){let h=5381;s=s||"";for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h}
-function saveDraft(){ls.set("labdraft",{base:hsh(PUB),cfg:CFG,tests:strip(D)});dirtyUI()}
+function saveDraft(){ls.set("labdraft",{base:hsh(PUB),cfg:CFG,tests:strip(D)});dirtyUI();try{schedPub()}catch(e){}}
 function dirtyUI(){const d=PUB!==null&&snap()!==PUB;$("dirty").textContent=d?"●":""}
 function today(){const d=new Date(),z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`}
-function admUI(){try{nBadge()}catch(e){}$("adm").classList.toggle("on",!!S.admin);$("abar").classList.toggle("on",!!S.admin);dirtyUI()}
+function admUI(){try{nBadge();pstatAuto()}catch(e){}$("adm").classList.toggle("on",!!S.admin);$("abar").classList.toggle("on",!!S.admin);dirtyUI()}
 /* modal */
 function showM(html,onReady){$("box").innerHTML=html;$("mdl").classList.add("on");if(onReady)onReady($("box"))}
 function hideM(){$("mdl").classList.remove("on")}
@@ -1446,7 +1463,7 @@ function login(){if(S.admin){$("aMore").click();return}
  <div class="row"><button class="bt2" type="button" id="mN">${T("cancel")}</button><button class="bt1" type="submit">${T("enter")}</button></div></form>`,b=>{
  setTimeout(()=>$("pw").focus(),80);$("mN").onclick=hideM;
  $("lf").onsubmit=async e=>{e.preventDefault();const h=await sha($("pw").value.trim());
-  if(h===PWH){S.admin=true;try{sessionStorage.setItem("labadm","1")}catch(x){}hideM();applyDraftAfterLogin();admUI();render();toast(T("welcome"))}
+  if(h===PWH){S.admin=true;try{sessionStorage.setItem("labadm","1")}catch(x){}hideM();applyDraftAfterLogin();admUI();render();setTimeout(()=>{pstatAuto();const c=guessCfg();if(!ghOk(c))connectGH(true);else if(snap()!==PUB)publish(true)},400);toast(T("welcome"))}
   else{$("pe").textContent=T("badPw");b.classList.remove("shake");b.offsetWidth;b.classList.add("shake");$("pw").select()}}})}
 function logout(){S.admin=false;try{sessionStorage.removeItem("labadm")}catch(e){}admUI();close();render();toast(T("bye"))}
 /* editor */
@@ -1518,30 +1535,62 @@ $("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRea
 function guessCfg(){const c=ls.get("labgh",{});if(!c.owner&&/github\.io$/.test(location.hostname))c.owner=location.hostname.split(".")[0];
  if(!c.repo&&/github\.io$/.test(location.hostname)){const s=location.pathname.split("/").filter(Boolean)[0];if(s&&!s.includes("."))c.repo=s}
  return Object.assign({owner:"maxima7108-beep",repo:"",branch:"main",path:"data.json",token:""},c)}
-function settings(){const c=guessCfg();
- showM(`<h3>${T("setT")}</h3><p>${T("setP")}</p><form class="fm" id="sf" style="grid-template-columns:minmax(0,1fr)">
- <div><label>${T("gOwner")}</label><input id="gO" class="lt2" value="${esc(c.owner)}"></div>
- <div><label>${T("gRepo")}</label><input id="gR" class="lt2" value="${esc(c.repo)}"></div>
- <div><label>${T("gBranch")}</label><input id="gB" class="lt2" value="${esc(c.branch)}"></div>
- <div><label>${T("gPath")}</label><input id="gP" class="lt2" value="${esc(c.path)}"></div>
- <div><label>${T("gTok")}</label><input id="gT" class="lt2" type="password" value="${esc(c.token)}" placeholder="github_pat_…"></div>
- <div class="row"><button class="bt2" type="button" id="mN">${T("cancel")}</button><button class="bt1" type="submit">${T("sv")}</button></div></form>`,()=>{
- $("mN").onclick=hideM;$("sf").onsubmit=e=>{e.preventDefault();ls.set("labgh",{owner:$("gO").value.trim(),repo:$("gR").value.trim(),branch:$("gB").value.trim()||"main",path:$("gP").value.trim()||"data.json",token:$("gT").value.trim()});hideM();toast(T("svd"))}})}
-async function publish(){const c=guessCfg();if(!c.owner||!c.repo||!c.token){toast(T("noCfg"));settings();return}
- const body=snap();if(body===PUB){toast(T("nothing"));return}
- const btn=$("aPub");btn.disabled=true;toast(T("pubing"));
- try{const api=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${c.path.split("/").map(encodeURIComponent).join("/")}`;
-  const H={Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"};
-  let sha;const g=await fetch(api+"?ref="+encodeURIComponent(c.branch),{headers:H,cache:"no-store"});if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error("HTTP "+g.status);
-  const bytes=new TextEncoder().encode(body);let bin="";for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
-  const r=await fetch(api,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify({message:"Update lab test directory — "+today(),content:btoa(bin),branch:c.branch,sha})});
-  if(!r.ok){let m="HTTP "+r.status;try{m+=" — "+(await r.json()).message}catch(z){}throw new Error(m)}
-  PUB=body;ls.del("labdraft");ls.set("labpubat",today());dirtyUI();toast(T("pubOk"))}
- catch(e){toast(T("pubErr")+(e.message||e))}finally{btn.disabled=false}}
+/* ===== v29: one-tap / automatic publishing ===== */
+const ghOk=c=>!!(c&&c.owner&&c.repo&&c.token);
+function pstat(s,msg){const b=$("aPub");if(!b)return;b.dataset.st=s;const L={idle:"Publish",dirty:"Publish now",busy:"Publishing…",ok:"Live ✓",err:"Retry publish",off:"Connect & publish"};const sp=b.querySelector("span");if(sp)sp.textContent=L[s]||"Publish";if(msg)b.title=msg}
+function pstatAuto(){const c=guessCfg();if(!ghOk(c)){pstat("off");return}pstat(PUB!==null&&snap()!==PUB?"dirty":"ok")}
+let pubT=null,pubBusy=false,pubAgain=false;
+function schedPub(){if(!S.admin)return;const c=guessCfg();if(!ghOk(c)){pstat("off");return}pstat("dirty");clearTimeout(pubT);pubT=setTimeout(()=>publish(true),1200)}
+async function ghPut(c,body){const api=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${c.path.split("/").map(encodeURIComponent).join("/")}`;
+ const H={Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"};
+ const bytes=new TextEncoder().encode(body);let bin="";for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));const content=btoa(bin);
+ for(let tryN=0;tryN<3;tryN++){let sha;const g=await fetch(api+"?ref="+encodeURIComponent(c.branch)+"&t="+Date.now(),{headers:H,cache:"no-store"});
+  if(g.ok)sha=(await g.json()).sha;else if(g.status===401)throw new Error("The access key is wrong or expired — reconnect publishing");else if(g.status!==404)throw new Error("HTTP "+g.status);
+  const r=await fetch(api,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify({message:"Update lab test directory — "+today(),content,branch:c.branch,sha})});
+  if(r.ok)return;if((r.status===409||r.status===422)&&tryN<2){await new Promise(z=>setTimeout(z,700));continue}
+  let m="HTTP "+r.status;try{m+=" — "+(await r.json()).message}catch(z){}if(r.status===403||r.status===404)m="This key can’t write to the repository — create it with Contents: Read and write ("+m+")";throw new Error(m)}}
+async function publish(auto){const c=guessCfg();if(!ghOk(c)){if(auto!==true)connectGH(true);else pstat("off");return}
+ if(pubBusy){pubAgain=true;return}
+ const body=snap();if(body===PUB){pstat("ok");if(auto!==true)toast("Everything is already live ✓");return}
+ pubBusy=true;pstat("busy");if(auto!==true)toast(T("pubing"));
+ try{await ghPut(c,body);PUB=body;ls.del("labdraft");ls.set("labpubat",today());dirtyUI();pstat("ok");toast("Published for everyone ✓")}
+ catch(e){pstat("err",String(e.message||e));toast(T("pubErr")+(e.message||e))}
+ finally{pubBusy=false;if(pubAgain){pubAgain=false;if(snap()!==PUB)publish(true)}}}
+/* one-time connection: only the access key is needed on the GitHub site */
+function connectGH(thenPub){const c=guessCfg(),onGH=/github\.io$/.test(location.hostname);
+ showM(`<div class="lk" style="background:linear-gradient(135deg,#24292f,#57606a)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></div>
+ <h3>Connect publishing (one time)</h3><p>After this, every change you make in admin mode — tests, notices, deletions — goes live for everyone automatically.</p>
+ ${onGH?"":`<p class="cwarn">Open the tool from your GitHub site link to publish. Publishing doesn’t work inside other viewers.</p>`}
+ <ol class="csteps"><li>Tap <b>Create access key</b> (opens GitHub).</li><li>Repository access → <b>Only select repositories</b> → choose <b>${esc(c.repo||"your repo")}</b>.</li><li>Permissions → <b>Contents</b> → <b>Read and write</b>, then <b>Generate token</b> and copy it.</li><li>Paste it below and tap <b>Connect</b>.</li></ol>
+ <button type="button" class="bt2" id="cTok" style="width:100%;margin-bottom:10px">↗ Create access key on GitHub</button>
+ <input id="gT" class="lt2" type="password" placeholder="Paste the key (github_pat_…)" value="${esc(c.token)}" autocomplete="off" style="width:100%;box-sizing:border-box">
+ <details class="cadv" ${c.repo?"":"open"}><summary>Repository details</summary><div class="cgrid"><label>Owner<input id="gO" class="lt2" value="${esc(c.owner)}"></label><label>Repository<input id="gR" class="lt2" value="${esc(c.repo)}"></label><label>Branch<input id="gB" class="lt2" value="${esc(c.branch)}"></label><label>File<input id="gP" class="lt2" value="${esc(c.path)}"></label></div></details>
+ <div class="err" id="cE"></div>
+ <div class="row"><button class="bt2" type="button" id="mN">${T("cancel")}</button><button class="bt1" type="button" id="cGo">Connect</button></div>`,()=>{
+ $("mN").onclick=hideM;
+ $("cTok").onclick=()=>{const a=document.createElement("a");a.href="https://github.com/settings/personal-access-tokens/new";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
+ $("cGo").onclick=async()=>{const n={owner:$("gO").value.trim(),repo:$("gR").value.trim(),branch:$("gB").value.trim()||"main",path:$("gP").value.trim()||"data.json",token:$("gT").value.trim()};
+  const E=$("cE");if(!n.token){E.textContent="Paste the access key first.";return}if(!n.owner||!n.repo){E.textContent="Fill in the owner and repository.";$("gO").closest("details").open=true;return}
+  const b=$("cGo");b.disabled=true;b.textContent="Checking…";E.textContent="";
+  try{const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(n.owner)}/${encodeURIComponent(n.repo)}`,{headers:{Authorization:"Bearer "+n.token,Accept:"application/vnd.github+json"},cache:"no-store"});
+   if(r.status===401)throw new Error("The key isn’t valid. Copy it again from GitHub.");if(r.status===404)throw new Error("Repository not found, or the key doesn’t include it.");if(!r.ok)throw new Error("GitHub answered HTTP "+r.status);
+   const j=await r.json();if(j.permissions&&j.permissions.push===false)throw new Error("This key is read-only. Give it Contents: Read and write.");
+   ls.set("labgh",n);hideM();toast("Publishing connected ✓");pstatAuto();if(thenPub!==false&&snap()!==PUB)publish(true)}
+  catch(e){E.textContent=(e&&e.message)||"Couldn’t reach GitHub. Open the tool from your GitHub site link and try again.";b.disabled=false;b.textContent="Connect"}}})}
+function settings(){connectGH(false)}
+/* everyone: pick up new data/notices when the app comes back to the screen, and every few minutes */
+let lastFetch=Date.now(),lastTxt="";
+async function refreshData(force){if(!/^https?:$/.test(location.protocol))return;if(!force&&Date.now()-lastFetch<15000)return;lastFetch=Date.now();
+ if(S.admin&&PUB!==null&&snap()!==PUB)return;
+ try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const tx=await r.text();if(tx===lastTxt)return;lastTxt=tx;const a=JSON.parse(tx);
+  if(!((Array.isArray(a)&&a.length)||(a&&Array.isArray(a.tests))))return;const before=snap();setData(a);const now=snap();PUB=now;if(now!==before){render();nBadge();if(!$("ntc").classList.contains("on")&&nUnseen().length)nPopup()}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshData()});
+addEventListener("focus",()=>refreshData());addEventListener("pageshow",e=>{if(e.persisted)refreshData(true)});
+setInterval(()=>{if(!document.hidden)refreshData(true)},180000);
 $("adm").onclick=login;$("aOut").onclick=logout;$("aMore").onclick=tools;$("aAdd").onclick=()=>edit(null);$("aPub").onclick=publish;
 /* load published data.json (when hosted) + local draft */
 (async()=>{await Promise.resolve();PUB=snap();
- if(/^https?:$/.test(location.protocol)){try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});if(r.ok){const a=await r.json();if((Array.isArray(a)&&a.length)||(a&&Array.isArray(a.tests))){setData(a);PUB=snap()}}}catch(e){}}
+ if(/^https?:$/.test(location.protocol)){try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});if(r.ok){const tx0=await r.text();lastTxt=tx0;const a=JSON.parse(tx0);if((Array.isArray(a)&&a.length)||(a&&Array.isArray(a.tests))){setData(a);PUB=snap()}}}catch(e){}}
  const dft=ls.get("labdraft",null);if(dft&&!Array.isArray(dft)&&Array.isArray(dft.tests)&&S.admin&&dft.base===hsh(PUB)){setData(dft);if(snap()===PUB)ls.del("labdraft")}else if(dft&&dft.base!==hsh(PUB)&&!S.admin){/* keep the draft; it is applied after admin login */}
  render();dirtyUI();ntInit();const m=location.hash.match(/^#t(\d+)$/);if(m)open(+m[1],false)})();
 
@@ -1576,7 +1625,7 @@ function nCenter(form){const s=nSeen(),all=(S.admin?nAll().filter(nVis):nActive(
  const items=L.map(n=>{const k=NKL[n.k]?n.k:"info";return `<div class="nit ${k}${nLive(n)?"":" off"}">${n.t?`<h4>${nTab==="new"?"<i></i>":""}${esc(n.t)}</h4>`:""}<p>${esc(n.m)}</p><div class="nm"><span>${NKL[k]}</span>${nFmt(n.at)}${n.exp?` · until ${esc(n.exp)}`:""}${nLive(n)?"":" · expired"}</div>${nTab==="new"?`<button type="button" class="nrd" data-rd="${esc(n.id)}">✓ Mark as read</button>`:""}${S.admin?`<button type="button" class="ndel" data-del="${esc(n.id)}" aria-label="Delete">${DEL}</button>`:""}</div>`}).join("");
  let K="info";
  $("ntc").innerHTML=`<div class="npan" role="dialog" aria-modal="true"><div class="nph">${NBELL}<b>Notifications</b>${S.admin&&!form?`<button type="button" class="nadd" id="nAdd">+ New</button>`:""}<button type="button" id="nX" aria-label="Close">✕</button></div>
- ${form?`<form class="nform" id="nF"><label>Title <em>(optional)</em></label><input id="nT" maxlength="90" placeholder="e.g. Analyzer maintenance"><label>Message</label><textarea id="nM" maxlength="600" placeholder="Write the notice everyone will see…"></textarea><label>Type <em>(optional)</em></label><div class="nkinds"><button type="button" data-k="info" class="on">Notice</button><button type="button" data-k="important">Important</button><button type="button" data-k="urgent">Urgent</button></div><label>Show until <em>(optional)</em></label><input id="nE" type="date" min="${nToday()}"><div class="err" id="nErr"></div><div class="row2"><button type="button" class="cx" id="nC">Cancel</button><button type="submit" class="ok">Add notice</button></div><div class="nhint">After adding, press <b>Publish</b> so everyone sees it.</div></form>`
+ ${form?`<form class="nform" id="nF"><label>Title <em>(optional)</em></label><input id="nT" maxlength="90" placeholder="e.g. Analyzer maintenance"><label>Message</label><textarea id="nM" maxlength="600" placeholder="Write the notice everyone will see…"></textarea><label>Type <em>(optional)</em></label><div class="nkinds"><button type="button" data-k="info" class="on">Notice</button><button type="button" data-k="important">Important</button><button type="button" data-k="urgent">Urgent</button></div><label>Show until <em>(optional)</em></label><input id="nE" type="date" min="${nToday()}"><div class="err" id="nErr"></div><div class="row2"><button type="button" class="cx" id="nC">Cancel</button><button type="submit" class="ok">Add notice</button></div><div class="nhint">It goes live for everyone automatically.</div></form>`
  :`<div class="ntabs"><button type="button" data-tab="new" class="${nTab==="new"?"on":""}">New${unread.length?` <em>${unread.length}</em>`:""}</button><button type="button" data-tab="read" class="${nTab==="read"?"on":""}">Read notices${read.length?` <em>${read.length}</em>`:""}</button></div>
  <div class="nlist">${items||`<div class="nempty">${NBELL}${nTab==="new"?"You’re all caught up — no new notifications":"No read notifications yet"}</div>`}</div>
  ${all.length?`<div class="nfoot">${nTab==="new"&&unread.length>1?`<button type="button" id="nAllRd">✓ Mark all as read</button>`:""}<button type="button" class="nclr" id="nClrB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Clear all</button></div>`:""}`}</div>`;
@@ -1587,14 +1636,14 @@ function nCenter(form){const s=nSeen(),all=(S.admin?nAll().filter(nVis):nActive(
  $("ntc").querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>{const it=b.closest(".nit");nMark(b.dataset.rd);nBadge();it.classList.add("gone");setTimeout(()=>nCenter(),280)});
  const cb=$("nClrB");if(cb)cb.onclick=()=>{const ids=all.map(n=>n.id);const local=()=>{ls.set("labclr",[...new Set([...nClr(),...ids])].slice(-300));ids.forEach(nMark);nBadge();nCenter();toast("All notifications cleared")};
   if(!S.admin){ask("Clear all notifications?","New and read notifications will be removed from this device.","Clear all",local);return}
-  showM(`<h3>Clear all notifications</h3><p>Remove them only from this device, or delete them for everyone (then press Publish).</p><div style="display:grid;gap:8px"><button class="bt2" type="button" id="cL">Only on this device</button><button class="bt3" type="button" id="cE">Delete for everyone</button><button class="bt2" type="button" id="mN">Cancel</button></div>`,()=>{$("mN").onclick=hideM;$("cL").onclick=()=>{hideM();local()};$("cE").onclick=()=>{hideM();CFG=Object.assign({},CFG,{notes:[]});saveDraft();nBadge();nCenter();toast("All notices deleted — press Publish")}})};
+  showM(`<h3>Clear all notifications</h3><p>Remove them only from this device, or delete them for everyone (then press Publish).</p><div style="display:grid;gap:8px"><button class="bt2" type="button" id="cL">Only on this device</button><button class="bt3" type="button" id="cE">Delete for everyone</button><button class="bt2" type="button" id="mN">Cancel</button></div>`,()=>{$("mN").onclick=hideM;$("cL").onclick=()=>{hideM();local()};$("cE").onclick=()=>{hideM();CFG=Object.assign({},CFG,{notes:[]});saveDraft();nBadge();nCenter();toast("All notices deleted")}})};
  const ar=$("nAllRd");if(ar)ar.onclick=()=>{unread.forEach(n=>nMark(n.id));nBadge();nCenter()};
- $("ntc").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>ask("Delete this notice?","It will be removed for everyone after you publish.","Delete",()=>{CFG=Object.assign({},CFG,{notes:nAll().filter(n=>n.id!==b.dataset.del)});saveDraft();nBadge();nCenter();toast("Deleted — press Publish")}));
+ $("ntc").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>ask("Delete this notice?","It will be removed for everyone after you publish.","Delete",()=>{CFG=Object.assign({},CFG,{notes:nAll().filter(n=>n.id!==b.dataset.del)});saveDraft();nBadge();nCenter();toast("Deleted")}));
  if(form){$("ntc").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{K=b.dataset.k;$("ntc").querySelectorAll("[data-k]").forEach(x=>x.classList.toggle("on",x===b))});
   $("nC").onclick=()=>nCenter();
   $("nF").onsubmit=e=>{e.preventDefault();const t=$("nT").value.trim(),m=$("nM").value.trim();if(!t&&!m){$("nErr").textContent="Write a title or a message.";return}
    const n={id:"n"+Date.now().toString(36),t,m,k:K,at:today(),exp:$("nE").value||""};
-   CFG=Object.assign({},CFG,{notes:[...nAll(),n]});saveDraft();nBadge();nTab="new";nCenter();toast("Notice added — press Publish to send to everyone")}}}
+   CFG=Object.assign({},CFG,{notes:[...nAll(),n]});saveDraft();nBadge();nTab="new";nCenter();toast(ghOk(guessCfg())?"Notice added — publishing…":"Notice added — connect publishing to send it")}}}
 $("ntc").addEventListener("click",e=>{if(e.target.id==="ntc"&&$("ntc").querySelector(".npan")){nClose();nBadge()}});
 $("bell").addEventListener("click",()=>{},true);
 $("bell").onclick=()=>{nTab="new";nCenter()};
@@ -1639,7 +1688,7 @@ function shAll(){["tgrid","pnls","tiles"].forEach(id=>shUpd($(id)))}
 addEventListener("resize",()=>requestAnimationFrame(shAll),{passive:true});
 setTimeout(shAll,300);setTimeout(shAll,2100);
 /* auto-update: reload when a newer build is online */
-const BUILD="20261208181022";
+const BUILD="20261208183251";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
