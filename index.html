@@ -1343,7 +1343,7 @@ html[lang=ar] #ttl .ttx{filter:drop-shadow(0 1px 0 rgba(10,40,90,.6)) drop-shado
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 2.4.2</span><span>Build <span id="bnum">20261210195511</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 2.4.3</span><span>Build <span id="bnum">20261210200342</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy">© 2026 Laboratory Department — Maternity &amp; Children's Hospital, King Salman Medical City · Hospital photo: Saudi Press Agency (SPA)</div>
 </footer>
 
@@ -1688,7 +1688,7 @@ function tools(){const cfg=ls.get("labgh",{});
 $("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const a=JSON.parse(r.result);const ar=Array.isArray(a)?a:a&&a.tests;if(!Array.isArray(ar)||!ar.every(x=>x&&x.n&&x.s))throw 0;setData(a);saveDraft();hideM();render();toast(T("imported"))}catch(z){toast(T("badFile"))}};r.readAsText(f);e.target.value=""};
 function guessCfg(){const c=ls.get("labgh",{});if(/github\.io$/.test(location.hostname)){c.owner=location.hostname.split(".")[0];const s0=location.pathname.split("/").filter(Boolean)[0];if(s0&&!s0.includes("."))c.repo=decodeURIComponent(s0)}if(!c.owner&&/github\.io$/.test(location.hostname))c.owner=location.hostname.split(".")[0];
  if(!c.repo&&/github\.io$/.test(location.hostname)){const s=location.pathname.split("/").filter(Boolean)[0];if(s&&!s.includes("."))c.repo=s}
- return Object.assign({owner:"maxima7108-beep",repo:"",branch:"main",path:"data.json",token:""},c)}
+ const r=Object.assign({owner:"maxima7108-beep",repo:"Lab-Test-Directory",branch:"main",path:"data.json",token:""},c);if(!r.owner)r.owner="maxima7108-beep";if(!r.repo)r.repo="Lab-Test-Directory";return r}
 /* ===== v29: one-tap / automatic publishing ===== */
 const ghOk=c=>!!(c&&c.owner&&c.repo&&c.token);
 function pstat(s,msg){const b=$("aPub");if(!b)return;b.dataset.st=s;const L={idle:"Publish",dirty:"Publish now",busy:"Publishing…",ok:"Live ✓",err:"Retry publish",off:"Connect & publish"};const sp=b.querySelector("span");if(sp)sp.textContent=L[s]||"Publish";if(msg)b.title=msg}
@@ -1711,7 +1711,7 @@ async function publish(auto){const c=guessCfg();if(!ghOk(c)){if(auto!==true)conn
  catch(e){pstat("err",String(e.message||e));toast(T("pubErr")+(e.message||e))}
  finally{pubBusy=false;if(pubAgain){pubAgain=false;if(snap()!==PUB)publish(true)}}}
 /* one-time connection: only the access key is needed on the GitHub site */
-function connectGH(thenPub){const c=guessCfg(),onGH=/github\.io$/.test(location.hostname);
+function connectGH(thenPub){const c=guessCfg(),onGH=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname);
  showM(`<div class="lk" style="background:linear-gradient(135deg,#24292f,#57606a)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></div>
  <h3>Connect publishing (one time)</h3><p>After this, every change you make in admin mode — tests, notices, deletions — goes live for everyone automatically.</p>
  ${onGH?"":`<p class="cwarn">Open the tool from your GitHub site link to publish. Publishing doesn’t work inside other viewers.</p>`}
@@ -1870,7 +1870,7 @@ new MutationObserver(ms=>{if(trBusy)return;trBusy=true;try{for(const m of ms)for
 {const _al=applyLang;applyLang=function(){_al.apply(this,arguments);try{localStorage.setItem("lablang",S.lang)}catch(e){}trAll();try{shAll()}catch(e){}}}
 try{const sl=localStorage.getItem("lablang");if(sl==="ar"&&S.lang!=="ar"){S.lang="ar";applyLang()}}catch(e){}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261210195511";
+const BUILD="20261210200342";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
