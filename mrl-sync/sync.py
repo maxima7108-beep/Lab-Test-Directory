@@ -13,6 +13,7 @@ What it keeps in step (idempotent, safe to run any time):
   * allergen panels list their current allergens ("inc");
   * tests that MRL removed from its catalogue are removed here;
   * MRL entries with no decision yet are listed as UNDECIDED (exit code 3)
+    (the report in mrl-sync/last-sync.json is shown to the admin only)
     so a person/Claude can decide: "add" (not done at MCH lab) or "dup".
 Live availability (available / unavailable) is NOT stored here: the app
 reads it straight from MRL every 2 minutes.
@@ -146,18 +147,10 @@ def main():
     if apply:
         if added or removed or updated:
             data["tests"] = tests
-            if added or removed:
-                cfg = data.setdefault("cfg", {})
-                notes = [n for n in cfg.get("notes", []) if not str(n.get("id", "")).startswith("mrlsync")]
-                parts = []
-                if added:
-                    parts.append("أُضيف: " + "، ".join(added[:8]) + (f" (+{len(added) - 8})" if len(added) > 8 else ""))
-                if removed:
-                    parts.append("أُزيل: " + "، ".join(removed[:8]) + (f" (+{len(removed) - 8})" if len(removed) > 8 else ""))
-                exp = (datetime.date.today() + datetime.timedelta(days=7)).isoformat()
-                notes.append({"id": "mrlsync" + today.replace("-", ""), "t": "🏛 تحديث تحاليل المختبر الإقليمي",
-                              "m": " · ".join(parts), "k": "info", "at": today + " 08:00", "exp": exp})
-                cfg["notes"] = notes
+            # updates are shown to the admin only (in the app's admin Tools), never as a public notice
+            cfg = data.setdefault("cfg", {})
+            if any(str(n.get("id", "")).startswith("mrlsync") for n in cfg.get("notes", [])):
+                cfg["notes"] = [n for n in cfg.get("notes", []) if not str(n.get("id", "")).startswith("mrlsync")]
             with open(DATA, "w", encoding="utf-8") as fh:
                 json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
         with open(LOG, "w", encoding="utf-8") as fh:
