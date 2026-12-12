@@ -140,6 +140,9 @@ def main():
               "mrl_tests": len(M["tests"]), "lab_tube_tests": len(tests)}
     print(json.dumps(report, ensure_ascii=False, indent=1))
 
+    if apply and (len(M["tests"]) < 200 or len(removed) > 15):
+        print("SAFETY STOP: MRL catalogue looks incomplete or too many removals — nothing written.")
+        sys.exit(4)
     if apply:
         if added or removed or updated:
             data["tests"] = tests
