@@ -964,6 +964,7 @@ aside{max-height:88dvh}
 .vl button{height:30px;min-width:36px;border-radius:9px;border:1px solid #d6e2ee;background:#fff;color:#41607b;font:700 13px var(--lat)}
 .vl button.on{background:#0b2a4a;border-color:#0b2a4a;color:#fff}
 .vx{height:32px;padding:0 12px;border-radius:10px;border:0;background:#ffe5ea;color:#c4173a;font:700 13px var(--lat)}
+.vbox .vtr{display:block;margin-top:6px;font:500 10.5px/1.3 ui-monospace,monospace;opacity:.45;direction:ltr;text-align:left}
 .vbox.err .vre{margin-inline-start:6px!important;background:linear-gradient(135deg,#19c37d,#0e9455)!important;color:#fff!important}
 .vbox.err .vx{margin-inline-start:auto;background:#eef3f8;color:#0b2a4a}
 .ve{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff1d6;color:#b35c00;font-weight:800;flex:none}
@@ -1685,7 +1686,7 @@ html[lang=en] .stb span b{margin-inline-end:6px}
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 2.8.4</span><span>Build <span id="bnum">20261212203500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 2.8.5</span><span>Build <span id="bnum">20261212205000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy">© 2026 Laboratory Department — Maternity &amp; Children's Hospital, King Salman Medical City</div>
 </footer>
 
@@ -2259,46 +2260,50 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("mic");m
  function clr(){clearTimeout(tmr);clearTimeout(wd);clearTimeout(cap)}
  /* v6 engine: ONE recognizer reused for every search (iOS Safari only works reliably this way),
     stop() only, the next session starts after onend; a broken recognizer is replaced; keyboard fallback */
- let R=null,bad=0,granted=false,errd=false;try{granted=localStorage.getItem("labmicok")==="1"}catch(e){}
+ let R=null,bad=0,granted=false,errd=false,TR=[],FR=null;try{granted=localStorage.getItem("labmicok")==="1"}catch(e){}
+ const tr=c=>{TR.push(c);if(TR.length>14)TR.shift()};
+ function killFrame(f){if(f)setTimeout(()=>{try{f.remove()}catch(z){}},400)}
+ function mk(){if(!IOS)return new SR();
+  killFrame(FR);const f=document.createElement("iframe");f.setAttribute("allow","microphone");f.setAttribute("aria-hidden","true");f.tabIndex=-1;
+  f.style.cssText="position:fixed;left:-20px;top:-20px;width:1px;height:1px;opacity:0;border:0;pointer-events:none";document.body.appendChild(f);FR=f;
+  const w=f.contentWindow,C=w&&(w.SpeechRecognition||w.webkitSpeechRecognition);if(!C){killFrame(f);FR=null;tr("nf");return new SR()}tr("fr");const r=new C();r.__f=f;return r}
  function kbd(msg){vui("err",msg||VM("kbd"));const q=$("q");try{q.focus();q.click()}catch(z){}
   const x=box.querySelector(".vtop");if(x&&SR&&!INF){const t=document.createElement("button");t.type="button";t.className="vx vre";t.textContent=VM("retry");t.onclick=e=>{e.stopPropagation();bad=0;R=null;vhide();start()};x.appendChild(t)}}
- function drop(){const r=R;R=null;if(r){r.onstart=r.onaudiostart=r.onresult=r.onerror=r.onend=r.onspeechend=null;try{r.abort()}catch(z){}}}
+ function drop(){const r=R;R=null;if(r){r.onstart=r.onaudiostart=r.onresult=r.onerror=r.onend=r.onspeechend=null;try{r.abort()}catch(z){}if(r.__f){if(FR===r.__f)FR=null;killFrame(r.__f)}}}
  function close(){clr();mic.classList.remove("rec");const r=R;if(!r||st==="idle"){st="idle";return}
   st="closing";try{r.stop()}catch(z){}
-  clearTimeout(cw);cw=setTimeout(()=>{if(st==="closing"){drop();st="idle";if(pending){pending=false;start()}}},1000)}
- function fail(m){fails++;bad++;close();vui("err",m)}
- function finish(){if(st!=="listening"&&st!=="starting")return;const q=best().trim();close();searchQ(q)}
- function searchQ(q){if(!q){bad++;vui("err",VM("miss"));return}
+  clearTimeout(cw);cw=setTimeout(()=>{if(st==="closing"){drop();st="idle";if(pending){pending=false;start()}}},1600)}
+ function fail(m){fails++;bad++;close();vui("err",m);const t=box.querySelector(".vtop");if(t&&TR.length){const c=document.createElement("small");c.className="vtr";c.textContent="#"+TR.join("·");box.appendChild(c)}}
+ function finish(){if(st!=="listening"&&st!=="starting")return;const q=best().trim();close();
+  if(!q){bad++;vui("err",VM("miss"));return}
   fails=0;bad=0;vhide();hideKb&&hideKb();S.q="";setQ(q,"voice");setTimeout(()=>{const r=list();if(r.length===1)open(r[0].id);else goRes()},180)}
  function bind(r){
-  r.onstart=()=>{if(R!==r||st!=="starting")return;clearTimeout(wd);st="listening";granted=true;try{localStorage.setItem("labmicok","1")}catch(z){}mic.classList.add("rec");vui("listen");
+  r.onstart=()=>{tr("s");if(R!==r||st!=="starting")return;clearTimeout(wd);st="listening";granted=true;try{localStorage.setItem("labmicok","1")}catch(z){}mic.classList.add("rec");vui("listen");
    wd=setTimeout(()=>{if(R===r&&st==="listening"&&!live)finish()},8000);clearTimeout(cap);cap=setTimeout(()=>{if(R===r&&(st==="listening"||st==="starting")){if(live)finish();else{close();bad++;vui("err",VM("hear"))}}},12000)};
-  r.onaudiostart=()=>{if(R===r&&st==="starting")r.onstart()};
-  r.onresult=e=>{if(R!==r||(st!=="listening"&&st!=="starting"))return;if(st==="starting")r.onstart();let s="";const a=[];for(let i=0;i<e.results.length;i++){s+=e.results[i][0].transcript+" "}
+  r.onaudiostart=()=>{tr("a");if(R===r&&st==="starting")r.onstart()};
+  r.onresult=e=>{tr("r");if(R!==r||(st!=="listening"&&st!=="starting"))return;if(st==="starting")r.onstart();let s="";const a=[];for(let i=0;i<e.results.length;i++){s+=e.results[i][0].transcript+" "}
    const last=e.results[e.results.length-1];for(let j=0;j<(last.length||1);j++)if(last[j])a.push(e.results.length>1?[...e.results].slice(0,-1).map(x=>x[0].transcript).join(" ")+" "+last[j].transcript:last[j].transcript);
    alts=a.length?a:[s];live=spell(s);const v=$("vtx");if(v)v.textContent=live||"…";$("q").value=live;$("big").classList.toggle("has",!!live);
    clearTimeout(tmr);if(last.isFinal){finish();return}tmr=setTimeout(()=>{if(R===r)finish()},IOS?1200:900)};
   r.onspeechend=()=>{if(R!==r||st!=="listening")return;clearTimeout(tmr);tmr=setTimeout(()=>{if(R===r)finish()},350)};
-  r.onerror=e=>{if(R!==r)return;errd=true;if(e.error==="aborted"||st==="closing"||st==="idle")return;
+  r.onerror=e=>{tr("e:"+e.error);if(R!==r)return;errd=true;if(e.error==="aborted"||st==="closing"||st==="idle")return;
    const m={"not-allowed":INF?VM("frame"):VM("perm"),"service-not-allowed":INF?VM("frame"):VM("svc"),"audio-capture":VM("busy"),"network":VM("net")}[e.error];
    if(m){fail(m);if(e.error!=="network")drop()}else if(e.error==="no-speech"){if(live)finish();else fail(VM("hear"))}else{if(live)finish();else{fail(VM("miss"));drop()}}};
-  r.onend=()=>{if(R!==r)return;clearTimeout(cw);const was=st;clr();st="idle";mic.classList.remove("rec");
-   if(was==="listening"||was==="starting"){if(live){searchQ(best().trim())}else if(!errd){bad++;vui("err",was==="starting"?VM("nostart"):VM("miss"));if(was==="starting")drop()}}
+  r.onend=()=>{tr("x");if(R!==r)return;const fr=r.__f;if(fr){if(FR===fr)FR=null;killFrame(fr)}clearTimeout(cw);const was=st;clr();st="idle";mic.classList.remove("rec");
+   if(was==="listening"||was==="starting"){if(live){st="listening";finish();st="idle"}else if(!errd){bad++;vui("err",was==="starting"?VM("nostart"):VM("miss"));if(was==="starting")drop()}}
    if(pending){pending=false;setTimeout(start,60)}}}
  function start(){
   if(!SR){if(INF){vui("err",VM("frame"));return}kbd();return}
   if(!window.isSecureContext){vui("err",VM("https"));return}
-  if(bad>=2&&!INF){kbd(VM("kbd2"));return}
-  if(st==="closing"){pending=true;vui("listen","wait");return}
+  if(st==="closing"){clearTimeout(cw);drop();st="idle"}
   if(st!=="idle")return;
-  let r=R;if(!r){try{r=R=new SR();bind(r)}catch(z){R=null;fail(INF?VM("frame"):VM("na"));return}}
+  if(R)drop();TR=[];tr(IOS?"i":"g");let r;try{r=R=mk();bind(r)}catch(z){R=null;tr("mk!");fail(INF?VM("frame"):VM("na"));return}
   r.lang=vl;r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
   alts=[];live="";errd=false;sess++;st="starting";vui("listen","wait");
-  clearTimeout(wd);wd=setTimeout(()=>{if(R===r&&st==="starting"){drop();st="idle";fail(VM("nostart"))}},granted?4500:20000);
+  clearTimeout(wd);wd=setTimeout(()=>{if(R===r&&st==="starting"){drop();st="idle";fail(VM("nostart"))}},15000);
   const go=()=>{try{r.start();return true}catch(z){return z}};
   const e1=go();if(e1===true)return;
-  if(e1&&e1.name==="InvalidStateError"){try{r.stop()}catch(z){}setTimeout(()=>{if(R!==r||st!=="starting")return;const e2=go();if(e2!==true){drop();const n=R=new SR();bind(n);n.lang=vl;n.interimResults=true;n.continuous=false;n.maxAlternatives=5;try{n.start()}catch(z){drop();st="idle";fail(VM("still"))}}},400);return}
-  drop();st="idle";fail(VM("cant"))}
+  tr("t!"+(e1&&e1.name||""));drop();try{const n=R=mk();bind(n);n.lang=vl;n.interimResults=true;n.continuous=false;n.maxAlternatives=5;n.start();tr("t2");return}catch(z){tr("t2!");drop();st="idle";fail(VM("still"))}}
  mic.onclick=e=>{e.preventDefault();if(st==="listening"||st==="starting"){finish();return}vhide();start()};
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&R){pending=false;close()}});addEventListener("pagehide",()=>{drop();st="idle";mic.classList.remove("rec")})}
 
@@ -2333,7 +2338,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261212203500";
+const BUILD="20261212205000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
