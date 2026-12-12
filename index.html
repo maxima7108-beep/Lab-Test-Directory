@@ -1680,6 +1680,15 @@ html[lang=en] .stb span b{margin-inline-end:6px}
 .sptop{position:fixed;z-index:4;left:16px;bottom:calc(24px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:0;color:#fff;background:linear-gradient(135deg,#6b55ff,#1f8fff);box-shadow:0 12px 26px -10px rgba(31,143,255,.9);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
 .sptop svg{width:22px;height:22px}.sptop.on{opacity:1;transform:none;pointer-events:auto}
 .spg .it2{background:rgba(22,44,92,.78)}
+
+/* v2.9.8 clear card edges, equal logos */
+html[dir=rtl] .shw.ov:not(.end)>.tgrid2,html[dir=rtl] .shw.ov:not(.end)>.pnls,html[dir=rtl] .shw.ov:not(.end)>.tiles{-webkit-mask-image:linear-gradient(270deg,#000 82%,transparent)!important;mask-image:linear-gradient(270deg,#000 82%,transparent)!important}
+#tiles,#pnls,#tgrid{padding-top:8px!important;padding-inline:8px!important;scroll-padding-inline:8px}
+.tbx{border-color:rgba(255,255,255,.26)!important}
+.pc{border-color:rgba(255,255,255,.3)!important}
+.it2{border-color:rgba(255,255,255,.24)!important}
+.tile:not(.on){border-color:rgba(255,255,255,.3)!important}
+.logos .cl,.logos .ks{width:min(100%,150px)!important;height:clamp(44px,13vw,64px)!important;object-fit:contain!important}
 </style>
 </head>
 <body>
@@ -1767,7 +1776,7 @@ html[lang=en] .stb span b{margin-inline-end:6px}
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 2.9.7</span><span>Build <span id="bnum">20261212225500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 2.9.8</span><span>Build <span id="bnum">20261212230500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -2442,7 +2451,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261212225500";
+const BUILD="20261212230500";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -2459,7 +2468,7 @@ function lkOn(){if(_lkN++===0&&MOB()){_lkY=scrollY;_lkA=true;const b=document.bo
 function lkOff(){if(_lkN>0&&--_lkN===0&&_lkA){_lkA=false;const b=document.body.style;b.position="";b.top="";b.left="";b.right="";b.width="";scrollTo(0,_lkY)}}
 const SP={k:null,v:null,q:""};
 document.body.insertAdjacentHTML("beforeend",'<div class="spg" id="spg" role="dialog" aria-modal="true" aria-hidden="true"><div class="pgh" id="pgh"></div><div class="pgb" id="pgb"></div><button type="button" class="sptop" id="sptop" aria-label="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>');
-function spList(){const k=SP.k,v=SP.v;let a=k==="sec"?(v==="all"?D.slice():D.filter(t=>t.s===v)):D.filter(t=>t.tb.includes(v));
+function spList(){const k=SP.k,v=SP.v;let a=k==="pn"?D.filter(PK[v].f):k==="sec"?(v==="all"?D.slice():D.filter(t=>t.s===v)):D.filter(t=>t.tb.includes(v));
  const toks=norm(SP.q).split(" ").filter(Boolean);if(toks.length)a=a.filter(t=>toks.every(x=>t.hay.includes(x)));return a}
 function spGroups(a){const g=new Map();
  if(SP.k==="sec"&&SP.v!=="all"){const lab=t=>{const s=(t.sg&&t.sg[0])||"";return SPG[s]?SPG[s][li()]:(t.sp||"—")};a.forEach(t=>{const L=lab(t);if(!g.has(L))g.set(L,{n:L,c:SEC[t.s].c,ic:null,items:[]});g.get(L).items.push(t)})}
@@ -2467,8 +2476,9 @@ function spGroups(a){const g=new Map();
  const r=[...g.values()];if(SP.k==="sec"&&SP.v!=="all")r.sort((x,y)=>y.items.length-x.items.length);return r}
 function spHead(){const k=SP.k,v=SP.v;let ic,ttl,c;
  if(k==="sec"){if(v==="all"){ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';ttl=T("all");c="#1f6fb5"}else{ic=svgI(v);ttl=sn(v);c=SEC[v].c}}
+ else if(k==="pn"){const x=PK[v];ic=pI(x.ic);ttl=x[S.lang]+" ("+x.ab+")";c=x.c}
  else{ic=tube(v,true);ttl=TUBE[v][S.lang];c=(TUBE[v]||TUBE.other).cap}
- const tot=k==="sec"?(v==="all"?D.length:D.filter(t=>t.s===v).length):D.filter(t=>t.tb.includes(v)).length;
+ const tot=k==="pn"?D.filter(PK[v].f).length:k==="sec"?(v==="all"?D.length:D.filter(t=>t.s===v).length):D.filter(t=>t.tb.includes(v)).length;
  $("spg").style.setProperty("--c",c);
  $("pgh").innerHTML=`<div class="sprow"><button type="button" class="spx" id="spx" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="pgi ${k==="tb"?"pgtu":""}">${ic}</span><div class="spn"><b>${esc(ttl)}</b><small><span id="spc">${tot}</span> ${T("tests")}</small></div></div>
  <label class="spq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="spq" type="search" autocomplete="off" placeholder="${esc(S.lang==="ar"?"ابحث داخل "+ttl+"…":"Search in "+ttl+"…")}" value="${esc(SP.q)}"></label>`;
@@ -2490,7 +2500,8 @@ document.addEventListener("click",e=>{
  const sp=e.target.closest("[data-sp]");if(sp){S.sp=S.sp===sp.dataset.sp?"":sp.dataset.sp;render();return}
  const b=e.target.closest("[data-b]");if(b){S.b=S.b===b.dataset.b?"":b.dataset.b;render();return}
  const sw=e.target.closest("[data-sw]");if(sw){S[sw.dataset.sw]=!S[sw.dataset.sw];render();if(sw.closest(".strow"))goRes();return}
- const pc=e.target.closest("[data-panel]");if(pc){S.panel=S.panel===pc.dataset.panel?"":pc.dataset.panel;if(S.panel){S.sec="all";if(pc.closest("#sugg"))setQ("");}$("sugg").classList.remove("on");render();goRes();return}
+ const pc=e.target.closest("[data-panel]");if(pc&&pc.closest("#pnls")){spOpen("pn",pc.dataset.panel);return}
+ if(pc){S.panel=S.panel===pc.dataset.panel?"":pc.dataset.panel;if(S.panel){S.sec="all";if(pc.closest("#sugg"))setQ("");}$("sugg").classList.remove("on");render();goRes();return}
  const dq=e.target.closest(".dym [data-q]");if(dq){setQ(dq.dataset.q);return}
  const x=e.target.closest("[data-x]");if(x){const k=x.dataset.x;if(k==="q")setQ("");else{if(k==="sec")S.sec="all";else if(["stat","so","hd","fav","off","mrl"].includes(k))S[k]=false;else S[k]="";render()}return}
  const qo=e.target.closest("[data-qo]");if(qo){e.stopPropagation();e.preventDefault();qOff(+qo.dataset.qo);return}
