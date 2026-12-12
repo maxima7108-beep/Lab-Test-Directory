@@ -1684,7 +1684,7 @@ html[lang=en] .stb span b{margin-inline-end:6px}
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 2.8.1</span><span>Build <span id="bnum">20261212193000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 2.8.3</span><span>Build <span id="bnum">20261212202000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy">© 2026 Laboratory Department — Maternity &amp; Children's Hospital, King Salman Medical City</div>
 </footer>
 
@@ -1831,7 +1831,7 @@ function render(){const r=list(),res=$("res");
  $("rt").textContent=S.q?`${T("searchFor")}: «${S.q}»`:S.panel?`${PK[S.panel][S.lang]} (${PK[S.panel].ab})`:(S.sec==="all"?T("results"):sn(S.sec));
  countTo($("rc"),r.length,` ${T("res")}`);
  const idle=!S.q&&S.sec==="all"&&!S.tb&&!S.panel&&!S.fav&&!S.sp&&!S.b&&!S.stat&&!S.so&&!S.hd&&!S.off&&!S.mrl;document.body.classList.toggle("idle",idle);
- if(idle){res.innerHTML=stRow()+vmRows();vmRowsBg()}
+ if(idle){res.innerHTML=vmRows();vmRowsBg()}
  else if(!r.length){const dy=didYou();res.innerHTML=`<div class="empty"><svg viewBox="0 0 40 120">${tube("lblue",true).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg><p>${T("empty")}</p>${dy.length?`<p style="margin:14px 0 0">${T("dym")}</p><div class="dym">${dy.map(n=>`<button type="button" data-q="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:""}</div>`}
  else if(S.view==="table")res.innerHTML=`<div class="tw"><table class="stack"><thead><tr><th></th><th>${T("nm")}</th><th>${T("sec")}</th><th>${T("spec")}</th><th>${T("cont")}</th><th>${T("vol")}</th><th>TAT</th><th>STAT</th></tr></thead><tbody>${r.map(row).join("")}</tbody></table></div>`;
  else if(false){const g={};r.forEach(t=>(g[t.s]=g[t.s]||[]).push(t));
@@ -2233,7 +2233,8 @@ new MutationObserver(ms=>{if(trBusy)return;trBusy=true;try{for(const m of ms)for
 {const _al=applyLang;applyLang=function(){_al.apply(this,arguments);try{localStorage.setItem("lablang",S.lang)}catch(e){}trAll();try{shAll()}catch(e){}}}
 try{const sl=localStorage.getItem("lablang");if(sl==="ar"&&S.lang!=="ar"){S.lang="ar";applyLang()}}catch(e){}
 /* voice search v5: one short session per tap, mic always released, iOS-safe */
-{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("mic");mic.classList.add("ok");
+{const VMS={"tip": [" Tip: tap the search box and use the 🎤 key on your keyboard.", " نصيحة: اضغط مربع البحث واستخدم زر 🎤 في الكيبورد."], "miss": ["Didn’t catch that — tap the mic and try again.", "ما وضح الصوت — اضغط المايك وحاول مرة ثانية."], "nosup": ["Voice search isn’t supported in this browser. Use Chrome on Android or Safari on iPhone.", "البحث الصوتي غير مدعوم في هذا المتصفح. استخدم Chrome في الأندرويد أو Safari في الآيفون."], "kbd": ["This browser has no voice search — the keyboard is open: tap its 🎤 key and say the test name.", "هذا المتصفح ما يدعم البحث الصوتي — فتحت لك الكيبورد: اضغط زر 🎤 فيه وقل اسم التحليل."], "https": ["Voice search needs the site to open over https:// (e.g. the GitHub Pages link).", "البحث الصوتي يحتاج فتح الموقع برابط https مثل دليل-المختبر.com"], "na": ["Voice search isn’t available here.", "البحث الصوتي غير متاح هنا."], "start": ["Starting…", "جاري التشغيل…"], "listen": ["Listening…", "أسمعك… تكلم الآن"], "say": ["Say the test name — or spell it, e.g. “T S H”, “C B C”", "قل اسم التحليل — أو تهجّاه مثل “T S H” أو “C B C”"], "stop": ["Stop", "إيقاف"], "ok": ["OK", "حسنًا"], "perm": ["Microphone permission is blocked. Allow the microphone for this site in your browser settings, then try again.", "إذن المايك مقفل. اسمح للمايك لهذا الموقع من إعدادات المتصفح ثم حاول مرة ثانية."], "frame": ["The microphone can’t be used inside this preview. Open the site دليل-المختبر.com and the mic will work.", "المايك ما يشتغل داخل نافذة المعاينة هذي. افتح الموقع دليل-المختبر.com وبيشتغل المايك."], "svc": ["Voice search is blocked on this device. On iPhone: Settings › General › Keyboard › turn on Enable Dictation, and allow Speech Recognition for Safari.", "البحث الصوتي مقفل في الجهاز. في الآيفون: الإعدادات › عام › لوحة المفاتيح › فعّل الإملاء (Dictation)، واسمح لـ Safari بالتعرف على الكلام."], "busy": ["The microphone is busy or not found. Close other apps using it, then tap again.", "المايك مشغول أو غير موجود. اقفل التطبيقات اللي تستخدمه وحاول مرة ثانية."], "net": ["Voice search needs an internet connection.", "البحث الصوتي يحتاج اتصال إنترنت."], "hear": ["Didn’t hear anything — tap the mic and speak clearly.", "ما سمعت شي — اضغط المايك وتكلم بوضوح."], "nostart": ["The microphone didn’t start. Tap the mic again.", "المايك ما اشتغل. اضغط عليه مرة ثانية."], "still": ["The microphone was still busy. Tap the mic again.", "المايك كان مشغول. اضغط عليه مرة ثانية."], "cant": ["Couldn’t start the microphone. Tap again.", "تعذّر تشغيل المايك. حاول مرة ثانية."]};const VM=k=>(VMS[k]||[k,k])[S.lang==="ar"?1:0];const INF=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("mic");mic.classList.add("ok");
  const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);let cap=null;let rec=null,st="idle",tmr=null,wd=null,cw=null,alts=[],live="",sess=0,pending=false,fails=0,vl="en-US";try{vl=localStorage.getItem("labvl")||"en-US"}catch(e){}
  const EN={a:["a","ay","eh","hey"],b:["b","bee","be"],c:["c","see","sea","cee","si"],d:["d","dee","de"],e:["e","ee"],f:["f","ef","eff"],g:["g","gee","ji"],h:["h","aitch","age","edge"],i:["i","eye","aye"],j:["j","jay"],k:["k","kay"],l:["l","el","ell"],m:["m","em"],n:["n","en"],o:["o","oh"],p:["p","pee","pea"],q:["q","cue","queue"],r:["r","are","ar"],s:["s","ess","es"],t:["t","tee","tea"],u:["u","you","yu"],v:["v","vee"],w:["w"],x:["x","ex"],y:["y","why","wye"],z:["z","zee","zed"]};
  const AR={a:["اي","ايه","إي","أي","إيه"],b:["بي"],c:["سي"],d:["دي"],f:["اف","إف","أف"],g:["جي"],h:["اتش","إتش","اش","ايتش"],j:["جاي","جيه"],k:["كي","كيه"],l:["ال","إل","ايل"],m:["ام","إم","ايم"],n:["ان","إن","اين"],o:["او","أو"],q:["كيو"],r:["ار","آر","أر"],s:["اس","إس","ايس"],t:["تي"],u:["يو"],v:["في","ڤي"],w:["دبليو"],x:["اكس","إكس"],y:["واي"],z:["زد","زي"]};
@@ -2249,8 +2250,8 @@ try{const sl=localStorage.getItem("lablang");if(sl==="ar"&&S.lang!=="ar"){S.lang
   if(bn<=0){const nos=c[0].replace(/\s+/g,"");if(nos!==c[0]&&hits(nos)>0)return nos}return b}
  const box=document.createElement("div");box.className="vbox";box.id="vbox";$("big").appendChild(box);
  function vui(state,msg){box.className="vbox on "+state;
-  box.innerHTML=state==="listen"?`<div class="vtop"><span class="vw"><i></i><i></i><i></i><i></i><i></i></span><b>${msg==="wait"?"Starting…":"Listening…"}</b><span class="vl"><button type="button" data-vl="en-US" class="${vl==="en-US"?"on":""}">EN</button><button type="button" data-vl="ar-SA" class="${vl==="ar-SA"?"on":""}">ع</button></span><button type="button" class="vx">Stop</button></div><div class="vtx" id="vtx">${msg&&msg!=="wait"?msg:"Say the test name — or spell it, e.g. “T S H”, “C B C”"}</div>`
-  :`<div class="vtop"><span class="ve">!</span><b>${msg}</b><button type="button" class="vx">OK</button></div>`;
+  box.innerHTML=state==="listen"?`<div class="vtop"><span class="vw"><i></i><i></i><i></i><i></i><i></i></span><b>${msg==="wait"?VM("start"):VM("listen")}</b><span class="vl"><button type="button" data-vl="en-US" class="${vl==="en-US"?"on":""}">EN</button><button type="button" data-vl="ar-SA" class="${vl==="ar-SA"?"on":""}">ع</button></span><button type="button" class="vx">${VM("stop")}</button></div><div class="vtx" id="vtx">${msg&&msg!=="wait"?msg:VM("say")}</div>`
+  :`<div class="vtop"><span class="ve">!</span><b>${msg}</b><button type="button" class="vx">${VM("ok")}</button></div>`;
   box.querySelectorAll("[data-vl]").forEach(b=>b.onclick=e=>{e.stopPropagation();vl=b.dataset.vl;try{localStorage.setItem("labvl",vl)}catch(z){}box.querySelectorAll("[data-vl]").forEach(x=>x.classList.toggle("on",x===b));pending=true;close(false)});
   box.querySelector(".vx").onclick=e=>{e.stopPropagation();if(st==="listening"||st==="starting")finish();else vhide()}}
  function vhide(){box.className="vbox"}
@@ -2260,33 +2261,33 @@ try{const sl=localStorage.getItem("lablang");if(sl==="ar"&&S.lang!=="ar"){S.lang
   st="closing";try{r.stop()}catch(z){}
   clearTimeout(cw);cw=setTimeout(()=>{if(rec===r&&st==="closing"){try{r.abort()}catch(z){}ended(r)}},1500)}
  function ended(r){if(r!==rec)return;clearTimeout(cw);rec=null;st="idle";mic.classList.remove("rec");if(pending){pending=false;start()}}
- function fail(m){fails++;close();vui("err",fails>=2?m+" Tip: tap the search box and use the 🎤 key on your keyboard.":m)}
+ function fail(m){fails++;close();vui("err",fails>=2&&!INF?m+VM("tip"):m)}
  function finish(){if(st!=="listening"&&st!=="starting")return;const q=best().trim();close();
-  if(!q){vui("err","Didn’t catch that — tap the mic and try again.");return}
+  if(!q){vui("err",VM("miss"));return}
   fails=0;vhide();hideKb&&hideKb();S.q="";setQ(q,"voice");setTimeout(()=>{const r=list();if(r.length===1)open(r[0].id);else goRes()},180)}
  function start(){
-  if(!SR){vui("err","Voice search isn’t supported in this browser. Use Chrome on Android or Safari on iPhone.");return}
-  if(!window.isSecureContext){vui("err","Voice search needs the site to open over https:// (e.g. the GitHub Pages link).");return}
+  if(!SR){if(INF){vui("err",VM("frame"));return}vui("err",VM("kbd"));try{const q=$("q");q.focus();q.click()}catch(z){}return}
+  if(!window.isSecureContext){vui("err",VM("https"));return}
   if(st==="closing"){pending=true;vui("listen","wait");return}
   if(st!=="idle")return;
-  let r;try{r=new SR()}catch(z){fail("Voice search isn’t available here.");return}
+  let r;try{r=new SR()}catch(z){fail(INF?VM("frame"):VM("na"));return}
   rec=r;const my=++sess;alts=[];live="";st="starting";vui("listen","wait");
-  r.lang=vl;r.interimResults=!IOS;r.continuous=false;r.maxAlternatives=5;
+  r.lang=vl;r.interimResults=true;r.continuous=IOS;r.maxAlternatives=5;
   const me=()=>my===sess&&rec===r;
-  r.onstart=()=>{if(!me())return;clearTimeout(wd);st="listening";mic.classList.add("rec");vui("listen");wd=setTimeout(()=>{if(me()&&!live)finish()},7000)};
+  r.onstart=()=>{if(!me())return;if(st==="listening")return;clearTimeout(wd);st="listening";mic.classList.add("rec");vui("listen");wd=setTimeout(()=>{if(me()&&!live)finish()},8000);clearTimeout(cap);cap=setTimeout(()=>{if(me()&&(st==="listening"||st==="starting")){if(live)finish();else{close();vui("err",VM("hear"))}}},12000)};
   r.onaudiostart=()=>{if(me()&&st==="starting")r.onstart()};
   r.onresult=e=>{if(!me())return;if(st==="starting")r.onstart();let s="";const a=[];for(let i=0;i<e.results.length;i++){s+=e.results[i][0].transcript+" "}
    const last=e.results[e.results.length-1];for(let j=0;j<(last.length||1);j++)if(last[j])a.push(e.results.length>1?[...e.results].slice(0,-1).map(x=>x[0].transcript).join(" ")+" "+last[j].transcript:last[j].transcript);
    alts=a.length?a:[s];live=spell(s);const v=$("vtx");if(v)v.textContent=live||"…";$("q").value=live;$("big").classList.toggle("has",!!live);
-   clearTimeout(tmr);if(last.isFinal){finish();return}tmr=setTimeout(()=>{if(me())finish()},900)};
+   clearTimeout(tmr);if(last.isFinal){finish();return}tmr=setTimeout(()=>{if(me())finish()},IOS?1300:900)};
   r.onspeechend=()=>{if(!me())return;clearTimeout(tmr);tmr=setTimeout(()=>{if(me())finish()},300)};
   r.onerror=e=>{if(rec!==r)return;if(e.error==="aborted")return;
    if(st==="closing")return;
-   const m={"not-allowed":"Microphone permission is blocked. Allow the microphone for this site in your browser settings, then try again.","service-not-allowed":"Voice search is blocked on this device/browser. Open the site in Chrome or Safari and allow the microphone.","audio-capture":"The microphone is busy or not found. Close other apps using it, then tap again.","network":"Voice search needs an internet connection."}[e.error];
-   if(m)fail(m);else if(e.error==="no-speech"){if(!live)fail("Didn’t hear anything — tap the mic and speak clearly.");else finish()}};
-  r.onend=()=>{if(rec!==r)return;if(st==="listening"||st==="starting"){if(live)finish();else if(st==="starting"){fail("The microphone didn’t start. Tap the mic again.")}else{close();vui("err","Didn’t catch that — tap the mic and try again.")}}ended(r)};
-  wd=setTimeout(()=>{if(me()&&st==="starting")fail("The microphone didn’t start. Tap the mic again.")},4000);clearTimeout(cap);cap=setTimeout(()=>{if(me()&&(st==="listening"||st==="starting")){if(live)finish();else{close();vui("err","Didn’t hear anything — tap the mic and speak clearly.")}}},8000);
-  try{r.start()}catch(z){rec=null;st="idle";if(z&&z.name==="InvalidStateError"){fail("The microphone was still busy. Tap the mic again.")}else fail("Couldn’t start the microphone. Tap again.")}}
+   const m={"not-allowed":INF?VM("frame"):VM("perm"),"service-not-allowed":INF?VM("frame"):VM("svc"),"audio-capture":VM("busy"),"network":VM("net")}[e.error];
+   if(m)fail(m);else if(e.error==="no-speech"){if(!live)fail(VM("hear"));else finish()}};
+  r.onend=()=>{if(rec!==r)return;if(st==="listening"||st==="starting"){if(live)finish();else if(st==="starting"){fail(VM("nostart"))}else{close();vui("err",VM("miss"))}}ended(r)};
+  wd=setTimeout(()=>{if(me()&&st==="starting")fail(VM("nostart"))},20000);clearTimeout(cap);
+  try{r.start()}catch(z){rec=null;st="idle";if(z&&z.name==="InvalidStateError"){fail(VM("still"))}else fail(VM("cant"))}}
  mic.onclick=e=>{e.preventDefault();if(st==="listening"||st==="starting"){finish();return}vhide();start()};
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&rec){pending=false;close()}});addEventListener("pagehide",()=>{if(rec){try{rec.abort()}catch(z){}rec=null;st="idle";mic.classList.remove("rec")}})}
 
@@ -2321,7 +2322,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261212193000";
+const BUILD="20261212202000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
