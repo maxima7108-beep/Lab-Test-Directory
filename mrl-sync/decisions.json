@@ -1,0 +1,1360 @@
+{
+ "_about": "Decisions for each Madinah Regional Lab (MRL) catalogue entry. a=add (shown in LAB TUBE as MRL send-out), panel (allergen panel shown as one test), member (allergen inside a panel), dup (already available at MCH lab / covered by a local test — not shown).",
+ "decisions": {
+  "clinical_chemistry__free_testosterone": {
+   "a": "add",
+   "n": "Free testosterone",
+   "s": "horm"
+  },
+  "clinical_chemistry__estrogen": {
+   "a": "add",
+   "n": "Estrogen (total)",
+   "s": "horm"
+  },
+  "clinical_chemistry__17_oh_progestrone": {
+   "a": "add",
+   "n": "17-OH Progesterone",
+   "s": "horm"
+  },
+  "clinical_chemistry__ctx_1cross_laps": {
+   "a": "add",
+   "n": "CTX-1 (CrossLaps) — bone resorption marker",
+   "s": "horm"
+  },
+  "clinical_chemistry__theophylline": {
+   "a": "add",
+   "n": "Theophylline",
+   "s": "tdm"
+  },
+  "clinical_chemistry__sirolmus": {
+   "a": "add",
+   "n": "Sirolimus",
+   "s": "tdm"
+  },
+  "clinical_chemistry__lithium": {
+   "a": "add",
+   "n": "Lithium",
+   "s": "tdm"
+  },
+  "clinical_chemistry__amphetamine": {
+   "a": "add",
+   "n": "Amphetamine — urine drug screen",
+   "s": "tdm"
+  },
+  "clinical_chemistry__barbiturates": {
+   "a": "add",
+   "n": "Barbiturates — urine drug screen",
+   "s": "tdm"
+  },
+  "clinical_chemistry__benzodiazepines": {
+   "a": "add",
+   "n": "Benzodiazepines — urine drug screen",
+   "s": "tdm"
+  },
+  "clinical_chemistry__cannabinoid": {
+   "a": "add",
+   "n": "Cannabinoids (THC) — urine drug screen",
+   "s": "tdm"
+  },
+  "clinical_chemistry__cocaine": {
+   "a": "add",
+   "n": "Cocaine — urine drug screen",
+   "s": "tdm"
+  },
+  "clinical_chemistry__ethanol": {
+   "a": "add",
+   "n": "Ethanol (alcohol) — urine",
+   "s": "tdm"
+  },
+  "clinical_chemistry__opiate": {
+   "a": "add",
+   "n": "Opiates — urine drug screen",
+   "s": "tdm"
+  },
+  "clinical_chemistry__tricyclic_tca": {
+   "a": "add",
+   "n": "Tricyclic antidepressants (TCA) — urine drug screen",
+   "s": "tdm"
+  },
+  "immunology__anti_parietal_cell_antibody_apca": {
+   "a": "add",
+   "n": "Anti-Parietal Cell Antibody (APCA)",
+   "s": "imm"
+  },
+  "immunology__endomysial_antibodies_ema": {
+   "a": "add",
+   "n": "Endomysial Antibodies (EMA)",
+   "s": "imm"
+  },
+  "immunology__c_anca_cytoplasmic": {
+   "a": "add",
+   "n": "C-ANCA (Cytoplasmic, PR3)",
+   "s": "imm"
+  },
+  "immunology__anti_helicobacter_pylori_igg_hpylori_igg_abs": {
+   "a": "add",
+   "n": "Anti-Helicobacter pylori IgG (H. pylori IgG) Abs",
+   "s": "imm"
+  },
+  "immunology__anti_histone_ab": {
+   "a": "add",
+   "n": "Anti-Histone Antibody",
+   "s": "imm"
+  },
+  "immunology__anti_phosphatidylserine_iga": {
+   "a": "add",
+   "n": "Anti-Phosphatidylserine IgA",
+   "s": "imm"
+  },
+  "serology__htlv_ab": {
+   "a": "add",
+   "n": "HTLV I/II Antibody",
+   "s": "ser"
+  },
+  "serology__western_blot_for_htlv": {
+   "a": "add",
+   "n": "HTLV confirmatory test (Western blot)",
+   "s": "ser"
+  },
+  "serology__hav_igg": {
+   "a": "add",
+   "n": "HAV antibody IgG",
+   "s": "ser"
+  },
+  "serology__chlamydia_pneumonia_igg": {
+   "a": "add",
+   "n": "Chlamydia pneumoniae IgG",
+   "s": "ser"
+  },
+  "serology__chlamydia_trachomatis_igm": {
+   "a": "add",
+   "n": "Chlamydia trachomatis IgM",
+   "s": "ser"
+  },
+  "serology__chlamydia_trachomatis_igg": {
+   "a": "add",
+   "n": "Chlamydia trachomatis IgG",
+   "s": "ser"
+  },
+  "serology__epstein_barr_virus_ebv_igg": {
+   "a": "add",
+   "n": "Epstein-Barr Virus (EBV) IgG",
+   "s": "ser"
+  },
+  "molecular_diagnostic__varicella_zoster_virus_vzv_pcr": {
+   "a": "add",
+   "n": "VZV PCR (Blood)",
+   "s": "mol"
+  },
+  "molecular_diagnostic__alkhurma_pcr": {
+   "a": "add",
+   "n": "Alkhurma hemorrhagic fever virus PCR",
+   "s": "mol"
+  },
+  "molecular_diagnostic__crimean_congo_cchf_pcr": {
+   "a": "add",
+   "n": "Crimean-Congo hemorrhagic fever (CCHF) PCR",
+   "s": "mol"
+  },
+  "molecular_diagnostic__rift_valley_fever_rvf_pcr": {
+   "a": "add",
+   "n": "Rift Valley fever (RVF) PCR",
+   "s": "mol"
+  },
+  "molecular_diagnostic__chikungunya_pcr": {
+   "a": "add",
+   "n": "Chikungunya PCR",
+   "s": "mol"
+  },
+  "molecular_diagnostic__legionella_pneumophila_pcr": {
+   "a": "add",
+   "n": "Legionella pneumophila PCR",
+   "s": "mol"
+  },
+  "molecular_diagnostic__bocavirus_pcr": {
+   "a": "add",
+   "n": "Bocavirus PCR",
+   "s": "mol"
+  },
+  "molecular_diagnostic__mycoplasma_pneumonia_pcr": {
+   "a": "add",
+   "n": "Mycoplasma pneumoniae PCR (CSF)",
+   "s": "mol"
+  },
+  "molecular_diagnostic__streptococcus_pyogenes_pcr": {
+   "a": "add",
+   "n": "Streptococcus pyogenes PCR (CSF)",
+   "s": "mol"
+  },
+  "mycobacteriology__routine_culture_for_tb": {
+   "a": "add",
+   "n": "TB culture (Mycobacterium tuberculosis)",
+   "s": "micro"
+  },
+  "mycobacteriology__sensitivity_for_tb": {
+   "a": "add",
+   "n": "TB drug sensitivity (susceptibility testing)",
+   "s": "micro"
+  },
+  "mycobacteriology__tb_mycobacterium_tuberculosis_complex_including_rifampicin_sensitivity_test_genexpert_pcr": {
+   "a": "add",
+   "n": "TB GeneXpert MTB/RIF PCR (incl. rifampicin resistance)",
+   "s": "micro"
+  },
+  "mycobacteriology__tb_ntm_nontuberculous_mycobacteria_genexpert_pcr": {
+   "a": "add",
+   "n": "NTM (non-tuberculous mycobacteria) GeneXpert PCR",
+   "s": "micro"
+  },
+  "mycobacteriology__mtbmdr_mycobacterium_tuberculosis_resistance_to_first_line_anti_tuberculosis_drugs_rifampicingenexpert_pcr": {
+   "a": "add",
+   "n": "TB GeneXpert MTB/MDR PCR (first-line drug resistance)",
+   "s": "micro"
+  },
+  "immunology__panel_foods_allergens_panel": {
+   "a": "panel",
+   "n": "Specific IgE panel — Food allergens (Euroimmun)",
+   "s": "imm"
+  },
+  "immunology__panel_other_food_allergens_panel": {
+   "a": "panel",
+   "n": "Specific IgE panel — Food allergens (other foods) (Euroimmun)",
+   "s": "imm"
+  },
+  "immunology__panel_pediatric_allergens_gulf_euroimmune_allergy_testing_pediatric_allergens_gulf_euroimmune_allergy_testing": {
+   "a": "panel",
+   "n": "Specific IgE panel — Pediatric allergens (Gulf) (Euroimmun)",
+   "s": "imm"
+  },
+  "immunology__panel_inhalation_allergens_gulf_euroimmune_allergy_testing": {
+   "a": "panel",
+   "n": "Specific IgE panel — Inhalation allergens (Gulf) (Euroimmun)",
+   "s": "imm"
+  },
+  "immunology__panel_house_dust_allergens_panel": {
+   "a": "panel",
+   "n": "Specific IgE panel — House dust allergens (Euroimmun)",
+   "s": "imm"
+  },
+  "immunology__panel_animal_allergens_panel": {
+   "a": "panel",
+   "n": "Specific IgE panel — Animal allergens (Euroimmun)",
+   "s": "imm"
+  },
+  "immunology__panel_allergens_weed_pollens_panel": {
+   "a": "panel",
+   "n": "Specific IgE panel — Weed pollen allergens (Euroimmun)",
+   "s": "imm"
+  },
+  "immunology__panel_tree_pollens_allergens_panel": {
+   "a": "panel",
+   "n": "Specific IgE panel — Tree pollen allergens (1) (Euroimmun)",
+   "s": "imm"
+  },
+  "immunology__panel_tree_pollens_allergens_panel_2": {
+   "a": "panel",
+   "n": "Specific IgE panel — Tree pollen allergens (2) (Euroimmun)",
+   "s": "imm"
+  },
+  "immunology__panel_microorganism_mix_allergens_panel": {
+   "a": "panel",
+   "n": "Specific IgE panel — Microorganism mix allergens (Euroimmun)",
+   "s": "imm"
+  },
+  "molecular_diagnostic__hepatitis_c_virus_hcv_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__hepatitis_b_virus_hbv_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__human_immune_virus_hiv_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__cytomegalovirus_cmv_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__epstein_barr_virus_ebv_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__herpes_simplex_virus_hsv_i_ii_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__coronavirus_cov_19_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__influenza_a_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__influenza_b_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__rsv_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__dengue_fever_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__mycoplasma_pneumoniae_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__bordetella_pertussis_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__influenza_a_subtype_h1n12009_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__influenza_a_subtype_h1_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__influenza_a_subtype_h3_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__coronavirus_229e_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__coronavirus_hku1_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__coronavirus_nl63_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__coronavirus_oc43_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__parainfluenza_virus_1_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__parainfluenza_virus_2_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__parainfluenza_virus_3_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__parainfluenza_virus_4_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__adenovirus_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__respiratory_syncytial_virus_ab_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__human_metapneumovirus_ab_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__rhinovirusenterovirus_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__sars_cov_2_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__escherichia_coli_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__homophiles_influenza_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__listeria_monocytogenes_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__neisseriameningitidis_encapsulated_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__streptococcus_agalactiae_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__streptococcus_pneumonia_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__enterovirus_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__herpes_simplex_virus_1_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__herpes_simplex_virus_2_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__human_herpes_virus_6_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__human_parechovirus_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__varicella_zoster_virus_vzv_panel_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__cryptococcus_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__neoformansgattii_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__vibrio_cholera_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__campylobacter_spp_cjejunicupsaliensis_ccoli_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__salmonella_spp_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__clostridium_difficile_tcdatcdb_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__yersinia_enterocolitica_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__enteroaggregative_e_coli_eaec_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__enterotoxigenic_e_coli_etec_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__shiga_like_toxin_producing_ecoli_stec_stx1stx2_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__shiga_like_toxin_producing_ecoli_stec_o157h7_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__enteropathogenic_e_coli_epec_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__shigellaenteroinvasive_e_coli_eiec_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__plesiomonas_shigelloides_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__sapovirusgigiigivgv_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__norovirus_gi_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__norovirus_gii_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__rotavirus_a_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__astrovirus_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__human_adenovirus_f40f41_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__cryptosporidium_spp_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__entamoeba_histolitica_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__giardia_lambila_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__cyclospora_cayetanensis_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__ct_chalymadia_trachomatis_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__ngnesseria_gonorhoea_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__mgmycoplasma_genitalium_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__tv_tichomnoas_vaginalis_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__chlamydia_trachomatis_ct_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__neisseria_gonorrhoeae_ng_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__mycoplasma_genitalium_mg_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__trichomonas_vaginalis_tv_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__mycoplasma_hominins_mh_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__ureaplasma_urealyticum_uu_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__ureaplasma_parvum_up_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__cytomegalovirus_cmv_pcr_2": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__haemophilus_ducreyihd_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__herps_simplex_virus_type1_hsv1_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__herps_simplex_virus_type2_hsv2_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__lymphogranuloma_venereum_lgv_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__treponema_pallidum_tp_pcr": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__varicella_zoster_virus_vzv_pcr_2": {
+   "a": "dup"
+  },
+  "molecular_diagnostic__detection_of_high_risk_types_of_human_papilloma_virus_pcr": {
+   "a": "dup"
+  },
+  "serology__dengue_igg": {
+   "a": "dup"
+  },
+  "serology__dengue_igm": {
+   "a": "dup"
+  },
+  "serology__dengue_nsi": {
+   "a": "dup"
+  },
+  "serology__hepatitis_c_virus_hcv_ab": {
+   "a": "dup"
+  },
+  "serology__human_immune_virus_hiv_ab": {
+   "a": "dup"
+  },
+  "serology__hav_igm": {
+   "a": "dup"
+  },
+  "serology__hev": {
+   "a": "dup"
+  },
+  "serology__hepatitis_b_surface_antigen_hbs_ag": {
+   "a": "dup"
+  },
+  "serology__hepatitis_b_surface_antibodies_anti_hbs": {
+   "a": "dup"
+  },
+  "serology__hepatitis_b_core_total_hbc": {
+   "a": "dup"
+  },
+  "serology__hepatitis_b_core_igm_hbc_igm": {
+   "a": "dup"
+  },
+  "serology__hepatitis_b_envelope_antigen_hbe_ag": {
+   "a": "dup"
+  },
+  "serology__hepatitis_b_envelope_antibody_anti_hbe": {
+   "a": "dup"
+  },
+  "serology__hdv_ab": {
+   "a": "dup"
+  },
+  "serology__syphilis_ab_by_eliza": {
+   "a": "dup"
+  },
+  "serology__rapid_plasma_reagin_rpr_for_syphilis_titer": {
+   "a": "dup"
+  },
+  "serology__treponema_palladium_hemagglutination_assay_tpha": {
+   "a": "dup"
+  },
+  "serology__hbv_neutralization": {
+   "a": "dup"
+  },
+  "serology__riba_hcv": {
+   "a": "dup"
+  },
+  "serology__western_blot_for_hiv": {
+   "a": "dup"
+  },
+  "serology__toxoplasmosis_igm": {
+   "a": "dup"
+  },
+  "serology__toxoplasmosis_igg": {
+   "a": "dup"
+  },
+  "serology__rubella_igg": {
+   "a": "dup"
+  },
+  "serology__rubella_igm": {
+   "a": "dup"
+  },
+  "serology__cytomegalovirus_igg_cmv_igg": {
+   "a": "dup"
+  },
+  "serology__cytomegalovirus_igg_cmv_igm": {
+   "a": "dup"
+  },
+  "serology__herpes_simplex_virus_type_1_igg": {
+   "a": "dup"
+  },
+  "serology__herpes_simplex_virus_type_1_igm": {
+   "a": "dup"
+  },
+  "serology__herpes_simplex_virus_type_2_igg": {
+   "a": "dup"
+  },
+  "serology__herpes_simplex_virus_type_2_igm": {
+   "a": "dup"
+  },
+  "serology__chlamydia_pneumonia_igm": {
+   "a": "dup"
+  },
+  "serology__mycoplasma_igm": {
+   "a": "dup"
+  },
+  "serology__mycoplasma_igg": {
+   "a": "dup"
+  },
+  "serology__epstein_barr_virus_ebv_igm": {
+   "a": "dup"
+  },
+  "serology__parvovirusp19_igm": {
+   "a": "dup"
+  },
+  "serology__parvovirusp19_igg": {
+   "a": "dup"
+  },
+  "serology__varicella_zoster_virus_vzv_igm": {
+   "a": "dup"
+  },
+  "serology__varicella_zoster_virus_vzv_igg": {
+   "a": "dup"
+  },
+  "serology__mumps_igm": {
+   "a": "dup"
+  },
+  "serology__mumps_igg": {
+   "a": "dup"
+  },
+  "serology__measles_igm": {
+   "a": "dup"
+  },
+  "serology__measles_igg": {
+   "a": "dup"
+  },
+  "immunology__ama_ifa_ant_mitochondrial_antibody": {
+   "a": "dup"
+  },
+  "immunology__ana_antinuclear_antibody": {
+   "a": "dup"
+  },
+  "immunology__anti_dna_ds": {
+   "a": "dup"
+  },
+  "immunology__asma_anti_smooth_muscle_antibody": {
+   "a": "dup"
+  },
+  "immunology__lkm_ab_liver_kidney_microsomal_ag": {
+   "a": "dup"
+  },
+  "immunology__anti_ss_b_la_abs": {
+   "a": "dup"
+  },
+  "immunology__anti_ss_a_ro_abs": {
+   "a": "dup"
+  },
+  "immunology__anti_centromere": {
+   "a": "dup"
+  },
+  "immunology__anti_jo_1": {
+   "a": "dup"
+  },
+  "immunology__anti_sm_anti_smith": {
+   "a": "dup"
+  },
+  "immunology__anti_topo_iscl_70": {
+   "a": "dup"
+  },
+  "immunology__anti_u1_rnp": {
+   "a": "dup"
+  },
+  "immunology__asot_antistreptolysin": {
+   "a": "dup"
+  },
+  "immunology__crpc_reactive_protein": {
+   "a": "dup"
+  },
+  "immunology__rfrheumatoid_factor": {
+   "a": "dup"
+  },
+  "immunology__immunoglobulin_g_igg": {
+   "a": "dup"
+  },
+  "immunology__immunoglobulin_m_igm": {
+   "a": "dup"
+  },
+  "immunology__immunoglobulin_a_iga": {
+   "a": "dup"
+  },
+  "immunology__c3_complement_3": {
+   "a": "dup"
+  },
+  "immunology__c4_complement_4": {
+   "a": "dup"
+  },
+  "immunology__anti_ccp_anti_cyclic_citrullinated_peptide": {
+   "a": "dup"
+  },
+  "immunology__anti_dna_ds_elisa": {
+   "a": "dup"
+  },
+  "immunology__p_anca_perinuclear": {
+   "a": "dup"
+  },
+  "immunology__anticardiolipin_igg": {
+   "a": "dup"
+  },
+  "immunology__anticardiolipin_igm": {
+   "a": "dup"
+  },
+  "immunology__β2_glycoprotein_1_igg": {
+   "a": "dup"
+  },
+  "immunology__β2_glycoprotein_1_igm": {
+   "a": "dup"
+  },
+  "immunology__tissuetransglutaminase_igg_ttg_igg": {
+   "a": "dup"
+  },
+  "immunology__tissuetransglutaminase_iga_ttg_iga": {
+   "a": "dup"
+  },
+  "immunology__anti_gliadin_igg": {
+   "a": "dup"
+  },
+  "immunology__anti_gliadin_iga": {
+   "a": "dup"
+  },
+  "immunology__anti_helicobacter_pylori_igm_h_pylori_igm_abs": {
+   "a": "dup"
+  },
+  "immunology__thyroid_anti_thyroglobulin_ab": {
+   "a": "dup"
+  },
+  "immunology__tpo_thyroid_anti_peroxidase_thyroid_anti_microsomal_ab": {
+   "a": "dup"
+  },
+  "immunology__anti_phosphatidylserine_igm": {
+   "a": "dup"
+  },
+  "immunology__anti_phosphatidylserine_igg": {
+   "a": "dup"
+  },
+  "immunology__anti_islet_cell_antibody": {
+   "a": "dup"
+  },
+  "immunology__anti_gad": {
+   "a": "dup"
+  },
+  "immunology__aige_immunoglobulin_e_total_quantitative": {
+   "a": "dup"
+  },
+  "immunology__specific_ige_for_following_panels": {
+   "a": "dup"
+  },
+  "immunology__food_mix_fx5": {
+   "a": "member"
+  },
+  "immunology__egg_white_f1": {
+   "a": "member"
+  },
+  "immunology__milk_f2": {
+   "a": "member"
+  },
+  "immunology__fish_f3": {
+   "a": "member"
+  },
+  "immunology__wheat_f4": {
+   "a": "member"
+  },
+  "immunology__peanut_f13": {
+   "a": "member"
+  },
+  "immunology__soya_bean_f14": {
+   "a": "member"
+  },
+  "immunology__sea_food_mix_fx2": {
+   "a": "member"
+  },
+  "immunology__fishf3": {
+   "a": "member"
+  },
+  "immunology__shrimp_f24": {
+   "a": "member"
+  },
+  "immunology__tuna_f40": {
+   "a": "member"
+  },
+  "immunology__weed_pollens_wx2": {
+   "a": "member"
+  },
+  "immunology__ambrosia_psilostachya_w2": {
+   "a": "member"
+  },
+  "immunology__artemisia_vulgaris_w6": {
+   "a": "member"
+  },
+  "immunology__plantago_lanceolate_w9": {
+   "a": "member"
+  },
+  "immunology__chenopodium_album_w10": {
+   "a": "member"
+  },
+  "immunology__atriplex_lentiformis_w15": {
+   "a": "member"
+  },
+  "immunology__ambrosia_psilostachya_w2_2": {
+   "a": "member"
+  },
+  "immunology__tree_pollens_tx5": {
+   "a": "member"
+  },
+  "immunology__acer_negundo_t1": {
+   "a": "member"
+  },
+  "immunology__betula_verrucosa_t3": {
+   "a": "member"
+  },
+  "immunology__fagus_grandifolia_t5": {
+   "a": "member"
+  },
+  "immunology__quercus_alba_t7": {
+   "a": "member"
+  },
+  "immunology__juglans_californica_t10": {
+   "a": "member"
+  },
+  "immunology__animal_mix_ex1": {
+   "a": "member"
+  },
+  "immunology__cat_epithelium_e1": {
+   "a": "member"
+  },
+  "immunology__horse_dander_e3": {
+   "a": "member"
+  },
+  "immunology__cow_dander_e4": {
+   "a": "member"
+  },
+  "immunology__dog_dander_e5": {
+   "a": "member"
+  },
+  "immunology__dog_epithelium_e2": {
+   "a": "member"
+  },
+  "immunology__sheep_epithelium_e81": {
+   "a": "member"
+  },
+  "immunology__chicken_feather_e85": {
+   "a": "member"
+  },
+  "immunology__house_dust_mix_hx2": {
+   "a": "member"
+  },
+  "immunology__dermatophagoides_farina_d1": {
+   "a": "member"
+  },
+  "immunology__dermatophagoides_pteronyssinus_d2": {
+   "a": "member"
+  },
+  "immunology__holister_stier_labs_h1": {
+   "a": "member"
+  },
+  "immunology__blatella_germanica_i6": {
+   "a": "member"
+  },
+  "immunology__grass_pollens_allergens_panel": {
+   "a": "member"
+  },
+  "immunology__grass_pollens_mix_gx2": {
+   "a": "member"
+  },
+  "immunology__cynodon_dactylon_g2": {
+   "a": "member"
+  },
+  "immunology__lolium_perenne_g5": {
+   "a": "member"
+  },
+  "immunology__phleum_pretense_g6": {
+   "a": "member"
+  },
+  "immunology__poa_pratensis_g8": {
+   "a": "member"
+  },
+  "immunology__sorghum_halepense_g10": {
+   "a": "member"
+  },
+  "immunology__bromus_interims_g11": {
+   "a": "member"
+  },
+  "immunology__tree_pollens_tx6": {
+   "a": "member"
+  },
+  "immunology__acer_negundo_t1_2": {
+   "a": "member"
+  },
+  "immunology__betula_verrucosa_t3_2": {
+   "a": "member"
+  },
+  "immunology__fagus_grandifolia_t5_2": {
+   "a": "member"
+  },
+  "immunology__quercus_alba_t7_2": {
+   "a": "member"
+  },
+  "immunology__juglans_californica_t10_2": {
+   "a": "member"
+  },
+  "immunology__microorganism_mix_mx2": {
+   "a": "member"
+  },
+  "immunology__cladosporium_herbarum_m2": {
+   "a": "member"
+  },
+  "immunology__aspergillus_fumigatus_m3": {
+   "a": "member"
+  },
+  "immunology__candida_ulbicans_m5": {
+   "a": "member"
+  },
+  "immunology__alternaria_altemata_m6": {
+   "a": "member"
+  },
+  "immunology__barley_f6": {
+   "a": "member"
+  },
+  "immunology__rice_f9": {
+   "a": "member"
+  },
+  "immunology__sesame_seed_f10": {
+   "a": "member"
+  },
+  "immunology__buck_wheat_f11": {
+   "a": "member"
+  },
+  "immunology__tomato_f25": {
+   "a": "member"
+  },
+  "immunology__orange_f33": {
+   "a": "member"
+  },
+  "immunology__blue_mussel_f3": {
+   "a": "member"
+  },
+  "immunology__salmon_f41": {
+   "a": "member"
+  },
+  "immunology__gluten_f79": {
+   "a": "member"
+  },
+  "immunology__chicken_meat_f83": {
+   "a": "member"
+  },
+  "immunology__mango_fruit_f91": {
+   "a": "member"
+  },
+  "immunology__banana_f92": {
+   "a": "member"
+  },
+  "immunology__cacao_f93": {
+   "a": "member"
+  },
+  "immunology__gelatin_bovine_c74": {
+   "a": "member"
+  },
+  "immunology__grass_mix_gx": {
+   "a": "member"
+  },
+  "immunology__birch_t3": {
+   "a": "member"
+  },
+  "immunology__mugwort_w6": {
+   "a": "member"
+  },
+  "immunology__dermatophagoides_pter_d1": {
+   "a": "member"
+  },
+  "immunology__dermatophagoides_farnae_d2": {
+   "a": "member"
+  },
+  "immunology__cat_e1": {
+   "a": "member"
+  },
+  "immunology__dog_e2": {
+   "a": "member"
+  },
+  "immunology__horse_e3": {
+   "a": "member"
+  },
+  "immunology__caldosporium_herbarium_m2": {
+   "a": "member"
+  },
+  "immunology__aspergillus_fumigatus_m3_2": {
+   "a": "member"
+  },
+  "immunology__alternaria_alternata_m6": {
+   "a": "member"
+  },
+  "immunology__egg_white_f1_2": {
+   "a": "member"
+  },
+  "immunology__egg_yolk_f75": {
+   "a": "member"
+  },
+  "immunology__cows_milfk_f2": {
+   "a": "member"
+  },
+  "immunology__codfish_f3": {
+   "a": "member"
+  },
+  "immunology__alph_lactalbumin_f76": {
+   "a": "member"
+  },
+  "immunology__beta_lactalbumin_f77": {
+   "a": "member"
+  },
+  "immunology__casein_f78": {
+   "a": "member"
+  },
+  "immunology__bovine_serum_albumin_fe204": {
+   "a": "member"
+  },
+  "immunology__wheat_flour_f4": {
+   "a": "member"
+  },
+  "immunology__rice_f9_2": {
+   "a": "member"
+  },
+  "immunology__soyabean_f14": {
+   "a": "member"
+  },
+  "immunology__peanut_f13_2": {
+   "a": "member"
+  },
+  "immunology__hazelnut_f17": {
+   "a": "member"
+  },
+  "immunology__carrot_f31": {
+   "a": "member"
+  },
+  "immunology__potato_f35": {
+   "a": "member"
+  },
+  "immunology__apple_f49": {
+   "a": "member"
+  },
+  "immunology__timothy_grass_g6": {
+   "a": "member"
+  },
+  "immunology__cultivated_rye_g12": {
+   "a": "member"
+  },
+  "immunology__common_ragweed_w1": {
+   "a": "member"
+  },
+  "immunology__mugwort_w6_2": {
+   "a": "member"
+  },
+  "immunology__alder_t2": {
+   "a": "member"
+  },
+  "immunology__birch_t3_2": {
+   "a": "member"
+  },
+  "immunology__oak_t7": {
+   "a": "member"
+  },
+  "immunology__olive_t9": {
+   "a": "member"
+  },
+  "immunology__dermatophagoides_pter_d1_2": {
+   "a": "member"
+  },
+  "immunology__dermatophagoides_farnae_d2_2": {
+   "a": "member"
+  },
+  "immunology__cockroach_german_i6": {
+   "a": "member"
+  },
+  "immunology__cat_e1_2": {
+   "a": "member"
+  },
+  "immunology__dog_e2_2": {
+   "a": "member"
+  },
+  "immunology__horse_e3_2": {
+   "a": "member"
+  },
+  "immunology__penicillium_notatum_m1": {
+   "a": "member"
+  },
+  "immunology__caldosporium_herbarium_m2_2": {
+   "a": "member"
+  },
+  "immunology__aspergillus_fumigatus_m3_3": {
+   "a": "member"
+  },
+  "immunology__candida_albicans_m5": {
+   "a": "member"
+  },
+  "immunology__alternaria_alternata_m6_2": {
+   "a": "member"
+  },
+  "mycobacteriology__zn_stain_acid_fast_bacilli": {
+   "a": "dup"
+  },
+  "mycobacteriology__direct_smear": {
+   "a": "dup"
+  },
+  "mycobacteriology__indirect_smear": {
+   "a": "dup"
+  },
+  "hematology__blood_picture_cbc_including_differential_count_and_platelet_count": {
+   "a": "dup"
+  },
+  "hematology__malaria_film_confirmation": {
+   "a": "dup"
+  },
+  "clinical_chemistry__insulin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__c_peptide": {
+   "a": "dup"
+  },
+  "clinical_chemistry__hba1c": {
+   "a": "dup"
+  },
+  "clinical_chemistry__glucose": {
+   "a": "dup"
+  },
+  "clinical_chemistry__folate": {
+   "a": "dup"
+  },
+  "clinical_chemistry__vitamin_b12": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ferritin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__fsh": {
+   "a": "dup"
+  },
+  "clinical_chemistry__lh": {
+   "a": "dup"
+  },
+  "clinical_chemistry__prolactin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__estradiol_e2": {
+   "a": "dup"
+  },
+  "clinical_chemistry__testosterone": {
+   "a": "dup"
+  },
+  "clinical_chemistry__total": {
+   "a": "dup"
+  },
+  "clinical_chemistry__progesterone": {
+   "a": "dup"
+  },
+  "clinical_chemistry__cea": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ca_15_3": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ca_19_9": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ca_125": {
+   "a": "dup"
+  },
+  "clinical_chemistry__afp": {
+   "a": "dup"
+  },
+  "clinical_chemistry__psa_total": {
+   "a": "dup"
+  },
+  "clinical_chemistry__psa_free_psa": {
+   "a": "dup"
+  },
+  "clinical_chemistry__growth_hormone": {
+   "a": "dup"
+  },
+  "clinical_chemistry__insulin_growth_factor_1igf_1": {
+   "a": "dup"
+  },
+  "clinical_chemistry__insulin_growth_factor_binding_protein_3igfpb_3": {
+   "a": "dup"
+  },
+  "clinical_chemistry__cortisol": {
+   "a": "dup"
+  },
+  "clinical_chemistry__aldosterone": {
+   "a": "dup"
+  },
+  "clinical_chemistry__direct_renin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__amylase": {
+   "a": "dup"
+  },
+  "clinical_chemistry__lipase": {
+   "a": "dup"
+  },
+  "clinical_chemistry__tsh": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ft3": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ft4": {
+   "a": "dup"
+  },
+  "clinical_chemistry__pth": {
+   "a": "dup"
+  },
+  "clinical_chemistry__bhcg": {
+   "a": "dup"
+  },
+  "clinical_chemistry__vitamin_d_25_oh_vitamin_d_total": {
+   "a": "dup"
+  },
+  "clinical_chemistry__carbamazepine": {
+   "a": "dup"
+  },
+  "clinical_chemistry__digoxin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__gentamicin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__phenobarbital": {
+   "a": "dup"
+  },
+  "clinical_chemistry__phenytoin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__valproic_acid": {
+   "a": "dup"
+  },
+  "clinical_chemistry__vancomycin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__amikacin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__cylclosporin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__tacrolimus": {
+   "a": "dup"
+  },
+  "clinical_chemistry__methotrexate": {
+   "a": "dup"
+  },
+  "clinical_chemistry__acetaminophen": {
+   "a": "dup"
+  },
+  "clinical_chemistry__salicylate": {
+   "a": "dup"
+  },
+  "clinical_chemistry__alkaline_phosphatase_alp": {
+   "a": "dup"
+  },
+  "clinical_chemistry__phosphorus": {
+   "a": "dup"
+  },
+  "clinical_chemistry__na": {
+   "a": "dup"
+  },
+  "clinical_chemistry__k": {
+   "a": "dup"
+  },
+  "clinical_chemistry__calcium": {
+   "a": "dup"
+  },
+  "clinical_chemistry__magnesium": {
+   "a": "dup"
+  },
+  "clinical_chemistry__chloride": {
+   "a": "dup"
+  },
+  "clinical_chemistry__alt": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ast": {
+   "a": "dup"
+  },
+  "clinical_chemistry__gamma_glutamyltransferase_ggt": {
+   "a": "dup"
+  },
+  "clinical_chemistry__total_bilirubin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__direct_bilirubin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__total_proteins": {
+   "a": "dup"
+  },
+  "clinical_chemistry__serum_albumin": {
+   "a": "dup"
+  },
+  "clinical_chemistry__blood_urea": {
+   "a": "dup"
+  },
+  "clinical_chemistry__blood_urea_nitrogen": {
+   "a": "dup"
+  },
+  "clinical_chemistry__creatinine": {
+   "a": "dup"
+  },
+  "clinical_chemistry__uric_acid": {
+   "a": "dup"
+  },
+  "clinical_chemistry__albumin_creatinine_ratioacr": {
+   "a": "dup"
+  },
+  "clinical_chemistry__iron": {
+   "a": "dup"
+  },
+  "clinical_chemistry__tibc": {
+   "a": "dup"
+  },
+  "clinical_chemistry__uibc_unsaturated_binding_capacity": {
+   "a": "dup"
+  },
+  "clinical_chemistry__transferrin_saturation": {
+   "a": "dup"
+  },
+  "clinical_chemistry__total_cholesterol": {
+   "a": "dup"
+  },
+  "clinical_chemistry__low_density_lipoprotein_ldl_cholesterol": {
+   "a": "dup"
+  },
+  "clinical_chemistry__high_density_lipoprotein_hdl_cholesterol": {
+   "a": "dup"
+  },
+  "clinical_chemistry__triglycerides": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ck_total": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ck_mb": {
+   "a": "dup"
+  },
+  "clinical_chemistry__ldh": {
+   "a": "dup"
+  }
+ }
+}
