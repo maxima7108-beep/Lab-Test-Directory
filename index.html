@@ -1640,6 +1640,16 @@ html[lang=en] .stb span b{margin-inline-end:6px}
 .mrlb .mrll{display:inline-flex!important;align-items:center;gap:6px;margin-top:6px;padding:0!important;border:0!important;background:none!important;border-radius:0!important;color:#8fd3ff!important;font-size:14px!important;font-weight:700;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:4px;cursor:pointer}
 .mrlb .mrll svg{width:16px;height:16px;flex:none}.mrlb .mrll .ext{width:14px;height:14px;opacity:.9}
 .mrlb .mrll:active,.mrlb .mrll:hover{color:#fff!important}
+
+/* v2.9.4 sheet scrolling */
+@media (max-width:700px),(pointer:coarse){
+ .sl i{transition:none!important;transform:none!important;inset:0!important;will-change:auto!important}
+ .sl i:not(:first-child){display:none!important}.sl i:first-child{opacity:1!important}
+ .sldots{display:none!important}
+ .qbig .tubes svg{animation:none!important}
+ .dr{will-change:auto;contain:layout paint}
+ .dr.on{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -1727,7 +1737,7 @@ html[lang=en] .stb span b{margin-inline-end:6px}
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 2.9.3</span><span>Build <span id="bnum">20261212221500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 2.9.4</span><span>Build <span id="bnum">20261212222500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -1955,11 +1965,14 @@ function open(id,push=true){hideKb();const t=D.find(x=>x.id===id);if(!t)return;c
  <button class="em2" type="button" id="askMail">${MAILI}${S.lang==="ar"?"إيميل مدير المختبر":"Email the director"}</button>
 </div></div>`;
  dr.querySelector(".db").scrollTop=0;
- clearInterval(window._sl);{const L=dr.querySelectorAll(".sl i"),Dt=dr.querySelectorAll(".sldots i");let k=0;window._sl=setInterval(()=>{if(!L.length)return;L[k].classList.remove("on");Dt[k]&&Dt[k].classList.remove("on");k=(k+1)%L.length;L[k].classList.add("on");Dt[k]&&Dt[k].classList.add("on")},5500)}
- $("back").classList.add("on");dr.classList.add("on");document.body.style.overflow="hidden";
+ clearInterval(window._sl);if(!MOB()){const L=dr.querySelectorAll(".sl i"),Dt=dr.querySelectorAll(".sldots i");let k=0;window._sl=setInterval(()=>{if(!L.length)return;L[k].classList.remove("on");Dt[k]&&Dt[k].classList.remove("on");k=(k+1)%L.length;L[k].classList.add("on");Dt[k]&&Dt[k].classList.add("on")},5500)}
+ $("back").classList.add("on");dr.classList.add("on");document.body.style.overflow="hidden";lockB();
  if(push)try{history.replaceState(null,"","#t"+id)}catch(e){}
  $("x").onclick=close;$("cp").onclick=()=>copy(summary(t));$("askMail").onclick=()=>emSheet("LAB TUBE — "+t.n,"Test: "+t.n+"\nSpecimen: "+t.sp+"\nTube: "+t.c+"\n\n");$("askLab").onclick=()=>waOpen(T("askMsg")+t.n+" ("+t.sp+")");dr.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(a==="edit")edit(t.id);else if(a==="dup")edit(t.id,true);else delTest(t.id)});dr.querySelectorAll(".rel button").forEach(b=>b.onclick=()=>open(+b.dataset.id));drag()}
-function close(){clearInterval(window._sl);$("back").classList.remove("on");$("dr").classList.remove("on");$("dr").style.transform="";$("side").classList.remove("on");document.body.style.overflow="";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+const MOB=()=>matchMedia("(max-width:700px),(pointer:coarse)").matches;let _lk=null;
+function lockB(){if(_lk!==null||!MOB())return;_lk=scrollY;const b=document.body.style;b.position="fixed";b.top=(-_lk)+"px";b.left="0";b.right="0";b.width="100%"}
+function unlockB(){if(_lk===null)return;const y=_lk;_lk=null;const b=document.body.style;b.position="";b.top="";b.left="";b.right="";b.width="";scrollTo(0,y)}
+function close(){clearInterval(window._sl);unlockB();$("back").classList.remove("on");$("dr").classList.remove("on");$("dr").style.transform="";$("side").classList.remove("on");document.body.style.overflow="";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 function drag(){const h=$("dh"),d=$("dr");let y0=null,dy=0;
  h.onpointerdown=e=>{if(innerWidth>700||e.target.closest("button"))return;if(!e.target.closest(".grab")&&(e.clientY-h.getBoundingClientRect().top)>34)return;if(d.scrollTop>2)return;y0=e.clientY;dy=0;d.style.transition="none";try{h.setPointerCapture(e.pointerId)}catch(z){}};
  h.onpointercancel=()=>{if(y0===null)return;d.style.transition="";d.style.transform="";y0=null};
@@ -2070,7 +2083,7 @@ function edit(id,dup){if(!S.admin)return;const src=id==null?null:D.find(x=>x.id=
   rec.b=bucketOf(rec.hr);if(t.inc)rec.inc=t.inc;if(t.mid)rec.mid=t.mid;if($("eMrl").checked){rec.dest="mrl";rec.so=true}if($("eOff").checked){rec.off=true;rec.offn=v("eOn");rec.offd=t.offd||nToday();if(v("eOe"))rec.offe=v("eOe")}
   if(isNew)D.push(prep(rec));else{const i=D.findIndex(x=>x.id===src.id);D[i]=prep(rec)}
   saveDraft();render();open(rec.id,false);toast(T("saved"))};
- dr.querySelector(".db").scrollTop=0;$("back").classList.add("on");dr.classList.add("on");document.body.style.overflow="hidden";drag();setTimeout(()=>{if(innerWidth>700)$("eN").focus()},350)}
+ dr.querySelector(".db").scrollTop=0;$("back").classList.add("on");dr.classList.add("on");document.body.style.overflow="hidden";lockB();drag();setTimeout(()=>{if(innerWidth>700)$("eN").focus()},350)}
 const MRLA="https://mrltam.github.io/mrl-pulse/data/availability.json";
 function mrlSync(){if(!/^https?:$/.test(location.protocol)||!D.some(t=>t.mid))return;const ac=typeof AbortController!=="undefined"?new AbortController():null;const tm=setTimeout(()=>ac&&ac.abort(),9000);
  fetch(MRLA+"?r="+Date.now(),{cache:"no-store",signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():null).then(a=>{clearTimeout(tm);if(!a||!a.tests)return;
@@ -2395,7 +2408,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261212221500";
+const BUILD="20261212222500";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
