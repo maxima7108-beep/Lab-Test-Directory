@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data.json")
 DEC = os.path.join(ROOT, "mrl-sync", "decisions.json")
 LOG = os.path.join(ROOT, "mrl-sync", "last-sync.json")
+SNAP = os.path.join(ROOT, "mrl-sync", "snapshot.json")  # MRL values last applied, so admin edits are kept unless MRL itself changes
 ORD = ["chem", "tdm", "horm", "hem", "imm", "ser", "bb", "flow", "mol", "cyto", "micro", "para", "histo"]
 
 SP = {"SERUM": ("Serum", ["serum"]), "PLASMA": ("Plasma", ["plasma"]), "SERUM/PLASMA": ("Serum/plasma", ["serum", "plasma"]),
@@ -80,6 +81,8 @@ def main():
 
     undecided = [x for x in M["tests"] if x["id"] not in D] + [p for p in M.get("panels", []) if p["id"] not in D]
     added, removed, updated = [], [], []
+    snap = json.load(open(SNAP, encoding="utf-8")) if os.path.exists(SNAP) else {}
+    snap_new = dict(snap)
 
     # 1) remove tests MRL no longer lists
     keep = []
@@ -93,6 +96,8 @@ def main():
 
     # 2) add / update decided entries
     by_mid = {t["mid"]: t for t in tests if t.get("mid")}
+    # tests the admin detached from MRL (MRL box unticked in the app) keep "xmid": never re-add or update them
+    detached = {t["xmid"] for t in tests if t.get("xmid")}
     nid = max([t["id"] for t in tests] + [-1]) + 1
     for mid, d in D.items():
         if d.get("a") not in ("add", "panel"):
@@ -107,6 +112,8 @@ def main():
             first = next((x for x in M["tests"] if x.get("panel_id") == mid), {"sample_type": "SERUM", "tube_color": "RED", "tat": "7 DAYS"})
             f = fields(first)
             f["inc"] = members.get(mid, [])
+        if mid in detached:
+            continue
         t = by_mid.get(mid)
         if t is None:
             rec = {"id": nid, "n": d["n"], "s": d.get("s", "imm"), **{k: f[k] for k in ("sp", "c")}, "v": "", "h": "", "t": f["t"], "st": "",
@@ -123,9 +130,17 @@ def main():
                     pos = i
                     break
             tests.insert(pos, rec)
+            raw = mrl[mid] if d["a"] == "add" else first
+            snap_new[mid] = {"sample_type": raw.get("sample_type"), "tube_color": raw.get("tube_color"), "tat": raw.get("tat"), "inc": f.get("inc")}
             by_mid[mid] = rec
             added.append(rec["n"])
         else:
+            raw = mrl[mid] if d["a"] == "add" else first
+            key = {"sample_type": raw.get("sample_type"), "tube_color": raw.get("tube_color"), "tat": raw.get("tat"), "inc": f.get("inc")}
+            prev = snap.get(mid)
+            snap_new[mid] = key
+            if prev is None or prev == key:
+                continue  # MRL unchanged since last applied -> keep the admin's own edits
             ch = [k for k in ("sp", "sg", "c", "tb", "t", "hr", "b", "inc") if k in f and t.get(k) != f[k]]
             if ch:
                 for k in ch:
@@ -153,6 +168,8 @@ def main():
                 cfg["notes"] = [n for n in cfg.get("notes", []) if not str(n.get("id", "")).startswith("mrlsync")]
             with open(DATA, "w", encoding="utf-8") as fh:
                 json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+        with open(SNAP, "w", encoding="utf-8") as fh:
+            json.dump(snap_new, fh, ensure_ascii=False, indent=0)
         with open(LOG, "w", encoding="utf-8") as fh:
             json.dump(report, fh, ensure_ascii=False, indent=1)
     sys.exit(3 if undecided else 0)

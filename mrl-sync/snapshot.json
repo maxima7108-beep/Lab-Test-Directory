@@ -1,0 +1,440 @@
+{
+"clinical_chemistry__free_testosterone": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"clinical_chemistry__estrogen": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "3 DAYS",
+"inc": null
+},
+"clinical_chemistry__17_oh_progestrone": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"clinical_chemistry__ctx_1cross_laps": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"clinical_chemistry__theophylline": {
+"sample_type": "SERUM/PLASMA",
+"tube_color": "RED",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__sirolmus": {
+"sample_type": "SERUM/PLASMA",
+"tube_color": "RED",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__lithium": {
+"sample_type": "SERUM/PLASMA",
+"tube_color": "RED",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__amphetamine": {
+"sample_type": "URINE",
+"tube_color": "URINE CONTAINER",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__barbiturates": {
+"sample_type": "URINE",
+"tube_color": "URINE CONTAINER",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__benzodiazepines": {
+"sample_type": "URINE",
+"tube_color": "URINE CONTAINER",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__cannabinoid": {
+"sample_type": "URINE",
+"tube_color": "URINE CONTAINER",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__cocaine": {
+"sample_type": "URINE",
+"tube_color": "URINE CONTAINER",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__ethanol": {
+"sample_type": "URINE",
+"tube_color": "URINE CONTAINER",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__opiate": {
+"sample_type": "URINE",
+"tube_color": "URINE CONTAINER",
+"tat": "24 hrs",
+"inc": null
+},
+"clinical_chemistry__tricyclic_tca": {
+"sample_type": "URINE",
+"tube_color": "URINE CONTAINER",
+"tat": "24 hrs",
+"inc": null
+},
+"immunology__anti_parietal_cell_antibody_apca": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"immunology__endomysial_antibodies_ema": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"immunology__c_anca_cytoplasmic": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"immunology__anti_helicobacter_pylori_igg_hpylori_igg_abs": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"immunology__anti_histone_ab": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"immunology__anti_phosphatidylserine_iga": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"serology__htlv_ab": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"serology__western_blot_for_htlv": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"serology__hav_igg": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"serology__chlamydia_pneumonia_igg": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"serology__chlamydia_trachomatis_igm": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"serology__chlamydia_trachomatis_igg": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"serology__epstein_barr_virus_ebv_igg": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": null
+},
+"molecular_diagnostic__varicella_zoster_virus_vzv_pcr": {
+"sample_type": "PLASMA",
+"tube_color": "PURPLE",
+"tat": "7 DAYS",
+"inc": null
+},
+"molecular_diagnostic__alkhurma_pcr": {
+"sample_type": "PLASMA",
+"tube_color": "PURPLE",
+"tat": "72 HOURS",
+"inc": null
+},
+"molecular_diagnostic__crimean_congo_cchf_pcr": {
+"sample_type": "PLASMA",
+"tube_color": "PURPLE",
+"tat": "72 HOURS",
+"inc": null
+},
+"molecular_diagnostic__rift_valley_fever_rvf_pcr": {
+"sample_type": "PLASMA",
+"tube_color": "PURPLE",
+"tat": "72 HOURS",
+"inc": null
+},
+"molecular_diagnostic__chikungunya_pcr": {
+"sample_type": "PLASMA",
+"tube_color": "PURPLE",
+"tat": "72 HOURS",
+"inc": null
+},
+"molecular_diagnostic__legionella_pneumophila_pcr": {
+"sample_type": "SWAB",
+"tube_color": "TRANSPORT MEDIA",
+"tat": "24 HOURS",
+"inc": null
+},
+"molecular_diagnostic__bocavirus_pcr": {
+"sample_type": "SWAB",
+"tube_color": "TRANSPORT MEDIA",
+"tat": "24 HOURS",
+"inc": null
+},
+"molecular_diagnostic__mycoplasma_pneumonia_pcr": {
+"sample_type": "CSF",
+"tube_color": "STERILE TUBE",
+"tat": "24 HOURS",
+"inc": null
+},
+"molecular_diagnostic__streptococcus_pyogenes_pcr": {
+"sample_type": "CSF",
+"tube_color": "STERILE TUBE",
+"tat": "24 HOURS",
+"inc": null
+},
+"mycobacteriology__routine_culture_for_tb": {
+"sample_type": "SPUTUM",
+"tube_color": "PLAIN TUBE/ STERILE CONTAINER",
+"tat": "42 DAYS",
+"inc": null
+},
+"mycobacteriology__sensitivity_for_tb": {
+"sample_type": "SPUTUM",
+"tube_color": "PLAIN TUBE/ STERILE CONTAINER",
+"tat": "2 DAYS",
+"inc": null
+},
+"mycobacteriology__tb_mycobacterium_tuberculosis_complex_including_rifampicin_sensitivity_test_genexpert_pcr": {
+"sample_type": "SPUTUM",
+"tube_color": "PLAIN TUBE/ STERILE CONTAINER",
+"tat": "2 DAYS",
+"inc": null
+},
+"mycobacteriology__tb_ntm_nontuberculous_mycobacteria_genexpert_pcr": {
+"sample_type": "SPUTUM",
+"tube_color": "PLAIN TUBE/ STERILE CONTAINER",
+"tat": "2 DAYS",
+"inc": null
+},
+"mycobacteriology__mtbmdr_mycobacterium_tuberculosis_resistance_to_first_line_anti_tuberculosis_drugs_rifampicingenexpert_pcr": {
+"sample_type": "SPUTUM",
+"tube_color": "PLAIN TUBE/ STERILE CONTAINER",
+"tat": "2 DAYS",
+"inc": null
+},
+"immunology__panel_foods_allergens_panel": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"Food mix (fx5)",
+"Egg white (f1)",
+"Milk (f2)",
+"Fish (f3)",
+"Wheat (f4)",
+"Peanut (f13)",
+"Soya Bean (f14)",
+"Sea food mix (fx2)",
+"Fish(f3)",
+"Shrimp (f24)",
+"Tuna (f40)"
+]
+},
+"immunology__panel_other_food_allergens_panel": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"Barley (f6)",
+"Rice (f9)",
+"Sesame Seed (f10)",
+"Buck Wheat (f11)",
+"Tomato (f25)",
+"Orange (f33)",
+"Blue Mussel (f3)",
+"Salmon (f41)",
+"Gluten (f79)",
+"Chicken Meat (f83)",
+"Mango Fruit (f91)",
+"Banana (f92)",
+"Cacao (f93)",
+"Gelatin Bovine c74)"
+]
+},
+"immunology__panel_pediatric_allergens_gulf_euroimmune_allergy_testing_pediatric_allergens_gulf_euroimmune_allergy_testing": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"Grass mix (gx)",
+"Birch (t3)",
+"Mugwort (w6)",
+"Dermatophagoides pter (d1)",
+"Dermatophagoides farnae (d2)",
+"Cat (e1)",
+"Dog (e2)",
+"Horse (e3)",
+"Caldosporium herbarium (m2)",
+"Aspergillus fumigatus (m3)",
+"Alternaria alternata (m6)",
+"Egg white (f1)",
+"Egg yolk (f75)",
+"Cow's milfk (f2)",
+"Codfish (f3)",
+"Alph Lactalbumin (f76)",
+"Beta Lactalbumin (f77)",
+"Casein (f78)",
+"Bovine Serum Albumin (fe204)",
+"Wheat flour (f4)",
+"Rice (f9)",
+"Soyabean (f14)",
+"Peanut (f13)",
+"Hazelnut (f17)",
+"Carrot (f31)",
+"Potato (f35)",
+"Apple (f49)"
+]
+},
+"immunology__panel_inhalation_allergens_gulf_euroimmune_allergy_testing": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"Timothy grass (g6)",
+"Cultivated (rye (g12)",
+"Common ragweed (w1)",
+"Mugwort (w6)",
+"Alder (t2)",
+"Birch (t3)",
+"Oak (t7)",
+"Olive (t9)",
+"Dermatophagoides pter. (d1)",
+"Dermatophagoides farnae (d2)",
+"Cockroach, German (i6)",
+"Cat (e1)",
+"Dog (e2)",
+"Horse (e3)",
+"Penicillium notatum (m1)",
+"Caldosporium herbarium (m2)",
+"Aspergillus fumigatus (m3)",
+"Candida albicans (m5)",
+"Alternaria alternata (m6)"
+]
+},
+"immunology__panel_house_dust_allergens_panel": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"House dust mix (hx2)",
+"Dermatophagoides farina (d1)",
+"Dermatophagoides pteronyssinus (d2)",
+"Holister-Stier Labs (h1)",
+"Blatella germanica (i6)",
+"Grass pollens allergens panel",
+"Grass pollens mix (gx2)",
+"Cynodon dactylon (g2)",
+"Lolium perenne (g5)",
+"Phleum pretense (g6)",
+"Poa pratensis (g8)",
+"Sorghum halepense (g10)",
+"Bromus interims (g11)"
+]
+},
+"immunology__panel_animal_allergens_panel": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"Animal mix (ex1)",
+"Cat Epithelium (e1)",
+"Horse Dander (e3)",
+"Cow Dander (e4)",
+"Dog Dander (e5)",
+"Dog Epithelium (e2)",
+"Sheep Epithelium (e81)",
+"Chicken Feather (e85)"
+]
+},
+"immunology__panel_allergens_weed_pollens_panel": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"Weed pollens (wx2)",
+"Ambrosia psilostachya (w2)",
+"Artemisia vulgaris (w6)",
+"Plantago lanceolate (w9)",
+"Chenopodium album (w10)",
+"Atriplex lentiformis (w15)",
+"Ambrosia psilostachya (w2)"
+]
+},
+"immunology__panel_tree_pollens_allergens_panel": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"Tree pollens (tx5)",
+"Acer negundo (t1)",
+"Betula verrucosa (t3)",
+"Fagus grandifolia (t5)",
+"Quercus alba (t7)",
+"Juglans californica (t10)"
+]
+},
+"immunology__panel_tree_pollens_allergens_panel_2": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"Tree pollens (tx6)",
+"Acer negundo (t1)",
+"Betula verrucosa (t3)",
+"Fagus grandifolia (t5)",
+"Quercus alba (t7)",
+"Juglans californica (t10)"
+]
+},
+"immunology__panel_microorganism_mix_allergens_panel": {
+"sample_type": "SERUM",
+"tube_color": "RED",
+"tat": "7 DAYS",
+"inc": [
+"Microorganism mix (mx2)",
+"Cladosporium herbarum (m2)",
+"Aspergillus Fumigatus (m3)",
+"Candida Ulbicans (m5)",
+"Alternaria altemata (m6)"
+]
+}
+}
