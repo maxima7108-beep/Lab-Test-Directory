@@ -11,7 +11,8 @@ What it keeps in step (idempotent, safe to run any time):
   * every MRL test/panel marked "add"/"panel" in decisions.json exists in
     data.json (matched by "mid") with MRL's specimen, tube and TAT;
   * allergen panels list their current allergens ("inc");
-  * tests that MRL removed from its catalogue are removed here;
+  * tests that MRL removed from its catalogue are kept but flagged "mna"
+    (hidden from users in the app, listed for the admin as unavailable);
   * MRL entries with no decision yet are listed as UNDECIDED (exit code 3)
     (the report in mrl-sync/last-sync.json is shown to the admin only)
     so a person/Claude can decide: "add" (not done at MCH lab) or "dup".
@@ -84,15 +85,20 @@ def main():
     snap = json.load(open(SNAP, encoding="utf-8")) if os.path.exists(SNAP) else {}
     snap_new = dict(snap)
 
-    # 1) remove tests MRL no longer lists
-    keep = []
+    # 1) tests MRL no longer lists are KEPT but flagged "mna" (not available):
+    #    the app hides them from users and lists them for the admin under
+    #    "unavailable tests". When MRL lists them again the flag is cleared.
     for t in tests:
         mid = t.get("mid")
-        if mid and mid not in mrl and mid not in panels:
-            removed.append(t["n"])
+        if not mid:
             continue
-        keep.append(t)
-    tests = keep
+        if mid not in mrl and mid not in panels:
+            if not t.get("mna"):
+                t["mna"] = today
+                removed.append(t["n"])
+        elif t.get("mna"):
+            del t["mna"]
+            added.append("↩ " + t["n"])
 
     # 2) add / update decided entries
     by_mid = {t["mid"]: t for t in tests if t.get("mid")}
