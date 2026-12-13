@@ -112,6 +112,7 @@ def main():
             first = next((x for x in M["tests"] if x.get("panel_id") == mid), {"sample_type": "SERUM", "tube_color": "RED", "tat": "7 DAYS"})
             f = fields(first)
             f["inc"] = members.get(mid, [])
+            f["incid"] = [x["id"] for x in M["tests"] if x.get("panel_id") == mid]
         if mid in detached:
             continue
         t = by_mid.get(mid)
@@ -120,6 +121,7 @@ def main():
                    "rr": [], "sm": "", "so": True, "tb": f["tb"], "sg": f["sg"], "hr": f["hr"], "u": today, "b": f["b"], "dest": "mrl", "mid": mid}
             if "inc" in f:
                 rec["inc"] = f["inc"]
+                rec["incid"] = f["incid"]
             nid += 1
             # insert at the end of its section, keeping the section order
             sec_i = ORD.index(rec["s"]) if rec["s"] in ORD else len(ORD)
@@ -141,7 +143,7 @@ def main():
             snap_new[mid] = key
             if prev is None or prev == key:
                 continue  # MRL unchanged since last applied -> keep the admin's own edits
-            ch = [k for k in ("sp", "sg", "c", "tb", "t", "hr", "b", "inc") if k in f and t.get(k) != f[k]]
+            ch = [k for k in ("sp", "sg", "c", "tb", "t", "hr", "b", "inc", "incid") if k in f and t.get(k) != f[k]]
             if ch:
                 for k in ch:
                     t[k] = f[k]
