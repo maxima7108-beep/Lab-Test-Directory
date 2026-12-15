@@ -1743,6 +1743,60 @@ html[dir=rtl] .shw.ov:not(.end)>.tgrid2,html[dir=rtl] .shw.ov:not(.end)>.pnls,ht
 .abar #aOff{background:linear-gradient(135deg,#fff1f1,#ffe1e1);color:#c62828;border-color:#ffc9c9}
 .abar #aOff em{font-style:normal;background:#e5484d;color:#fff;border-radius:999px;padding:0 7px;font-size:11px;margin-inline-start:4px;min-width:18px;text-align:center}
 .spoffn{margin:12px 14px 0;padding:10px 12px;border-radius:14px;background:#fff5f5;border:1px solid #ffd3d3;color:#8a1f1f;font-size:13px;line-height:1.5}
+
+/* v3.0.17: admin dock + tidy tools */
+.abar.on{left:0!important;right:0!important;bottom:0!important;transform:none!important;width:auto!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(6,1fr);gap:4px;padding:16px 8px calc(8px + env(safe-area-inset-bottom))!important;border-radius:22px 22px 0 0!important;background:linear-gradient(180deg,#1a1d4a,#10163a)!important;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -12px 40px -10px rgba(0,0,0,.55)!important;z-index:60}
+.abar.on>b{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:4px 14px!important;border-radius:99px;background:#2bd48a;color:#06281a;font-size:12px!important;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.abar.on>b span{display:inline!important}
+.abar.on>b i{background:#06281a!important;box-shadow:none!important;width:7px!important;height:7px!important}
+.abar.on button{height:56px!important;padding:6px 2px!important;flex-direction:column;justify-content:center;gap:4px!important;border-radius:14px!important;position:relative;min-width:0;background:rgba(255,255,255,.08)!important;color:#fff!important;border:0!important}
+.abar.on button svg{width:20px;height:20px}
+.abar.on button span{display:block!important;font-size:11.5px!important;font-weight:700;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abar.on .pub[data-st=ok]{background:linear-gradient(160deg,#2bd48a,#14b8c4)!important}
+.abar.on .pub[data-st=busy]{background:linear-gradient(160deg,#38bdf8,#6b55ff)!important}
+.abar.on .pub[data-st=dirty]{background:linear-gradient(160deg,#ffb020,#ff6a3d)!important}
+.abar.on .pub[data-st=err]{background:linear-gradient(160deg,#ff4d6d,#b0123a)!important}
+.abar.on .pub[data-st=off]{background:linear-gradient(160deg,#6b7280,#374151)!important}
+.abar.on #aOff{background:rgba(255,90,110,.18)!important;color:#ffd0d6!important}
+.abar.on .out{background:rgba(255,255,255,.05)!important;color:#ffb3bf!important}
+.abar.on em{position:absolute;top:4px;inset-inline-end:6px;margin:0!important;font-style:normal;min-width:18px;height:18px;line-height:18px!important;padding:0 5px!important;border-radius:99px;background:#e5484d!important;color:#fff!important;font:700 11px/18px var(--lat)!important;text-align:center}
+.abar.on em:empty{display:none}
+.abar.on .pub em{background:#fff!important;color:#0d7a55!important}
+.abar.on #aNt [id],.abar.on #aNt .bd{position:absolute;top:4px;inset-inline-end:6px}
+@media(min-width:761px){.abar.on{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(720px,calc(100vw - 40px))!important;bottom:14px!important;border-radius:22px!important;padding:16px 10px 10px!important}}
+body:has(.abar.on){padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body:has(.abar.on) .waf{bottom:calc(98px + env(safe-area-inset-bottom))!important}
+body:has(.abar.on) .emf{bottom:calc(166px + env(safe-area-inset-bottom))!important}
+.box.tbx{width:min(480px,100%);padding:0!important;background:#f3f6fb}
+.box.tbx>*{align-self:stretch}.tbx .tHd{display:block;width:auto;text-align:start;padding:16px 18px 12px;background:linear-gradient(135deg,#1a1d4a,#2b3a8f);color:#fff;border-radius:20px 20px 0 0}
+.tbx .tHd h3{color:#fff;margin:0 0 2px}
+.tbx .tHd span{font-size:12.5px;opacity:.8}
+.tbx .mrr{margin:12px 14px 0}
+.tGr{margin:14px 14px 0;padding:12px;border-radius:16px;background:#fff;box-shadow:0 1px 0 rgba(12,34,54,.06),0 6px 18px -12px rgba(12,34,54,.25)}
+.tGr h4{margin:0 0 10px;font-size:13px;color:#56657a;letter-spacing:.2px}
+.tLs{display:grid}
+.tgr{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 2px;border:0;border-top:1px solid #edf1f6;background:none;text-align:start;cursor:pointer;color:#0c2236;font:inherit}
+.tgr:first-child{border-top:0;padding-top:2px}
+.tgr .tic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:18px;background:color-mix(in srgb,var(--c) 14%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,#fff)}
+.tgr .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tgr .tx b{font-size:14.5px;font-weight:800;line-height:1.25}
+.tgr .tx small{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.tgr .tx small::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tgr .tx small.y{color:#0e9455}.tgr .tx small.n{color:#8a94a6}
+.tWa{width:100%;height:46px;border:0;border-radius:13px;color:#fff;font:inherit;font-weight:800;font-size:14.5px;background:linear-gradient(90deg,#25d366,#128c7e);cursor:pointer}
+.tAc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tAc button{min-height:64px;padding:8px 6px;border-radius:13px;border:1px solid #e3e9f1;background:#f7f9fc;color:#0c2236;font:inherit;font-size:12.5px;font-weight:700;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;text-align:center}
+.tAc button i{font-style:normal;font-size:18px}
+.tAc button:hover,.tgr:hover .tic{filter:brightness(.97)}
+.tDs{width:100%;margin-top:8px;height:42px;border-radius:13px;border:1px solid #ffd0d6;background:#fff4f5;color:#c62839;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.tCl{display:block;width:calc(100% - 28px);margin:14px 14px 14px!important}
+:root[data-theme=dark] .box.tbx{background:#0f1a2b}
+:root[data-theme=dark] .tGr{background:#16233a}
+:root[data-theme=dark] .tgr{color:#e8eef7;border-color:#22324d}
+:root[data-theme=dark] .tAc button{background:#1b2a44;border-color:#2a3b5a;color:#e8eef7}
+.tbx .tgr .tx b,.tbx .mrr>b,.tbx .tGr h4{color:#0c2236!important;-webkit-text-fill-color:#0c2236!important;background:none!important;text-shadow:none!important}.tbx .tGr h4{color:#56657a!important;-webkit-text-fill-color:#56657a!important}.tbx .mrr{color:#0c2236}.tbx .tHd h3,.tbx .tHd b{color:#fff!important;-webkit-text-fill-color:#fff!important}:root[data-theme=dark] .tbx .tgr .tx b,:root[data-theme=dark] .tbx .mrr>b{color:#e8eef7!important;-webkit-text-fill-color:#e8eef7!important}
+.tbx .tgr .tx{text-align:start;align-items:flex-start}.tbx .mrr{text-align:start}.tbx .mrr *{color:#0c4a4c!important;-webkit-text-fill-color:#0c4a4c!important}.tbx .tGr h4{text-align:start}
+.tbx .tgr .tx b,.tbx .tgr .tx small,.tbx .mrr>b,.tbx .mrr small{text-align:start!important;justify-content:flex-start;display:block;width:100%}.tbx .tgr .tx small{display:flex}
 </style>
 </head>
 <body>
@@ -1831,7 +1885,7 @@ html[dir=rtl] .shw.ov:not(.end)>.tgrid2,html[dir=rtl] .shw.ov:not(.end)>.pnls,ht
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.16</span><span>Build <span id="bnum">20261215222000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.17</span><span>Build <span id="bnum">20261215224000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -1844,11 +1898,11 @@ html[dir=rtl] .shw.ov:not(.end)>.tgrid2,html[dir=rtl] .shw.ov:not(.end)>.pnls,ht
 <div class="ntc" id="ntc"></div>
 <div class="abar" id="abar">
   <b><i></i><span data-t="admMode"></span></b>
-  <button type="button" id="aAdd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="addT"></span></button>
+  <button type="button" id="aAdd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="abAdd"></span></button>
   <button type="button" class="pub" id="aPub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span data-t="pub"></span><em id="dirty"></em></button>
-  <button type="button" id="aNt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Notices</span></button>
-  <button type="button" id="aOff"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span data-t="offS"></span><em id="offN"></em></button>
-  <button type="button" id="aMore"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span data-t="tools"></span></button>
+  <button type="button" id="aNt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span data-t="abNt"></span></button>
+  <button type="button" id="aOff"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span data-t="abOff"></span><em id="offN"></em></button>
+  <button type="button" id="aMore"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span data-t="abTools"></span></button>
   <button type="button" class="out" id="aOut"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span data-t="logout"></span></button>
 </div>
 
@@ -1880,7 +1934,7 @@ filters:"الفلاتر",show:"عرض النتائج",reset:"مسح كل الف�
 sort:["حسب القسم","أبجدي A–Z","الأسرع إنجازًا","الأبطأ إنجازًا"],quick:"بحث سريع:",nTests:"تحليل",nSec:"قسم",nStat:"بـ STAT",nSo:"إرسالية",res:"نتيجة",results:"كل التحاليل",searchFor:"نتائج",
 vol:"الحجم",cont:"الأنبوب / الوعاء",tat:"زمن الإنجاز الروتيني",statL:"STAT (عاجل)",hand:"تعامل خاص",samp:"وقت سحب العينة / طلب خاص",rr:"المدى المرجعي حسب الجهاز",rel:"نفس التحليل بعينات أخرى",copy:"نسخ التفاصيل",share:"مشاركة واتساب",copied:"تم النسخ ✓",noStat:"غير متاح",empty:"لا توجد نتائج مطابقة — جرّب كلمة أخرى أو امسح الفلاتر",nm:"التحليل",sec:"القسم",
 doc:"دليل الفحوصات المخبرية — الملحق (أ)",ver:"الإصدار",eff:"تاريخ السريان",rev:"تاريخ المراجعة",soN:"Sendout",favOn:"أضيف للمفضلة",favOff:"أزيل من المفضلة",hdS:"تعامل خاص",
-admin:"المسؤول",admMode:"وضع المسؤول",addT:"إضافة تحليل",pub:"نشر التحديث",tools:"أدوات",logout:"خروج",loginT:"دخول المسؤول",loginP:"أدخل الرقم السري لفتح صلاحيات التعديل الكاملة",pw:"الرقم السري",enter:"دخول",cancel:"إلغاء",badPw:"الرقم السري غير صحيح",welcome:"أهلاً بك — وضع المسؤول مفعّل",bye:"تم الخروج من وضع المسؤول",
+admin:"المسؤول",admMode:"وضع المسؤول",addT:"إضافة تحليل",abAdd:"إضافة",abNt:"التنبيهات",abOff:"الموقوفة",abTools:"الأدوات",grShow:"ما يظهر للمستخدمين",grData:"البيانات والنشر",stVis:"ظاهر للجميع",stHid2:"مخفي عن الجميع",stMe:"يظهر لك فقط",tClose:"إغلاق",pub:"نشر التحديث",tools:"أدوات",logout:"خروج",loginT:"دخول المسؤول",loginP:"أدخل الرقم السري لفتح صلاحيات التعديل الكاملة",pw:"الرقم السري",enter:"دخول",cancel:"إلغاء",badPw:"الرقم السري غير صحيح",welcome:"أهلاً بك — وضع المسؤول مفعّل",bye:"تم الخروج من وضع المسؤول",
 edit:"تعديل",dup:"نسخ كتحليل جديد",del:"حذف",editT:"تعديل التحليل",newT:"تحليل جديد",fName:"اسم التحليل",fSec:"القسم",fSp:"نوع العينة",fCont:"الأنبوب / الوعاء (كما في الدليل)",fTubes:"شكل الأنبوب في الأداة",fVol:"الحجم",fTat:"زمن الإنجاز الروتيني",fStat:"زمن STAT (اتركه فارغًا إن لم يتوفر)",fHand:"تعامل خاص",fSamp:"وقت سحب العينة / طلب خاص",fSo:"إرسالية خارجية (Sendout)",fOff:"غير متوفر حاليًا (إيقاف)",fOffN:"سبب التوقف / ملاحظة",fRR:"المدى المرجعي",fDev:"الجهاز",fVal:"القيمة",addRR:"+ إضافة مدى مرجعي",save:"حفظ التعديل",saved:"تم الحفظ ✓ — اضغط «نشر التحديث» ليظهر للجميع",needName:"اكتب اسم التحليل",
 delQ:"حذف هذا التحليل؟",delP:"سيُحذف من الدليل. يمكنك التراجع بعدم النشر ثم «تجاهل التعديلات غير المنشورة».",deleted:"تم حذف التحليل",offB:"غير متوفر حاليًا",incOffN:"غير متوفر منها حاليًا",incOffP:"غير متوفر",rtT:"زمن الإنجاز الروتيني",mrT:"تحديث المختبر الإقليمي",mrOnly:"يظهر لك كمسؤول فقط — المستخدمون لا يرون هذا التنبيه.",mrLast:"آخر فحص",mrAdd:"أُضيف",mrRem:"أصبح غير متوفر (الحالة تظهر لك فقط)",mrUpd:"تم تحديثه",mrNo:"لا تغييرات في تحاليل الإقليمي",mrUnd:"بانتظار قرار",mrNone:"لم يتم أول فحص بعد",stT:"خانة STAT / روتيني",rrT:"القيم الطبيعية (المدى المرجعي)",rrHid:"تم إخفاء القيم الطبيعية من جميع التحاليل ✓",rrShw:"تم إظهار القيم الطبيعية لجميع التحاليل ✓",mbT:"بطاقة «يُرسل إلى المختبر الإقليمي» والرابط",mbHid:"تم إخفاء بطاقة المختبر الإقليمي من جميع التحاليل ✓",mbShw:"تم إظهار بطاقة المختبر الإقليمي لجميع التحاليل ✓",stOn:"ظاهرة لجميع التحاليل — اضغط للإخفاء",stOff:"مخفية من جميع التحاليل — اضغط للإظهار",stHid:"تم إخفاء خانة STAT من جميع التحاليل ✓",stShw:"تم إظهار خانة STAT لجميع التحاليل ✓",rtOn:"ظاهر لجميع التحاليل — اضغط للإخفاء",rtOff:"مخفي من جميع التحاليل — اضغط للإظهار",rtHid:"تم إخفاء زمن الإنجاز من جميع التحاليل ✓",rtShw:"تم إظهار زمن الإنجاز لجميع التحاليل ✓",avB:"متوفر حاليًا",soT:"الإرسالية والمختبر الإقليمي",soOn:"ظاهرة للمستخدمين",soOff:"مخفية عن المستخدمين — تظهر لك بس",avT:"حالة التوفر",avOn:"مفعّلة — الحالة تظهر لك فقط، والتحاليل ظاهرة للجميع",avOff:"معطّلة — الكل يظهر بدون حالة",secNew:"إضافة قسم جديد",secEd:"تعديل القسم",secAr:"اسم القسم بالعربي",secEn:"اسم القسم بالإنجليزي",secCol:"لون القسم",secAdded:"تمت إضافة القسم ✓",secSaved:"تم حفظ القسم ✓ — تحدّث في كل التحاليل",secDel:"تم حذف القسم",secDup:"فيه قسم بنفس الاسم",eduA:"تعليمي",eduB:"تثقيفي",offS:"التحاليل غير المتوفرة",offSN:"حالة «غير متوفر» تظهر لك كمسؤول فقط — التحاليل نفسها ظاهرة لجميع المستخدمين وفي البحث بدون أي إشارة للتوفر.",avP:"التحليل متاح ويمكن طلبه الآن.",avM:"متوفر الآن في المختبر الإقليمي — تحديث مباشر من نظامهم.",mrlOffR:"متوقف حاليًا في المختبر الإقليمي — تحديث مباشر من نظامهم.",mrlNAR:"غير مدرج حاليًا ضمن تحاليل المختبر الإقليمي — تحديث مباشر من نظامهم.",avPill:"متوفر",offPill:"غير متوفر",mrlPill:"الإقليمي",mrlT:"يُرسل إلى المختبر الإقليمي بالمدينة المنورة",mrlS:"تحليل إرسالية — اسحب العينة حسب المتطلبات أدناه وسلّمها لقسم الإرسالية.",mrlLive:"حالة التوفر المباشرة",incT:"يشمل الفحوصات التالية",offN:"تحليل غير متوفر حاليًا",allOk:"جميع التحاليل متوفرة حاليًا",mrlN:"تحليل يُرسل للمختبر الإقليمي",see:"عرض",off:"غير المتوفر حاليًا",mrl:"المختبر الإقليمي",since:"منذ",back:"العودة المتوقعة",qoT:"إيقاف التحليل مؤقتًا",qoP:"يبقى التحليل ظاهرًا للجميع كالمعتاد، وحالة «غير متوفر» تظهر لك كمسؤول فقط.",qoR:"السبب (اختياري)",qoRp:"مثال: نفاد الكواشف، صيانة الجهاز…",qoE:"العودة المتوقعة (اختياري)",qoN:"إرسال تنبيه لجميع المستخدمين",qoBtn:"إيقاف التحليل",qonT:"إعادة تفعيل التحليل؟",qonP:"سيرجع التحليل متوفرًا في لوحة المسؤول.",qonBtn:"تفعيل التحليل",tOff:"تم إيقاف التحليل ✓ (الحالة تظهر لك فقط)",tOn:"تم تفعيل التحليل ✓",fMrl:"يُرسل إلى المختبر الإقليمي (MRL)",fNoAv:"إخفاء جملة «متوفر حاليًا / متوفر في المختبر الإقليمي» لهذا التحليل",fOffE:"العودة المتوقعة (اختياري)",nOffM:"التحليل غير متوفر حاليًا",nBack:"العودة المتوقعة: ",
 toolsT:"أدوات المسؤول",exp:"تصدير نسخة احتياطية (JSON)",imp:"استيراد بيانات (JSON)",cpj:"نسخ البيانات (JSON)",setT:"إعدادات النشر (GitHub)",discard:"تجاهل التعديلات غير المنشورة",discQ:"تجاهل كل التعديلات غير المنشورة؟",discP:"سيعود الدليل لآخر نسخة منشورة.",discarded:"تم الرجوع لآخر نسخة منشورة",imported:"تم استيراد البيانات",badFile:"ملف غير صالح",
@@ -1897,7 +1951,7 @@ filters:"Filters",show:"Show results",reset:"Clear all filters",secT:"Sections",
 sort:["By section","A–Z","Fastest TAT","Slowest TAT"],quick:"Quick:",nTests:"tests",nSec:"sections",nStat:"with STAT",nSo:"send-out",res:"results",results:"All tests",searchFor:"Results",
 vol:"Volume",cont:"Tube / container",tat:"Routine TAT",statL:"STAT",hand:"Special handling",samp:"Sampling time / special request",rr:"Reference range by analyzer",rel:"Same test, other specimens",copy:"Copy details",share:"Share on WhatsApp",copied:"Copied ✓",noStat:"Not available",empty:"No matching tests — try another word or clear filters",nm:"Test",sec:"Section",
 doc:"Laboratory Test Directory — Appendix A",ver:"Version",eff:"Effective",rev:"Review",soN:"Sendout",favOn:"Added to favorites",favOff:"Removed from favorites",hdS:"Special handling",
-admin:"Admin",admMode:"Admin mode",addT:"Add test",pub:"Publish",tools:"Tools",logout:"Log out",loginT:"Admin login",loginP:"Enter the password to unlock full editing rights",pw:"Password",enter:"Log in",cancel:"Cancel",badPw:"Wrong password",welcome:"Welcome — admin mode on",bye:"Logged out of admin mode",
+admin:"Admin",admMode:"Admin mode",addT:"Add test",abAdd:"Add",abNt:"Notices",abOff:"Paused",abTools:"Tools",grShow:"What users see",grData:"Data & publishing",stVis:"Shown to everyone",stHid2:"Hidden from everyone",stMe:"Visible to you only",tClose:"Close",pub:"Publish",tools:"Tools",logout:"Log out",loginT:"Admin login",loginP:"Enter the password to unlock full editing rights",pw:"Password",enter:"Log in",cancel:"Cancel",badPw:"Wrong password",welcome:"Welcome — admin mode on",bye:"Logged out of admin mode",
 edit:"Edit",dup:"Duplicate as new",del:"Delete",editT:"Edit test",newT:"New test",fName:"Test name",fSec:"Section",fSp:"Specimen type",fCont:"Tube / container (as in directory)",fTubes:"Tube shown in the tool",fVol:"Volume",fTat:"Routine TAT",fStat:"STAT time (leave empty if none)",fHand:"Special handling",fSamp:"Sampling time / special request",fSo:"Send-out (Sendout)",fOff:"Currently unavailable (paused)",fOffN:"Reason / note",fRR:"Reference range",fDev:"Analyzer",fVal:"Value",addRR:"+ Add reference range",save:"Save",saved:"Saved ✓ — press Publish so everyone sees it",needName:"Enter the test name",
 delQ:"Delete this test?",delP:"It will be removed from the directory. To undo, don't publish and use “Discard unpublished changes”.",deleted:"Test deleted",offB:"Currently unavailable",incOffN:"currently unavailable",incOffP:"unavailable",rtT:"Routine TAT",mrT:"Regional Lab update",mrOnly:"Visible to you as admin only — users do not see this.",mrLast:"Last check",mrAdd:"Added",mrRem:"Now unavailable (status shown to admin only)",mrUpd:"Updated",mrNo:"No changes in MRL tests",mrUnd:"Awaiting decision",mrNone:"No check has run yet",stT:"STAT / routine box",rrT:"Reference ranges",rrHid:"Reference ranges hidden on all tests ✓",rrShw:"Reference ranges shown on all tests ✓",mbT:"“Sent to Regional Lab” card & link",mbHid:"Regional Lab card hidden on all tests ✓",mbShw:"Regional Lab card shown on all tests ✓",stOn:"Shown on all tests — tap to hide",stOff:"Hidden on all tests — tap to show",stHid:"STAT box hidden on all tests ✓",stShw:"STAT box shown on all tests ✓",rtOn:"Shown on all tests — tap to hide",rtOff:"Hidden on all tests — tap to show",rtHid:"Routine TAT hidden on all tests ✓",rtShw:"Routine TAT shown on all tests ✓",avB:"Available now",soT:"Send-out & regional lab info",soOn:"Shown to users",soOff:"Hidden from users — visible to you only",avT:"Availability (available / unavailable)",avOn:"On — status visible to admin only; all tests visible to everyone",avOff:"Off — all shown, no status",secNew:"Add new section",secEd:"Edit section",secAr:"Section name (Arabic)",secEn:"Section name (English)",secCol:"Section colour",secAdded:"Section added ✓",secSaved:"Section saved ✓ — updated for all tests",secDel:"Section deleted",secDup:"A section with this name exists",eduA:"Educational",eduB:"Awareness",offS:"Unavailable tests",offSN:"The unavailable status is visible to you as admin only — the tests themselves are shown to all users and in search, with no availability wording.",avP:"This test is available and can be requested.",avM:"Available now at the Regional Lab — live update from MRL.",mrlOffR:"Currently unavailable at the Regional Lab — live update from MRL.",mrlNAR:"Not currently offered by the Regional Lab — live update from MRL.",avPill:"Available",offPill:"Unavailable",mrlPill:"MRL",mrlT:"Sent to Madinah Regional Laboratory (MRL)",mrlS:"Send-out test — collect as below and hand the specimen to the Send-Out section.",mrlLive:"Live availability at MRL",incT:"Includes",offN:"tests currently unavailable",allOk:"All tests currently available",mrlN:"tests sent to the Regional Lab",see:"View",off:"Currently unavailable",mrl:"Regional Lab (MRL)",since:"since",back:"Expected back",qoT:"Pause this test",qoP:"The test stays visible to everyone as usual; the unavailable status is shown to you as admin only.",qoR:"Reason (optional)",qoRp:"e.g. reagent out of stock, analyzer maintenance…",qoE:"Expected back (optional)",qoN:"Send a notice to all users",qoBtn:"Pause test",qonT:"Reactivate this test?",qonP:"The test will be marked available again in admin.",qonBtn:"Reactivate",tOff:"Test paused ✓ (status visible to admin only)",tOn:"Test reactivated ✓",fMrl:"Sent to Regional Lab (MRL)",fNoAv:"Hide the “Available now / available at the Regional Lab” line for this test",fOffE:"Expected back (optional)",nOffM:"This test is currently unavailable",nBack:"Expected back: ",
 toolsT:"Admin tools",exp:"Export backup (JSON)",imp:"Import data (JSON)",cpj:"Copy data (JSON)",setT:"Publish settings (GitHub)",discard:"Discard unpublished changes",discQ:"Discard all unpublished changes?",discP:"The directory returns to the last published version.",discarded:"Back to last published version",imported:"Data imported",badFile:"Invalid file",
@@ -2156,7 +2210,7 @@ function secSel(k){const sel=$("eS");if(!sel)return;sel.innerHTML=ORD.map(z=>`<o
  const mo=new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==="characterData")q.add(m.target);else m.addedNodes.forEach(n=>q.add(n))});if(!pend){pend=true;requestAnimationFrame(flush)}});
  const go=()=>{kfix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else window.addEventListener("load",go)})();
-function showM(html,onReady){$("box").innerHTML=html;$("mdl").classList.add("on");if(onReady)onReady($("box"))}
+function showM(html,onReady){$("box").classList.remove("tbx");$("box").innerHTML=html;$("mdl").classList.add("on");if(onReady)onReady($("box"))}
 function hideM(){$("mdl").classList.remove("on","lg")}
 $("mdl").addEventListener("mousedown",e=>{if(e.target.id==="mdl")hideM()});
 function ask(q,p,yes,cb){showM(`<h3>${q}</h3><p>${p}</p><div class="row"><button class="bt2" type="button" id="mN">${T("cancel")}</button><button class="bt3" type="button" id="mY">${yes}</button></div>`,()=>{$("mN").onclick=hideM;$("mY").onclick=()=>{hideM();cb()}})}
@@ -2248,21 +2302,26 @@ function mrlAdminCheck(){if(!S.admin)return;mrlRep().then(r=>{if(!r||!S.admin)re
  if(!ch||seen===r.date)return;if($("mdl")&&$("mdl").classList.contains("on"))return;
  showM(`<div class="lk" style="background:linear-gradient(135deg,#14c4c8,#1f8fff)">🏛</div><h3>${T("mrT")}</h3><p style="font-size:13px;opacity:.75">${T("mrOnly")}</p><div class="mrr">${mrlRepHtml(r)}</div><div class="row"><button class="bt3" type="button" id="mY">${S.lang==="ar"?"تمام":"OK"}</button></div>`,()=>{$("mY").onclick=()=>{try{localStorage.setItem("labmrlseen",r.date)}catch(e){}hideM()}})})}
 function tools(){const cfg=ls.get("labgh",{});setTimeout(()=>{mrlRep().then(r=>{const el=$("mrlr");if(el)el.innerHTML=`<b>🏛 ${T("mrT")}</b>`+mrlRepHtml(r)})},30);
- showM(`<h3>${T("toolsT")}</h3><p>${T("lastPub")}: <span class="lt">${esc(ls.get("labpubat","—"))}</span></p>
+ const sw=(id,ic,col,ttl,on,me)=>`<button class="tgr" type="button" id="${id}" aria-pressed="${on}"><i class="tic" style="--c:${col}">${ic}</i><span class="tx"><b>${ttl}</b><small class="${on?"y":"n"}">${on?(me?T("stMe"):T("stVis")):(me?T("stMe"):T("stHid2"))}</small></span><i class="swt ${on?"on":""}"><b></b></i></button>`;
+ showM(`<div class="tHd"><h3>${T("toolsT")}</h3><span>${T("lastPub")}: <b class="lt">${esc(ls.get("labpubat","—"))}</b></span></div>
  <div class="mrr" id="mrlr"><b>🏛 ${T("mrT")}</b><small>…</small></div>
- <div style="display:grid;gap:8px">
- <button class="bt2 rtt" type="button" id="tRt" aria-pressed="${RT()}"><span>⏱ ${T("rtT")}<small>${RT()?T("rtOn"):T("rtOff")}</small></span><i class="swt ${RT()?"on":""}"><b></b></i></button>
- <button class="bt2 rtt" type="button" id="tSt" aria-pressed="${SH()}"><span>⚡ ${T("stT")}<small>${SH()?T("stOn"):T("stOff")}</small></span><i class="swt ${SH()?"on":""}"><b></b></i></button>
- <button class="bt2 rtt" type="button" id="tRr" aria-pressed="${RRV()}"><span>📊 ${T("rrT")}<small>${RRV()?T("stOn"):T("stOff")}</small></span><i class="swt ${RRV()?"on":""}"><b></b></i></button>
- <button class="bt2 rtt" type="button" id="tSo" aria-pressed="${!_cf().hideSo}"><span>📦 ${T("soT")}<small>${!_cf().hideSo?T("soOn"):T("soOff")}</small></span><i class="swt ${!_cf().hideSo?"on":""}"><b></b></i></button>
- <button class="bt2 rtt" type="button" id="tMr" aria-pressed="${MR()}"><span>🏛 ${T("mbT")}<small>${MR()?T("stOn"):T("stOff")}</small></span><i class="swt ${MR()?"on":""}"><b></b></i></button>
- <button class="bt1" type="button" id="tWa" style="background:linear-gradient(90deg,#25d366,#128c7e)">${T("waT")}</button>
- <button class="bt2" type="button" id="tSet">⚙️ ${T("setT")}</button>
- <button class="bt2" type="button" id="tExp">⬇️ ${T("exp")}</button>
- <button class="bt2" type="button" id="tCpy">📋 ${T("cpj")}</button>
- <button class="bt2" type="button" id="tImp">⬆️ ${T("imp")}</button>
- <button class="bt3" type="button" id="tDis">↺ ${T("discard")}</button>
- <button class="bt2" type="button" id="mN">${T("cancel")}</button></div>`,()=>{
+ <div class="tGr"><h4>${T("grShow")}</h4><div class="tLs">
+ ${sw("tRt","⏱","#2f80ed",T("rtT"),RT())}
+ ${sw("tSt","⚡","#e07a12",T("stT"),SH())}
+ ${sw("tRr","📊","#7b5cf0",T("rrT"),RRV())}
+ ${sw("tSo","📦","#0e9455",T("soT"),!_cf().hideSo,_cf().hideSo)}
+ ${sw("tMr","🏛","#0aa2c0",T("mbT"),MR())}
+ </div></div>
+ <div class="tGr"><h4>${T("grData")}</h4>
+ <button class="tWa" type="button" id="tWa">💬 ${T("waT")}</button>
+ <div class="tAc">
+ <button type="button" id="tSet"><i>⚙️</i>${T("setT")}</button>
+ <button type="button" id="tExp"><i>⬇️</i>${T("exp")}</button>
+ <button type="button" id="tCpy"><i>📋</i>${T("cpj")}</button>
+ <button type="button" id="tImp"><i>⬆️</i>${T("imp")}</button>
+ </div>
+ <button class="tDs" type="button" id="tDis">↺ ${T("discard")}</button></div>
+ <button class="bt2 tCl" type="button" id="mN">${T("tClose")}</button>`,()=>{$("box").classList.add("tbx");
  $("mN").onclick=hideM;$("tSet").onclick=settings;$("tWa").onclick=waEdit;$("tSo").onclick=()=>{const h=!_cf().hideSo;CFG=Object.assign({},CFG,{hideSo:h});saveDraft();render();try{heroTxt()}catch(e){}tools();toast(h?T("soOff"):T("soOn"))};$("tRr").onclick=()=>{const hide=RRV();CFG=Object.assign({},CFG,{hideRr:hide});saveDraft();render();tools();toast(hide?T("rrHid"):T("rrShw"))};$("tMr").onclick=()=>{const hide=MR();CFG=Object.assign({},CFG,{hideMrl:hide});saveDraft();render();tools();toast(hide?T("mbHid"):T("mbShw"))};$("tSt").onclick=()=>{const hide=SH();CFG=Object.assign({},CFG,{hideSt:hide});saveDraft();heroTxt();render();tools();toast(hide?T("stHid"):T("stShw"))};$("tRt").onclick=()=>{const hide=RT();CFG=Object.assign({},CFG,{hideRt:hide});saveDraft();heroTxt();render();tools();toast(hide?T("rtHid"):T("rtShw"))};
  $("tExp").onclick=()=>{showJson();try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([snap()],{type:"application/json"}));a.download="lab_tests_data.json";document.body.appendChild(a);a.click();a.remove()}catch(e){}};
  $("tCpy").onclick=()=>showJson();
@@ -2274,7 +2333,7 @@ function guessCfg(){const c=ls.get("labgh",{});if(/github\.io$/.test(location.ho
  const r=Object.assign({owner:"maxima7108-beep",repo:"Lab-Test-Directory",branch:"main",path:"data.json",token:""},c);if(!r.owner)r.owner="maxima7108-beep";if(!r.repo)r.repo="Lab-Test-Directory";return r}
 /* ===== v29: one-tap / automatic publishing ===== */
 const ghOk=c=>!!(c&&c.owner&&c.repo&&c.token);
-function pstat(s,msg){const b=$("aPub");if(!b)return;b.dataset.st=s;const L={idle:"Publish",dirty:"Publish now",busy:"Publishing…",ok:"Live ✓",err:"Retry publish",off:"Connect & publish"};const sp=b.querySelector("span");if(sp)sp.textContent=L[s]||"Publish";if(msg)b.title=msg}
+function pstat(s,msg){const b=$("aPub");if(!b)return;b.dataset.st=s;const L=S.lang==="ar"?{idle:"نشر",dirty:"انشر الآن",busy:"جاري النشر…",ok:"منشور ✓",err:"أعد النشر",off:"ربط النشر"}:{idle:"Publish",dirty:"Publish now",busy:"Publishing…",ok:"Live ✓",err:"Retry",off:"Connect"};const sp=b.querySelector("span");if(sp)sp.textContent=L[s]||"Publish";if(msg)b.title=msg}
 function pstatAuto(){const c=guessCfg();if(!ghOk(c)){pstat("off");return}pstat(PUB!==null&&snap()!==PUB?"dirty":"ok")}
 let pubT=null,pubBusy=false,pubAgain=false;
 function schedPub(){if(!S.admin)return;const c=guessCfg();if(!ghOk(c)){pstat("off");return}pstat("dirty");clearTimeout(pubT);pubT=setTimeout(()=>publish(true),1200)}
