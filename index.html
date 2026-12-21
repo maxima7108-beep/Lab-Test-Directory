@@ -2339,6 +2339,29 @@ html.oodon,html.oodon body{overflow:hidden!important}
  .hero.v4 .hphoto{height:clamp(220px,24vw,380px)!important;background-position:center 62%!important}
  .hero.v4 .tilesw{margin-top:calc(-1 * clamp(110px,11vw,190px))!important}
 }
+
+/* v48: bigger, clearer partner logos */
+.hero.v4 .logos{display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;gap:clamp(14px,3vw,44px)!important;width:min(860px,100%)!important;max-width:none!important;zoom:1!important}
+.hero.v4 .logos .cl,.hero.v4 .logos .ks{width:100%!important;max-width:260px!important;height:clamp(64px,7vw,92px)!important;object-fit:contain!important;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))!important}
+.hero.v4 .logos .cl{justify-self:end!important}.hero.v4 .logos .ks{justify-self:start!important}
+.hero.v4 .hh .sw8{width:clamp(56px,6vw,78px)!important}.hero.v4 .hh .htx{height:clamp(18px,2.2vw,26px)!important}
+.hero.v4 .hh{gap:6px!important}
+@media(max-width:700px){
+ .hero.v4 .logos{grid-template-columns:1fr 1fr!important;grid-template-areas:"h h" "a b";gap:10px 12px!important;padding:10px 12px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18)}
+ .hero.v4 .logos .hh{grid-area:h}
+ .hero.v4 .logos .cl{grid-area:a;justify-self:stretch!important;max-width:none!important;height:auto!important;aspect-ratio:699/200}
+ .hero.v4 .logos .ks{grid-area:b;justify-self:center!important;max-width:none!important;width:auto!important;height:62px!important}
+ .hero.v4 .logos::after{content:"";grid-row:2;grid-column:1/-1;align-self:center;justify-self:center;width:1px;height:46px;background:rgba(255,255,255,.3)}
+ .hero.v4 .hh{flex-direction:row!important;gap:10px!important}
+ .hero.v4 .hh .sw8{width:40px!important}.hero.v4 .hh .htx{height:18px!important}
+ .hero.v4 #ttl{zoom:.8}
+ .hero.v4 .ht h1{margin-top:0!important}
+ .hero.v4 .in{padding-bottom:20px!important}
+ .hero.v4 .hphoto{height:136px!important;margin-top:-30px!important}
+ .hero.v4 .tilesw{margin-top:-92px!important}
+ .hero.v4 .edub{margin-top:6px!important}
+ .hero.v4 .ttgw{margin-top:-6px}
+}
 </style>
 </head>
 <body>
@@ -2428,7 +2451,7 @@ html.oodon,html.oodon body{overflow:hidden!important}
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.47</span><span>Build <span id="bnum">20261222040000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.48</span><span>Build <span id="bnum">20261222041500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -3243,7 +3266,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261222040000";
+const BUILD="20261222041500";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
