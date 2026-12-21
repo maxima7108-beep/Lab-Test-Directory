@@ -1816,6 +1816,19 @@ body:has(.abar.on) .emf{bottom:calc(166px + env(safe-area-inset-bottom))!importa
 .tbx .tv svg.rt{height:104px!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
 .tb svg.rt{height:clamp(84px,9vw,110px)!important}
 .rack .tb svg.rt{height:78px!important}
+
+/* v3.0.21: big, clear tubes */
+.qtop:has(.qbig .rt){flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+#dr .qbig:has(.rt){width:100%!important;height:auto!important;padding:16px 10px 10px!important;border-radius:26px!important;display:flex!important;justify-content:center}
+.qbig .tubes:has(.rt){width:100%;display:flex;justify-content:center;align-items:flex-end}
+#dr .qbig .tubes svg.rcomp{height:min(66vw,320px)!important;width:auto!important;max-width:100%!important;margin:0!important}
+#dr .qbig .tubes svg.rt:not(.rcomp){height:min(66vw,320px)!important;margin:0 10px!important}
+.qtop:has(.qbig .rt) .qtx{text-align:center}
+.tbx:has(.rt){min-width:124px}
+.tbx .tv svg.rt{height:156px!important}
+.rack .tb svg.rt{height:110px!important}
+.tbban{margin:12px 14px 4px;padding:16px 10px 8px;border-radius:24px;background:radial-gradient(circle at 50% 30%,#fff,#e8f0fa 75%);box-shadow:0 14px 30px -18px rgba(0,0,0,.6);display:flex;justify-content:center}
+.tbban svg{height:min(62vw,300px);width:auto;max-width:100%}
 </style>
 </head>
 <body>
@@ -1904,7 +1917,7 @@ body:has(.abar.on) .emf{bottom:calc(166px + env(safe-area-inset-bottom))!importa
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.20</span><span>Build <span id="bnum">20261221193000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.21</span><span>Build <span id="bnum">20261221194500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -2657,7 +2670,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261221193000";
+const BUILD="20261221194500";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -2687,7 +2700,7 @@ function spHead(){const k=SP.k,v=SP.v;let ic,ttl,c;
  const DD=DV(),tot=k==="off"?D.filter(isOff).length:k==="pn"?DD.filter(PK[v].f).length:k==="sec"?(v==="all"?DD.length:DD.filter(t=>t.s===v).length):DD.filter(t=>t.tb.includes(v)).length;
  $("spg").style.setProperty("--c",c);
  $("pgh").innerHTML=`<div class="sprow"><button type="button" class="spx" id="spx" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="pgi ${k==="tb"?"pgtu":""}">${ic}</span><div class="spn"><b>${esc(ttl)}</b><small><span id="spc">${tot}</span> ${T("tests")}</small></div></div>
- <label class="spq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="spq" type="search" autocomplete="off" placeholder="${esc(S.lang==="ar"?"ابحث داخل "+ttl+"…":"Search in "+ttl+"…")}" value="${esc(SP.q)}"></label>${k==="off"?`<div class="spoffn">${T("offSN")}</div>`:""}`;
+ <label class="spq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="spq" type="search" autocomplete="off" placeholder="${esc(S.lang==="ar"?"ابحث داخل "+ttl+"…":"Search in "+ttl+"…")}" value="${esc(SP.q)}"></label>${k==="off"?`<div class="spoffn">${T("offSN")}</div>`:""}${k==="tb"&&RTB[v]?`<div class="tbban">${rcomp(v,"")}</div>`:""}`;
  $("spx").onclick=spClose;requestAnimationFrame(()=>$("spg").style.setProperty("--sph",($("pgh").offsetHeight-1)+"px"));const q=$("spq");q.oninput=()=>{SP.q=q.value;spRender()};q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();q.blur()}}}
 function spRender(){if(!SP.k)return;const a=spList(),gs=spGroups(a);const c=$("spc");if(c)c.textContent=a.length;
  $("pgb").innerHTML=a.length?gs.map(g=>`<section class="spgr" style="--c:${g.c}"><div class="spgh">${g.ic?`<span class="gi">${g.ic}</span>`:`<i></i>`}<b>${esc(g.n)}</b><em>${g.items.length}</em></div><div class="list">${g.items.map(item).join("")}</div></section>`).join(""):`<div class="spe">${T("empty")}</div>`;
