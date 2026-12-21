@@ -2132,6 +2132,117 @@ html.oodon,html.oodon body{overflow:hidden!important}
 .oodbw{background:rgba(255,77,94,.18)!important;color:#ffd0d5!important;border:1px solid rgba(255,120,130,.55)}
 .oodbc i{background:linear-gradient(180deg,rgba(255,255,255,.7) 0 30%,rgba(255,255,255,.18) 30%)!important;border-color:rgba(255,255,255,.45)!important}
 .oodph{filter:none!important}
+
+/* hero CTAs row */
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(760px,100%);margin:12px auto 0}
+.ctas .oodb{width:100%!important;margin:0!important;min-width:0}
+.pab{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:8px 14px 8px 10px;border-radius:22px;cursor:pointer;font:inherit;text-align:start;color:#fff;overflow:visible;isolation:isolate;
+ background:linear-gradient(110deg,rgba(124,58,237,.42) 0%,rgba(59,130,246,.26) 55%,rgba(20,184,166,.28) 100%);border:1px solid rgba(196,181,253,.5);
+ backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 18px 40px -22px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.22);animation:up .7s .5s both;transition:transform .25s}
+.pab:hover{transform:translateY(-2px)}.pab:active{transform:scale(.98)}
+.pabi{flex:none;width:64px;height:64px;margin:-14px 0 -6px;position:relative}
+.pabi svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.pabt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pabt em{align-self:flex-start;font-style:normal;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;background:rgba(196,181,253,.22);border:1px solid rgba(196,181,253,.55);color:#ede9fe;margin-bottom:2px}
+.pabt b{font-size:16.5px;font-weight:800;line-height:1.25}
+.pabt small{font-size:11.5px;opacity:.88;font-weight:600;line-height:1.3}
+.pago{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);font-size:20px;font-weight:800}
+[dir=rtl] .pago{transform:scaleX(-1)}
+.pathk .pkb1{animation:pkb 2.4s ease-in-out infinite}.pathk .pkb2{animation:pkb 2.4s .3s ease-in-out infinite}.pathk .pkcl{animation:pkcl 3s ease-in-out infinite;transform-origin:187px 32px}
+.pathk .pkq{animation:pkq 1.8s ease-in-out infinite;transform-origin:187px 34px;transform-box:fill-box}
+.pathk .pkeye{animation:pkeye 4s ease-in-out infinite}
+@keyframes pkb{50%{opacity:.4;transform:translateY(-3px)}}
+@keyframes pkcl{50%{transform:translateY(-4px) scale(1.04)}}
+@keyframes pkq{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+@keyframes pkeye{0%,40%,100%{transform:none}50%,90%{transform:translate(2px,-2px)}}
+@media(max-width:700px){
+ .ctas{gap:8px;margin-top:10px}
+ .ctas .oodb{flex-direction:column;align-items:flex-start;gap:6px!important;padding:10px 11px!important}
+ .ctas .oodbc,.ctas .oodbw{display:none!important}
+ .ctas .oodbp{width:38px!important;height:38px!important;position:absolute;inset-inline-end:10px;top:10px}
+ .ctas .oodbt{padding-inline-end:44px}
+ .ctas .oodbt b,.pabt b{font-size:14.5px!important}
+ .ctas .oodbt small,.pabt small{font-size:10.5px}
+ .pab{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 11px;border-radius:20px}
+ .pabi{position:absolute;inset-inline-end:2px;top:-18px;width:58px;height:58px;margin:0}
+ .pabt{padding-inline-end:46px}.pabt em{font-size:10px}
+ .pago{display:none}
+ .pabt small,.pabt em,.ctas .oodbt small{display:none!important}
+ .ctas .oodb,.pab{min-height:66px;justify-content:center}
+ .pabt{padding-inline-end:50px}
+ .pabi{top:-10px;width:56px;height:56px}
+}
+/* guide overlay */
+.paov{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:stretch;justify-content:center;background:rgba(3,10,30,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;color:#fff}
+.paov.on{opacity:1;visibility:visible}
+.paw{position:relative;display:flex;flex-direction:column;width:min(980px,100%);height:100%;background:radial-gradient(120% 60% at 50% 0%,#1b3d86 0%,#0b2152 45%,#060f2b 100%);box-shadow:0 0 80px rgba(0,0,0,.6);transform:translateY(24px);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.paov.on .paw{transform:none}
+@media(min-width:1000px){.paw{height:calc(100% - 40px);margin:20px 0;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}}
+.pah{position:relative;display:flex;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top) + 18px) 20px 14px;background:linear-gradient(120deg,rgba(124,58,237,.35),rgba(20,184,166,.18));border-bottom:1px solid rgba(255,255,255,.12)}
+.pahi{flex:none;width:clamp(86px,14vw,120px);height:clamp(86px,14vw,120px)}
+.pahi svg{width:100%;height:100%;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
+.paht{min-width:0}
+.patg{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);margin-bottom:6px}
+.pah h2{margin:0;font-size:clamp(21px,3.4vw,32px);font-weight:800;line-height:1.25;background:linear-gradient(90deg,#fff,#ddd6fe,#99f6e4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pah p{margin:6px 0 0;font-size:clamp(12.5px,1.5vw,14.5px);opacity:.85;line-height:1.6}
+.pax{position:absolute;top:calc(env(safe-area-inset-top) + 12px);inset-inline-end:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.patools{display:flex;gap:10px;padding:12px 16px 0}
+.pasr{flex:1;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.pasr svg{width:18px;height:18px;fill:none;stroke:#cfe0ff;stroke-width:2.4;stroke-linecap:round;flex:none}
+.pasr input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:15px}
+.pasr input::placeholder{color:rgba(220,232,255,.65)}
+.paxa{flex:none;height:44px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.patabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 6px}
+.patabs::-webkit-scrollbar{display:none}
+.patabs button{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e6eeff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:.2s}
+.patabs button i{font-style:normal}
+.patabs button em{font-style:normal;font-size:11px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.patabs button.on{background:color-mix(in srgb,var(--c) 32%,transparent);border-color:var(--c);color:#fff;box-shadow:0 6px 18px -8px var(--c)}
+.patabs button.on em{background:var(--c)}
+.pabody{flex:1;overflow-y:auto;padding:8px 16px calc(env(safe-area-inset-bottom) + 20px);overscroll-behavior:contain}
+.palist,.pares{display:flex;flex-direction:column;gap:10px}
+.pares h4{margin:12px 4px 2px;font-size:14px;opacity:.8}
+.paempty{text-align:center;opacity:.7;margin-top:40px}
+.pac{border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);overflow:hidden;animation:oodup .45s calc(var(--i)*40ms) both;transition:background .2s,border-color .2s}
+.pac[open]{background:rgba(255,255,255,.1);border-color:rgba(196,181,253,.5)}
+.pac summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.pac summary::-webkit-details-marker{display:none}
+.pano{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 16px var(--lat,system-ui);background:linear-gradient(135deg,#ff5f6d,#7c3aed);box-shadow:0 6px 14px -6px #7c3aed}
+.paq{flex:1;min-width:0;font-weight:800;font-size:clamp(15px,1.8vw,17px);line-height:1.45}
+.paq small{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.paq small em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.1)}
+.pac[open] .paq small{display:none}
+.pach{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);position:relative;transition:transform .3s}
+.pach::before{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+.pac[open] .pach{transform:rotate(180deg)}
+.pabd{padding:0 14px 16px;display:flex;flex-direction:column;gap:12px}
+.pai{margin:0;font-size:14.5px;line-height:1.8;opacity:.92}
+.pat{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.path{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;padding:9px 12px;background:rgba(255,255,255,.1);font-size:12px;font-weight:800;opacity:.85}
+.patr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:10px 12px;border-top:1px solid rgba(255,255,255,.08)}
+.patr:nth-child(odd){background:rgba(255,255,255,.03)}
+.patr>b{font-size:14.5px;font-weight:800}
+.pad{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:12px;font-size:13.5px;font-weight:700;line-height:1.4;border:1px solid transparent}
+.pad b{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:15px;color:#fff}
+.pad-u{background:rgba(255,95,109,.14);border-color:rgba(255,95,109,.4)}.pad-u b{background:#ef4444}
+.pad-d{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.4)}.pad-d b{background:#0ea5e9}
+.pad-v{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.4)}.pad-v b{background:#f59e0b}
+.pad-x{background:rgba(148,163,184,.16);border-color:rgba(148,163,184,.45)}.pad-x b{background:#64748b}
+.pac-u{color:#fecaca}.pac-d{color:#bae6fd}.pac-v{color:#fde68a}.pac-x{color:#e2e8f0}
+.pabl{display:flex;flex-wrap:wrap;gap:8px}
+.pan{display:flex;flex-direction:column;gap:3px;padding:11px 14px;border-radius:14px;border-inline-start:4px solid;font-size:14px;line-height:1.7}
+.pan strong{font-size:12.5px;letter-spacing:.02em}
+.pan-note{background:rgba(56,189,248,.12);border-color:#38bdf8}.pan-note strong{color:#7dd3fc}
+.pan-rule{background:rgba(239,68,68,.13);border-color:#ef4444}.pan-rule strong{color:#fca5a5}
+.pan-key{background:rgba(245,158,11,.14);border-color:#f59e0b}.pan-key strong{color:#fcd34d}
+.paod{align-self:flex-start;font:inherit;font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:99px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff4d5e,#d0142f);box-shadow:0 8px 18px -8px #d0142f}
+.paqa{position:relative;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-inline-start:4px solid var(--c);animation:oodup .45s calc(var(--i)*50ms) both}
+.paqq{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:clamp(15px,1.8vw,16.5px);line-height:1.5}
+.paqq span{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--c);font-size:16px}
+[dir=ltr] .paqq span{transform:scaleX(-1)}
+.paqa2{margin-top:8px;padding-inline-start:38px;font-size:14.5px;line-height:1.8;opacity:.92}
+.paft{padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);font-size:11px;opacity:.55;text-align:center;border-top:1px solid rgba(255,255,255,.08);direction:ltr}
+@media(max-width:600px){.path,.patr{grid-template-columns:1fr;gap:6px}.path span:last-child{display:none}.pah{padding-inline-end:56px}}
 </style>
 </head>
 <body>
@@ -2172,7 +2283,7 @@ html.oodon,html.oodon body{overflow:hidden!important}
     </div>
     <div class="nums" id="nums"></div>
     </div>
-    <button class="oodb" id="oodb" type="button"><span class="oodbp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span><span class="oodbt"><em class="oodbw"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span data-t="oodW">تنبيه مهم</span></em><b data-t="oodT">ترتيب سحب الأنابيب</b><small data-t="oodS">شرح مصوّر خطوة بخطوة</small></span><span class="oodbc" aria-hidden="true"></span></button>
+    <div class="ctas"><button class="oodb" id="oodb" type="button"><span class="oodbp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span><span class="oodbt"><em class="oodbw"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span data-t="oodW">تنبيه مهم</span></em><b data-t="oodT">ترتيب سحب الأنابيب</b><small data-t="oodS">شرح مصوّر خطوة بخطوة</small></span><span class="oodbc" aria-hidden="true"></span></button><button class="pab" id="pab" type="button"><span class="pabi" aria-hidden="true"></span><span class="pabt"><em data-t="paW">هل تعلم؟</em><b data-t="paT">دقة النتيجة تبدأ قبل التحليل</b><small data-t="paS">أخطاء ما قبل التحليل وتأثيرها على النتائج</small></span><span class="pago" aria-hidden="true">›</span></button></div>
   </div>
   <div class="rk"><div class="rack intro" id="rack"></div><div class="shelf"></div></div>
   </div>
@@ -2221,7 +2332,7 @@ html.oodon,html.oodon body{overflow:hidden!important}
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.42</span><span>Build <span id="bnum">20261222023000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.43</span><span>Build <span id="bnum">20261222030000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -2265,7 +2376,7 @@ const TUBE={lgreen:{ar:"أخضر فاتح",en:"Light Green",s:"L.Green",cap:"#86
 const SPG={serum:["مصل","Serum"],plasma:["بلازما","Plasma"],wb:["دم كامل","Whole Blood"],urine:["بول","Urine"],csf:["سائل نخاعي","CSF"],fluid:["سوائل الجسم","Body Fluid"],stool:["براز","Stool"],tissue:["أنسجة","Tissue"],swab:["مسحة","Swab"],bm:["نخاع العظم","Bone Marrow"],sputum:["بلغم","Sputum"],all:["جميع الأنواع","All types"]};
 const BK={b4:["خلال 4 ساعات","≤ 4 hours","#0e9455"],b24:["خلال 24 ساعة","≤ 24 hours","#2f80ed"],b72:["1 – 3 أيام","1–3 days","#7b5cf0"],b7:["4 – 7 أيام","4–7 days","#e07a12"],bx:["أكثر من أسبوع","> 1 week","#d23a3a"],na:["غير محدد","Not stated","#8a99a8"]};
 const L={
-ar:{oodW:"تنبيه مهم",oodT:"ترتيب سحب الأنابيب",oodS:"شرح مصوّر خطوة بخطوة",title:"أنابيب المختبر",tag:"الأنبوب الصحيح … للتحليل الصحيح",sub:"مستشفى النساء والولادة والأطفال — مدينة الملك سلمان الطبية",s3a:"مدينة الملك سلمان بن عبدالعزيز الطبية",s3b:"مستشفى النساء والولادة والأطفال",s3c:"قسم المختبر وبنك الدم",ph:"",sphL:"ابحث",ph2:"بحث سريع…",lang:"English",
+ar:{paW:"هل تعلم؟",paT:"دقة النتيجة تبدأ قبل التحليل",paS:"أخطاء ما قبل التحليل وتأثيرها على النتائج",oodW:"تنبيه مهم",oodT:"ترتيب سحب الأنابيب",oodS:"شرح مصوّر خطوة بخطوة",title:"أنابيب المختبر",tag:"الأنبوب الصحيح … للتحليل الصحيح",sub:"مستشفى النساء والولادة والأطفال — مدينة الملك سلمان الطبية",s3a:"مدينة الملك سلمان بن عبدالعزيز الطبية",s3b:"مستشفى النساء والولادة والأطفال",s3c:"قسم المختبر وبنك الدم",ph:"",sphL:"ابحث",ph2:"بحث سريع…",lang:"English",
 filters:"الفلاتر",show:"عرض النتائج",reset:"مسح كل الفلاتر",secT:"الأقسام",tubeT:"الأنبوب / الوعاء",tatT:"زمن الإنجاز",spec:"نوع العينة",stat:"يتوفر STAT",so:"إرسالية خارجية (Sendout)",hd:"يحتاج تعامل خاص",fav:"المفضلة",home:"الرئيسية",srch:"بحث",all:"كل الأقسام",
 sort:["حسب القسم","أبجدي A–Z","الأسرع إنجازًا","الأبطأ إنجازًا"],quick:"بحث سريع:",nTests:"تحليل",nSec:"قسم",nStat:"بـ STAT",nSo:"إرسالية",res:"نتيجة",results:"كل التحاليل",searchFor:"نتائج",
 vol:"الحجم",cont:"الأنبوب / الوعاء",tat:"زمن الإنجاز الروتيني",statL:"STAT (عاجل)",hand:"تعامل خاص",samp:"وقت سحب العينة / طلب خاص",rr:"المدى المرجعي حسب الجهاز",rel:"نفس التحليل بعينات أخرى",copy:"نسخ التفاصيل",share:"مشاركة واتساب",copied:"تم النسخ ✓",noStat:"غير متاح",empty:"لا توجد نتائج مطابقة — جرّب كلمة أخرى أو امسح الفلاتر",nm:"التحليل",sec:"القسم",
@@ -2282,7 +2393,7 @@ wTip:"تواصل مع المختبر 👋",wChat:"تواصل مع المختبر
 q1:"استفسار عن تحليل",q2:"متى تطلع النتيجة؟",q3:"نوع الأنبوب والكمية",q4:"تحليل يُرسل خارجيًا",q5:"إعادة سحب عينة",askT:"استفسار من المختبر",askMsg:"السلام عليكم، استفسار بخصوص تحليل: ",
 cbT:"عندك استفسار عن تحليل؟",cbP:"تواصل مع فريق المختبر مباشرة عبر واتساب — عن نوع العينة، الأنبوب، أو موعد النتيجة.",cbB:"تواصل عبر واتساب",cb1:"السلام عليكم، تحليل Vitamin D وش أنبوبه؟",cb2:"وعليكم السلام 👋 أنبوب أحمر، 3 ml، والنتيجة خلال 3 أيام عمل.",cb3:"شكرًا لكم 🙏",
 waT:"أرقام التواصل (واتساب)",waP:"تظهر هذه الجهات لكل المستخدمين في نافذة واتساب. اكتب الرقم بصيغة دولية مثل 9665XXXXXXXX.",waName:"اسم الجهة (عربي)",waNameEn:"اسم الجهة (English)",waNum:"رقم الواتساب",waNote:"وصف قصير",waAdd:"+ إضافة جهة",waSaved:"تم حفظ أرقام التواصل — انشر التحديث ليظهر للجميع"},
-en:{oodW:"Important",oodT:"Order of Draw",oodS:"Step-by-step visual guide",title:"LAB TUBE",tag:"Right Tube · Right Test",sub:"Maternity & Children's Hospital — King Salman Medical City",s3a:"King Salman bin Abdulaziz Medical City",s3b:"Maternity & Children's Hospital",s3c:"Laboratory & Blood Bank Department",ph:"",sphL:"Search",ph2:"Quick search…",lang:"عربي",
+en:{paW:"Did you know?",paT:"Accurate results start before the analyzer",paS:"Pre-analytical errors & their effect on results",oodW:"Important",oodT:"Order of Draw",oodS:"Step-by-step visual guide",title:"LAB TUBE",tag:"Right Tube · Right Test",sub:"Maternity & Children's Hospital — King Salman Medical City",s3a:"King Salman bin Abdulaziz Medical City",s3b:"Maternity & Children's Hospital",s3c:"Laboratory & Blood Bank Department",ph:"",sphL:"Search",ph2:"Quick search…",lang:"عربي",
 filters:"Filters",show:"Show results",reset:"Clear all filters",secT:"Sections",tubeT:"Tube / container",tatT:"Turnaround time",spec:"Specimen type",stat:"STAT available",so:"Send-out (Sendout)",hd:"Special handling",fav:"Favorites",home:"Home",srch:"Search",all:"All sections",
 sort:["By section","A–Z","Fastest TAT","Slowest TAT"],quick:"Quick:",nTests:"tests",nSec:"sections",nStat:"with STAT",nSo:"send-out",res:"results",results:"All tests",searchFor:"Results",
 vol:"Volume",cont:"Tube / container",tat:"Routine TAT",statL:"STAT",hand:"Special handling",samp:"Sampling time / special request",rr:"Reference range by analyzer",rel:"Same test, other specimens",copy:"Copy details",share:"Share on WhatsApp",copied:"Copied ✓",noStat:"Not available",empty:"No matching tests — try another word or clear filters",nm:"Test",sec:"Section",
@@ -3036,7 +3147,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261222023000";
+const BUILD="20261222030000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -3244,6 +3355,131 @@ function open(id){const t=(typeof D!=="undefined"?D:[]).find(x=>String(x.id)===S
 function close(){if(!el)return;el.classList.remove("on");if(!document.querySelector(".ood.on"))document.documentElement.classList.remove("oodon");setTimeout(()=>{if(!el.classList.contains("on"))el.querySelector(".oodstw").innerHTML=""},400);try{lastF&&lastF.focus({preventScroll:true})}catch(e){}}
 window.openHG=open;
 document.addEventListener("click",e=>{const b=e.target.closest(".hgb");if(b){e.preventDefault();e.stopPropagation();open(b.dataset.hg)}},true);
+})();
+
+/* PRE-ANALYTICAL TIPS guide */
+(function(){
+const ar=()=>S.lang==="ar",A=x=>x[ar()?0:1];
+const P1=[
+{q:["ما أكثر الاختبارات تأثرًا بانحلال الدم (Hemolysis)؟","Which tests are most affected by Hemolysis?"],i:["عند حدوث تحلّل لخلايا الدم الحمراء تخرج مكونات الخلايا إلى المصل أو البلازما، مما قد يؤدي إلى ارتفاع أو انخفاض كاذب في بعض النتائج.","When red blood cells rupture, intracellular components leak into serum or plasma, causing falsely elevated or decreased results."],
+ h:[["الاختبار","Test"],["التأثير المتوقع","Expected effect"]],
+ r:[["البوتاسيوم (K)","Potassium (K)","ارتفاع كاذب","Falsely elevated","u"],["إنزيم LDH","LDH","ارتفاع واضح","Markedly elevated","u"],["إنزيم AST","AST","ارتفاع","Elevated","u"],["الفوسفات","Phosphate","ارتفاع","Elevated","u"],["المغنيسيوم","Magnesium","قد يرتفع","May be elevated","u"],["الحديد","Iron","قد يرتفع حسب الطريقة","May be elevated depending on method","u"],["إنزيم ALT","ALT","قد يرتفع بدرجات متفاوتة","May increase variably","u"],["إنزيم CK-MB","CK-MB","قد يتأثر حسب درجة التحلل وطريقة القياس","May be affected by degree of hemolysis and assay","v"]],
+ n:[["note","ليس كل ارتفاع في البوتاسيوم يعني ارتفاعاً حقيقياً؛ قيّم مؤشر الانحلال (Hemolysis Index) مع النتيجة والحالة السريرية.","Not every elevated potassium indicates true hyperkalemia. Always evaluate the Hemolysis Index alongside the result and clinical context."]]},
+{q:["ما أكثر الاختبارات تأثراً بترك العينة دون فصل؟","Which tests are most affected by delayed centrifugation?"],i:["استمرار تلامس خلايا الدم مع المصل أو البلازما يؤدي إلى تغيّر بعض المواد نتيجة الاستقلاب الخلوي والتسرّب من الخلايا.","Prolonged contact of blood cells with serum or plasma alters analyte concentrations due to ongoing cellular metabolism and leakage."],
+ h:[["الاختبار","Test"],["التأثير المتوقع","Expected effect"]],
+ r:[["الجلوكوز","Glucose","انخفاض بسبب Glycolysis","Decreased due to glycolysis","d"],["البوتاسيوم","Potassium","قد يرتفع","May be elevated","u"],["الفوسفات","Phosphate","قد يرتفع","May be elevated","u"],["إنزيم LDH","LDH","قد يرتفع","May be elevated","u"],["إنزيم AST","AST","قد يرتفع","May be elevated","u"],["اللاكتات","Lactate","قد يرتفع نتيجة استمرار الاستقلاب","May rise due to continued metabolism","u"],["الأمونيا","Ammonia","قد يتغيّر؛ يحتاج معالجة سريعة وفق البروتوكول","Unstable; requires rapid processing per protocol","v"]]},
+{q:["ما تأثير السحب في أنبوب خاطئ؟","What is the effect of drawing blood into the wrong tube?"],i:["استخدام أنبوب غير مناسب قد يؤدي إلى تداخل كيميائي، أو تخفيف العينة، أو منع التجلط، أو تغيير تركيز بعض المواد.","Using an inappropriate tube can cause chemical interference, specimen dilution, unwanted anticoagulation, or altered analyte concentrations."],
+ h:[["الأنبوب أو الخطأ","Tube / error"],["الاختبارات المتأثرة","Affected tests"]],
+ r:[["EDTA بدل Serum","EDTA instead of serum","Calcium وMagnesium قد ينخفضان بشدة","Calcium and Magnesium may drop severely","d"],["تلوث بـ EDTA","EDTA contamination","Potassium يرتفع كاذباً","Potassium is falsely elevated","u"],["أنبوب الفلورايد","Fluoride tube","قد لا يكون مناسباً لكل اختبارات الكيمياء أو الهرمونات","May not suit all chemistry or hormone assays","v"],["Serum بدل EDTA","Serum instead of EDTA","CBC وPlatelet count غير صالحين بالطريقة المعتادة","CBC and platelet count are invalid by routine method","x"]],
+ n:[["key","اجتماع ارتفاع شديد في البوتاسيوم مع انخفاض شديد في الكالسيوم والفوسفاتيز القلوي (ALP) يدل بقوة على التلوث بمادة EDTA.","Markedly elevated Potassium combined with severely low Calcium and ALP strongly suggests EDTA contamination."]]},
+{q:["ماذا يحدث عند عدم الالتزام بترتيب سحب الأنابيب (Order of Draw)؟","What happens when the Order of Draw is not followed?"],i:["قد تنتقل مواد الإضافات من أحد الأنابيب إلى الأنبوب التالي، وأهم مثال هو انتقال EDTA إلى عينة الكيمياء، مما يؤدي إلى:","Additive carryover can occur from one tube to the next. The most classic example is EDTA carryover into a chemistry tube, leading to:"],
+ b:[["ارتفاع كاذب في البوتاسيوم","Falsely elevated Potassium","u"],["انخفاض الكالسيوم","Decreased Calcium","d"],["انخفاض المغنيسيوم","Decreased Magnesium","d"],["انخفاض ALP","Decreased ALP","d"]],od:1},
+{q:["ماذا يحدث إذا لم يتم خلط العينة جيداً مع مانع التجلط؟","What happens if the specimen is not properly mixed with anticoagulant?"],i:["عدم خلط الأنبوب جيداً بعد السحب قد يؤدي إلى تكوّن خثرات صغيرة أو خيوط فيبرين غير مرئية.","Inadequate mixing immediately after collection can cause microclots or invisible fibrin strands."],
+ h:[["الاختبار","Test"],["التأثير المحتمل","Potential effect"]],
+ r:[["CBC","CBC","انخفاض كاذب أو نتائج غير موثوقة في الخلايا والصفائح","Falsely low or unreliable cell and platelet counts","d"],["Platelet count","Platelet count","انخفاض بسبب احتجاز الصفائح في الخثرات","Decreased due to platelet clumping/trapping in clots","d"],["PT / INR","PT / INR","نتائج غير موثوقة","Unreliable results","v"],["aPTT","aPTT","نتائج غير موثوقة","Unreliable results","v"],["Fibrinogen","Fibrinogen","نتائج غير موثوقة","Unreliable results","v"],["D-dimer","D-dimer","قد تتأثر موثوقية النتيجة","Result reliability may be affected","v"]],
+ n:[["note","لا يتم رج الأنبوب بقوة لأن ذلك قد يسبب انحلال الدم؛ اقلبه بلطف حسب تعليمات الشركة المصنعة.","Perform gentle inversions per manufacturer instructions. Vigorous shaking can cause hemolysis."]]},
+{q:["ماذا يحدث عند عدم تعبئة أنبوب سترات الصوديوم حتى العلامة؟","What happens when a Sodium Citrate tube is underfilled?"],i:["أنبوب التخثر يعتمد على نسبة محددة بين الدم ومانع التجلط، وعدم اكتمال التعبئة يزيد نسبة السترات مقارنة بالدم، وبالتالي:","Coagulation tubes require a precise blood-to-anticoagulant ratio. Underfilling creates excess citrate relative to blood, causing:"],
+ b:[["إطالة كاذبة في PT","Falsely prolonged PT","u"],["إطالة كاذبة في aPTT","Falsely prolonged aPTT","u"],["نتائج غير موثوقة في فحوصات التخثر الأخرى","Unreliable results in other coagulation assays","v"]],
+ n:[["rule","لا تقبل أنبوب التخثر ناقص التعبئة خارج حدود القبول المعتمدة.","Reject underfilled coagulation tubes outside validated fill-volume limits."]]},
+{q:["ماذا يحدث عند سحب العينة من خط وريدي (IV Line)؟","What happens when drawing blood from an IV line?"],i:["قد تتلوث العينة بالمحاليل الوريدية أو الأدوية، مما يؤدي إلى نتائج لا تمثّل الحالة الحقيقية للمريض.","The sample may become diluted or contaminated with IV fluids or medications, yielding results that do not reflect the patient's true status."],
+ h:[["نوع المحلول أو الدواء","IV fluid / medication"],["الاختبارات التي قد تتأثر","Affected tests"]],
+ r:[["Normal Saline","Normal Saline","انخفاض كاذب في عدة تحاليل بسبب التخفيف مع ارتفاع الصوديوم","Falsely low values across multiple analytes (dilution) with increased sodium","d"],["Dextrose","Dextrose","ارتفاع كاذب في الجلوكوز","Falsely elevated Glucose","u"],["محاليل تحتوي Potassium","Potassium-containing fluids","ارتفاع Potassium","Elevated Potassium","u"],["محاليل تحتوي Calcium","Calcium-containing fluids","ارتفاع Calcium","Elevated Calcium","u"],["TPN","TPN","ارتفاع الجلوكوز والأملاح وبعض العناصر الغذائية","Elevated Glucose, electrolytes and nutrients","u"]],
+ n:[["note","إذا كان السحب من خط وريدي ضرورياً، اتبع سياسة المنشأة بشأن إيقاف المحلول، وحجم التخلص الأولي، ونوع الاختبار.","If drawing from an IV line is unavoidable, strictly follow institutional policy regarding infusion pause time, discard volume and test type."]]},
+{q:["ماذا يحدث عند استخدام الضاغط (الرباط) لفترة طويلة؟","What happens with prolonged tourniquet application?"],i:["الضغط المطوّل يسبب تركّز الدم (Hemoconcentration) ويغيّر تركيز المكونات المرتبطة بالبروتينات والخلايا. أكثرها تأثراً:","Prolonged venous stasis causes hemoconcentration, altering protein-bound and cellular components. Most affected tests:"],
+ b:[["البروتين الكلي","Total Protein","u"],["الألبومين","Albumin","u"],["الكالسيوم","Calcium","u"],["البوتاسيوم","Potassium","u"],["الهيموجلوبين","Hemoglobin","u"],["الهيماتوكريت","Hematocrit","u"],["بعض الإنزيمات والمواد المرتبطة بالبروتينات","Certain enzymes and protein-bound analytes","v"]],
+ n:[["note","يُفضّل ألا تتجاوز مدة الرباط دقيقة واحدة متى أمكن، مع تجنّب تكرار قبض اليد بقوة.","Release the tourniquet within 1 minute whenever possible and avoid forceful fist clenching."]]},
+{q:["ماذا يحدث عند قبض اليد وفتحها بشكل متكرر أثناء السحب؟","What happens with repeated fist pumping during venipuncture?"],i:["يؤدي إلى خروج البوتاسيوم من خلايا العضلات إلى الدم فيرتفع كاذباً (Pseudohyperkalemia)، وقد تتأثر بعض مؤشرات الاستقلاب العضلي.","Repeated fist pumping releases potassium from contracting muscle cells, causing falsely elevated potassium (pseudohyperkalemia) and altering muscle metabolism markers."],
+ b:[["ارتفاع كاذب في البوتاسيوم","Falsely elevated Potassium","u"]],
+ n:[["rule","لا تطلب من المريض ضخ قبضته بشكل متكرر للحصول على الدم.","Do not ask patients to repeatedly pump their fist during blood collection."]]},
+{q:["ماذا يحدث إذا لم تُترك العينة تتجلّط بالكامل قبل الطرد المركزي؟","What happens if a serum specimen is centrifuged before complete clotting?"],i:["قد يؤدي ذلك إلى:","This can cause:"],
+ b:[["تكوّن الفيبرين","Latent fibrin formation","v"],["انسداد إبرة السحب في الجهاز","Analyzer probe/pipette clogging","v"],["أخطاء في سحب العينة","Sampling errors","v"],["نتائج غير موثوقة أو الحاجة لإعادة التحليل","Unreliable results or need for repeat testing","v"]],
+ n:[["rule","الالتزام بوقت التجلط المحدد من الشركة المصنعة للأنبوب وعدم الطرد المركزي مبكراً.","Allow the full manufacturer-recommended clotting time prior to centrifugation."]]},
+{q:["ماذا يحدث عند تعرّض العينة للضوء؟","What happens when light-sensitive specimens are exposed to light?"],
+ h:[["الاختبار","Test"],["التأثير المتوقع","Expected effect"]],
+ r:[["البيليروبين (Bilirubin)","Bilirubin","انخفاض كاذب","Falsely decreased","d"],["الفيتامينات الحساسة للضوء مثل الفوليت","Light-sensitive vitamins (e.g. folate)","قد تنخفض","May decrease","d"]],
+ n:[["rule","احمِ العينات الحساسة للضوء من التعرض المباشر باستخدام أغلفة معتمة أو ورق الألمنيوم وفق تعليمات الاختبار.","Protect light-sensitive samples from direct light using amber tubes or foil wrap per assay instructions."]]},
+{q:["ماذا يحدث عند عدم الالتزام بدرجة حرارة نقل العينة؟","What happens when specimen transport temperature is not maintained?"],i:["قد تتغيّر النتائج بسبب استمرار الاستقلاب أو تحلّل المواد:","Ongoing metabolism or analyte degradation alters results:"],
+ b:[["اللاكتات (يتأثر بالتأخير)","Lactate (affected by delay)","u"],["غازات الدم (تتغير مع الوقت)","Blood gases (gas tensions shift over time)","v"],["الأمونيا (تحتاج معالجة سريعة مبرّدة)","Ammonia (requires rapid chilled processing)","v"]],
+ n:[["rule","لا توجد درجة حرارة نقل واحدة لكل التحاليل؛ يجب اعتماد متطلبات كل اختبار.","There is no single transport temperature for all tests; always follow specific test requirements."]]}];
+const QA={
+p2:[["لماذا لا يُفضّل السحب بعد مجهود عضلي شديد؟","Why avoid drawing after strenuous exercise?","قد ترتفع CK وAST وLDH وLactate.","CK, AST, LDH and Lactate may be elevated."],
+ ["هل يؤثر الصيام على نتائج التحاليل؟","Does fasting affect lab results?","نعم، خصوصاً بعض الاختبارات مثل السكر والإنسولين والدهون الثلاثية.","Yes, especially Glucose, Triglycerides and certain metabolic assays."],
+ ["هل يؤثر وقت سحب العينة على الهرمونات؟","Does collection time affect hormones?","نعم، مثل الهرمونات ذات التغيّر اليومي: Cortisol وTestosterone وProlactin.","Yes, e.g. Cortisol, Testosterone, Prolactin and hormones with diurnal variation."],
+ ["هل يؤثر وضع المريض (واقف أو مستلقٍ)؟","Does patient posture affect results?","قد تتغير البروتينات (Albumin وTotal Protein) والكالسيوم نتيجة تغيّر توزيع السوائل.","Albumin, Total Protein and Calcium shift due to fluid redistribution."],
+ ["ماذا يحدث عند استخدام إبرة صغيرة جداً أو سحب صعب؟","Effect of a small-gauge needle or difficult draw?","يزداد خطر انحلال الدم، خصوصاً مع التعامل العنيف مع العينة.","Increases hemolysis risk, especially with forceful sample transfer."],
+ ["لماذا يجب التأكد من هوية المريض والأنبوب قبل السحب؟","Why verify patient & tube ID before the draw?","لتجنّب خطأ (Wrong Blood in Tube) ونسب النتائج لمريض آخر.","To prevent Wrong Blood in Tube and misattributed results."],
+ ["ماذا يحدث عند استخدام أنبوب منتهي الصلاحية؟","Effect of using expired tubes?","قد تتغير كفاءة الإضافات أو الفراغ فتتأثر جودة العينة.","Degraded additives or lost vacuum compromise specimen quality."]],
+mic:[["ما تأثير سحب عينة الزراعة بعد إعطاء المضاد الحيوي؟","Effect of collecting cultures after antibiotics?","نتيجة سلبية كاذبة بسبب تثبيط نمو البكتيريا؛ يجب السحب قبل الجرعة الأولى متى أمكن.","False-negative culture due to bacterial growth inhibition; collect before the first dose when possible."],
+ ["ما تأثير عدم تطهير الجلد جيداً عند سحب مزرعة الدم؟","Effect of poor skin antisepsis in blood culture?","تلوث العينة ببكتيريا الجلد الطبيعية (مثل CoNS) مما يؤدي إلى نتائج إيجابية كاذبة وعلاج غير ضروري.","Skin flora contamination (e.g. CoNS) causing false positives and unnecessary antibiotic therapy."],
+ ["ما تأثير عدم كفاية حجم الدم في زجاجات مزرعة الدم؟","Effect of inadequate blood volume in blood culture bottles?","انخفاض حساسية الكشف ونتائج سلبية كاذبة، خاصة عند انخفاض تركيز البكتيريا في الدم.","Reduced sensitivity and false-negative results, particularly in low-level bacteremia."],
+ ["ما تأثير تأخير نقل عينات البول أو تركها بحرارة الغرفة؟","Effect of delayed transport of urine culture at room temperature?","تكاثر البكتيريا الملوِّثة بشكل زائد مما يرفع العدّ البكتيري كاذباً ويعطي تشخيصاً خاطئاً لعدوى المسالك البولية.","Overgrowth of contaminating flora causing falsely elevated colony counts and misdiagnosis of UTI."],
+ ["لماذا تُرفض عينة البلغم المليئة باللعاب؟","Why reject saliva-contaminated sputum?","وجود عدد كبير من الخلايا الظهارية يدل على تلوث من الفم ولا يمثل العدوى الرئوية الحقيقية.","Excess squamous epithelial cells indicate oropharyngeal contamination rather than lower respiratory infection."],
+ ["ما تأثير وضع عينات الزراعة في أوعية غير معقّمة أو مع الفورمالين؟","Effect of non-sterile containers or formalin?","الفورمالين يقتل الكائنات الدقيقة فوراً، والوعاء غير المعقّم يسبب تلوثاً؛ كلاهما يفسد الزراعة.","Formalin kills microorganisms immediately; non-sterile containers introduce contaminants."]],
+ser:[["ما هي ظاهرة Hook Effect (Prozone)؟","What is the Hook Effect / Prozone phenomenon?","انخفاض أو سلبية كاذبة للنتيجة عند وجود تركيز عالٍ جداً من الجسم المضاد أو المستضد؛ تُكشف بتخفيف العينة.","Falsely low/negative result due to extreme antigen/antibody excess; resolved by sample dilution."],
+ ["كيف يؤثر فيتامين البيوتين على الفحوصات المناعية؟","How does Biotin interfere with immunoassays?","يتداخل مع بعض فحوصات الهرمونات مسبباً ارتفاعاً أو انخفاضاً كاذباً (مثل TSH وFT4 وTroponin).","Interferes with some hormone assays, causing falsely high or low results (e.g. TSH, FT4, Troponin)."],
+ ["ما هي الأجسام المضادة غير المتجانسة (Heterophile Antibodies)؟","What are Heterophile Antibodies?","أجسام مضادة بشرية قد ترتبط بكواشف الفحص المناعي مسببة ارتفاعاً كاذباً دون وجود مرض فعلي.","Endogenous antibodies that cross-link assay reagents, causing falsely elevated results."],
+ ["لماذا قد يعطي فحص HIV أو HCV نتيجة سلبية مبكرة؟","Why might HIV/HCV serology be falsely negative early?","بسبب فترة النافذة (Window Period) قبل تكوّن أجسام مضادة كافية؛ يُستخدم فحص Ag/Ab أو PCR عند الاشتباه.","During the window period before detectable antibodies develop; use Ag/Ab combo or PCR if suspected."]],
+bb:[["ما خطر خطأ Wrong Blood in Tube؟","What is the risk of Wrong Blood in Tube?","أخطر خطأ في بنك الدم؛ قد يؤدي إلى نقل دم غير متوافق وتفاعل انحلالي حاد مهدد للحياة (ABO mismatch).","The most critical error in the blood bank; can cause a fatal acute hemolytic transfusion reaction (ABO mismatch)."],
+ ["لماذا يُرفض أي أنبوب غير مسجّل عليه اسم المريض بوضوح عند السرير؟","Why reject unlabeled or improperly labeled samples?","بنك الدم يطبّق سياسة عدم التسامح المطلق (Zero-tolerance) لأن أي خطأ في الهوية يعرّض حياة المريض للخطر.","A strict zero-tolerance policy applies because any ID discrepancy risks patient safety."],
+ ["كيف يؤثر نقل دم سابق أو الحمل على فحوصات الأجسام المضادة؟","How do prior transfusions or pregnancy affect testing?","قد تؤدي إلى تكوين أجسام مضادة غير متوقعة (Alloantibodies)؛ لذا تكون صلاحية العينة 3 أيام فقط في هذه الحالات.","They can stimulate alloantibodies; samples therefore have a strict 3-day validity window after recent transfusion or pregnancy."]]};
+const TABS=[["p1","🩸","أخطاء جمع ومعالجة العينات","Collection & handling errors","#ff5f6d"],["p2","🧑‍⚕️","عوامل إضافية في السحب والاستقبال","Phlebotomy & pre-analytical factors","#f59e0b"],["mic","🦠","الأحياء الدقيقة","Microbiology","#22c55e"],["ser","🧪","السيرولوجي والمناعة","Serology & Immunology","#8b5cf6"],["bb","🅰️","بنك الدم","Blood Bank","#ef4444"]];
+const DIR={u:["↑","ارتفاع"],d:["↓","انخفاض"],v:["≈","متغيّر"],x:["✕","غير صالح"]};
+window.thinkerSvg=function(){return `<svg class="pathk" viewBox="0 0 220 220" aria-hidden="true">
+<defs><linearGradient id="pkc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe6f1"/></linearGradient><linearGradient id="pkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3edff"/></linearGradient></defs>
+<path d="M30 220 C34 176 58 156 96 150 L124 150 C162 156 186 176 190 220Z" fill="url(#pkc)"/>
+<path d="M98 150 L110 182 L122 150Z" fill="#14b8a6"/><path d="M96 150 L108 196 L88 170Z M124 150 L112 196 L132 170Z" fill="#c9d6e3"/>
+<rect x="99" y="124" width="22" height="30" rx="8" fill="#e8b48c"/>
+<ellipse cx="110" cy="98" rx="34" ry="38" fill="#f1c39c"/>
+<path d="M76 96 C72 58 104 50 120 56 C140 60 150 76 144 100 C140 84 128 76 112 78 C96 80 86 86 76 96Z" fill="#2b2f3a"/>
+<path d="M95 88 q7 -6 14 -2 M118 86 q7 -5 14 1" stroke="#2b2f3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<g class="pkeye"><circle cx="103" cy="98" r="4" fill="#2b2f3a"/><circle cx="126" cy="97" r="4" fill="#2b2f3a"/></g>
+<path d="M106 120 q8 3 16 -1" stroke="#a5654a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M50 220 C56 190 72 168 92 150 L104 160 C88 176 76 196 72 220Z" fill="url(#pkc)"/>
+<path d="M86 140 C92 128 104 126 112 130 C118 134 116 144 108 146 C100 148 92 150 86 140Z" fill="#f1c39c"/>
+<g class="pkb1"><circle cx="150" cy="70" r="5" fill="url(#pkb)"/></g><g class="pkb2"><circle cx="163" cy="54" r="8" fill="url(#pkb)"/></g>
+<g class="pkcl"><path d="M160 34 C152 14 176 2 190 12 C204 0 222 14 214 30 C226 40 214 58 200 52 C192 64 170 62 168 50 C152 52 148 38 160 34Z" fill="url(#pkb)"/><text x="187" y="44" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#7c3aed" class="pkq">?</text></g>
+</svg>`};
+let el,tab="p1",q="";
+const norm=x=>String(x).toLowerCase().replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+function pill(d,txt){return `<span class="pad pad-${d}"><b>${DIR[d][0]}</b>${txt}</span>`}
+function card1(x,i){const L=ar()?0:1,o=i+1;const prev=(x.r||x.b||[]).slice(0,3).map(r=>`<em class="pac-${r[r.length-1]}">${ar()?r[0]:r[1]}</em>`).join("");
+ let body=x.i?`<p class="pai">${x.i[L]}</p>`:"";
+ if(x.r)body+=`<div class="pat"><div class="path"><span>${x.h[0][L]}</span><span>${x.h[1][L]}</span></div>${x.r.map(r=>`<div class="patr"><b>${ar()?r[0]:r[1]}</b>${pill(r[4],ar()?r[2]:r[3])}</div>`).join("")}</div>`;
+ if(x.b)body+=`<div class="pabl">${x.b.map(r=>pill(r[2],ar()?r[0]:r[1])).join("")}</div>`;
+ if(x.od)body+=`<button type="button" class="paod" onclick="openOOD&&openOOD()">▶ ${ar()?"شاهد شرح ترتيب سحب الأنابيب":"Watch the Order of Draw guide"}</button>`;
+ (x.n||[]).forEach(n=>{const t={note:["معلومة مهمة","Important note"],rule:["القاعدة","Rule"],key:["مثال مهم جداً","Key example"]}[n[0]];body+=`<div class="pan pan-${n[0]}"><strong>${t[L]}</strong><span>${ar()?n[1]:n[2]}</span></div>`});
+ return `<details class="pac" style="--i:${i}"><summary><span class="pano">${o}</span><span class="paq">${x.q[L]}<small>${prev}</small></span><i class="pach"></i></summary><div class="pabd">${body}</div></details>`}
+function cardQA(x,i,c){return `<div class="paqa" style="--i:${i};--c:${c}"><div class="paqq"><span>؟</span>${ar()?x[0]:x[1]}</div><div class="paqa2">${ar()?x[2]:x[3]}</div></div>`}
+function hay1(x){return norm(JSON.stringify(x))}
+function body(){const T=TABS.find(t=>t[0]===tab),nq=norm(q.trim());let html="";
+ if(nq){let any=0;html=`<div class="pares">`;const m1=P1.map((x,i)=>[x,i]).filter(([x])=>hay1(x).includes(nq));if(m1.length){any=1;html+=`<h4>${A([TABS[0][2],TABS[0][3]])}</h4>`+m1.map(([x,i])=>card1(x,i)).join("")}
+  TABS.slice(1).forEach(t=>{const m=QA[t[0]].filter(x=>norm(x.join(" ")).includes(nq));if(m.length){any=1;html+=`<h4>${A([t[2],t[3]])}</h4>`+m.map((x,i)=>cardQA(x,i,t[4])).join("")}});
+  html+=any?"</div>":`<p class="paempty">${A(["لا توجد نتائج","No matches"])}</p></div>`;return html}
+ if(tab==="p1")return `<div class="palist">${P1.map(card1).join("")}</div>`;
+ return `<div class="palist">${QA[tab].map((x,i)=>cardQA(x,i,T[4])).join("")}</div>`}
+function draw(){el.dir=ar()?"rtl":"ltr";
+ el.querySelector(".patabs").innerHTML=TABS.map(t=>`<button type="button" data-tab="${t[0]}" class="${t[0]===tab&&!q?"on":""}" style="--c:${t[4]}"><i>${t[1]}</i>${A([t[2],t[3]])}<em>${t[0]==="p1"?P1.length:QA[t[0]].length}</em></button>`).join("");
+ const b=el.querySelector(".pabody");b.innerHTML=body();b.scrollTop=0;
+ const f=b.querySelector("details.pac");if(f&&!q)f.open=true;
+ el.querySelector(".patg").textContent=A(["دليل تثقيفي تفاعلي • Pre-analytical & Analytical Tips","Interactive educational guide • Pre-analytical & Analytical Tips"]);
+ el.querySelector(".pah h2").textContent=A(["دقة النتيجة تبدأ قبل التحليل","Accurate Results Start Before the Analyzer"]);
+ el.querySelector(".pah p").textContent=A(["عوامل تؤثر على دقة نتائج التحاليل: من لحظة تجهيز المريض حتى وصول العينة للجهاز.","Factors that affect result accuracy — from patient preparation until the sample reaches the analyzer."]);
+ el.querySelector(".pasr input").placeholder=A(["ابحث: بوتاسيوم، EDTA، هيموليسيس…","Search: potassium, EDTA, hemolysis…"]);
+ el.querySelector(".paxa").textContent=A(["فتح الكل","Expand all"])}
+function build(){el=document.createElement("div");el.className="paov";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
+ el.innerHTML=`<div class="paw"><div class="pah"><button type="button" class="pax" aria-label="close">×</button><div class="pahi">${thinkerSvg()}</div><div class="paht"><span class="patg"></span><h2></h2><p></p></div></div>
+ <div class="patools"><label class="pasr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" autocomplete="off"></label><button type="button" class="paxa"></button></div>
+ <div class="patabs"></div><div class="pabody"></div><div class="paft">${"Laboratory Pre-analytical &amp; Analytical Tips"}</div></div>`;
+ document.body.appendChild(el);
+ el.querySelector(".pax").onclick=close;el.addEventListener("click",e=>{if(e.target===el)close();const t=e.target.closest("[data-tab]");if(t){tab=t.dataset.tab;q="";el.querySelector(".pasr input").value="";draw()}});
+ el.querySelector(".pasr input").addEventListener("input",e=>{q=e.target.value;draw()});
+ el.querySelector(".paxa").onclick=()=>{const ds=[...el.querySelectorAll("details.pac")];const op=ds.some(d=>!d.open);ds.forEach(d=>d.open=op)};
+ document.addEventListener("keydown",e=>{if(el.classList.contains("on")&&e.key==="Escape"&&!document.querySelector(".ood.on")){e.stopPropagation();close()}},true)}
+let lastF=null;
+function open(){if(!el)build();lastF=document.activeElement;tab="p1";q="";el.querySelector(".pasr input").value="";draw();document.documentElement.classList.add("oodon");el.classList.add("on");setTimeout(()=>{try{el.querySelector(".pax").focus({preventScroll:true})}catch(e){}},60)}
+function close(){el.classList.remove("on");if(!document.querySelector(".ood.on"))document.documentElement.classList.remove("oodon");try{lastF&&lastF.focus({preventScroll:true})}catch(e){}}
+window.openPA=open;
+const b=document.getElementById("pab");if(b){b.onclick=open;const v=b.querySelector(".pabi");if(v)v.innerHTML=thinkerSvg()}
 })();
 
 /* ORDER OF DRAW visual guide */
