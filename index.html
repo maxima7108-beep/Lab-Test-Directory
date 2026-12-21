@@ -1835,6 +1835,9 @@ body:has(.abar.on) .emf{bottom:calc(166px + env(safe-area-inset-bottom))!importa
 #dr .qbig .tubes svg.rt{filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.25))!important}
 .tbban{background:none!important;box-shadow:none!important;padding:6px 10px 0!important}
 .tbban svg{filter:drop-shadow(0 12px 16px rgba(0,0,0,.5))}
+
+.tbx .tv svg.rster{height:118px!important}
+.tbban svg.rster{height:min(58vw,280px)}
 </style>
 </head>
 <body>
@@ -1923,7 +1926,7 @@ body:has(.abar.on) .emf{bottom:calc(166px + env(safe-area-inset-bottom))!importa
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.28</span><span>Build <span id="bnum">20261221212000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.29</span><span>Build <span id="bnum">20261221214000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -2074,7 +2077,40 @@ function rtube(k,vol){if(RIMG[k]){const r=RIMG[k];return `<svg class="rt" viewBo
 function rcomp(k,vol){if(RIMG[k]){const r=RIMG[k],sc=(250/r.h).toFixed(4),tw=r.w*sc;return `<svg class="rt rcomp" viewBox="0 0 300 292" direction="ltr" aria-hidden="true"><ellipse cx="150" cy="285" rx="138" ry="6" fill="#000" opacity=".14"/><g transform="translate(${92-tw/2},10) scale(${sc})">${rimgG(k,vol)}</g><g transform="translate(${178-tw/2},2) scale(${sc})">${rimgG(k,vol)}</g><g transform="translate(274,${284-tw}) rotate(90) scale(${sc})">${rimgG(k,vol)}</g></svg>`}const a="r"+(uid++),b="r"+(uid++),c="r"+(uid++),sc=.56;
  return `<svg class="rt rcomp" viewBox="0 0 300 290" direction="ltr" aria-hidden="true"><ellipse cx="150" cy="283" rx="140" ry="6" fill="#000" opacity=".12"/><g transform="translate(78,4) scale(${sc})">${rtubeG(k,vol,a)}</g><g transform="translate(168,-4) scale(${sc})">${rtubeG(k,vol,b)}</g><g transform="translate(272,238) rotate(90) scale(${sc})">${rtubeG(k,vol,c)}</g></svg>`}
 
-function tube(k,full){if(full&&RTB[k])return rtube(k,"");const t=TUBE[k]||TUBE.other,id="g"+(uid++);
+function rsterG(g,cap){cap=cap||"#e5243f";const cd="#a8152b",cl="#ff6b82";
+ let s=`<defs>
+ <linearGradient id="cp${g}" x1="0" x2="1"><stop offset="0" stop-color="${cd}"/><stop offset=".18" stop-color="${cap}"/><stop offset=".34" stop-color="${cl}"/><stop offset=".5" stop-color="${cap}"/><stop offset=".86" stop-color="${cd}"/><stop offset="1" stop-color="#7d0e1f"/></linearGradient>
+ <linearGradient id="cu${g}" x1="0" x2="1"><stop offset="0" stop-color="#c9d4dc" stop-opacity=".9"/><stop offset=".12" stop-color="#fff" stop-opacity=".35"/><stop offset=".24" stop-color="#fff" stop-opacity=".95"/><stop offset=".34" stop-color="#eef4f8" stop-opacity=".4"/><stop offset=".82" stop-color="#e2eaf0" stop-opacity=".45"/><stop offset="1" stop-color="#a7b6c1" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="bg${g}" x1="0" x2="1"><stop offset="0" stop-color="#dfe8ef" stop-opacity=".55"/><stop offset=".1" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".9" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#cfdbe4" stop-opacity=".6"/></linearGradient>
+ <linearGradient id="lb${g}" x1="0" x2="1"><stop offset="0" stop-color="#e3e7ea"/><stop offset=".2" stop-color="#fff"/><stop offset=".85" stop-color="#f6f7f8"/><stop offset="1" stop-color="#cfd5da"/></linearGradient>
+ <pattern id="rb${g}" width="7" height="10" patternUnits="userSpaceOnUse"><rect width="3.5" height="10" fill="#000" opacity=".16"/><rect x="3.5" width="1.2" height="10" fill="#fff" opacity=".22"/></pattern>
+ </defs>`;
+ // cup body (slightly tapered)
+ s+=`<path d="M58 150 L242 150 L232 372 Q231 392 210 394 L90 394 Q69 392 68 372 Z" fill="url(#cu${g})" stroke="#9eb0bc" stroke-width="1.5"/>`;
+ // graduations
+ for(let i=0;i<5;i++){const y=210+i*36;s+=`<line x1="222" y1="${y}" x2="${i%2?212:206}" y2="${y}" stroke="#93a4b0" stroke-width="1.4"/>`}
+ // label
+ s+=`<rect x="84" y="196" width="122" height="150" rx="9" fill="url(#lb${g})" stroke="#d2d8dd"/>`;
+ s+=`<rect x="84" y="196" width="122" height="34" rx="9" fill="${cap}"/><rect x="84" y="218" width="122" height="12" fill="${cap}"/>`;
+ s+=`<text x="145" y="220" text-anchor="middle" font-family="Arial" font-weight="800" font-size="19" fill="#fff" letter-spacing="2">STERILE</text>`;
+ ["Name","Date","No."].forEach((t,i)=>{const y=262+i*28;s+=`<text x="94" y="${y}" font-family="Arial" font-size="13" fill="#555">${t}</text><line x1="132" y1="${y+2}" x2="196" y2="${y+2}" stroke="#c4cad0" stroke-width="1.2"/>`});
+ s+=`<rect x="74" y="160" width="8" height="220" rx="4" fill="#fff" opacity=".6"/>`;
+ // cap
+ s+=`<rect x="46" y="102" width="208" height="54" rx="8" fill="url(#cp${g})"/><rect x="46" y="110" width="208" height="42" fill="url(#rb${g})"/><rect x="46" y="102" width="208" height="8" rx="4" fill="#fff" opacity=".28"/><rect x="48" y="148" width="204" height="6" fill="#000" opacity=".15"/>`;
+ // bag
+ s+=`<path d="M22 70 Q20 60 30 58 L270 58 Q280 60 278 70 L284 360 Q290 410 262 420 Q150 438 38 420 Q10 410 16 360 Z" fill="url(#bg${g})" stroke="#b8c7d2" stroke-width="1.6" stroke-opacity=".9"/>`;
+ // crinkles / reflections
+ s+=`<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M40 90 Q60 170 44 260 Q36 330 52 400" stroke-width="5" opacity=".55"/><path d="M262 84 Q246 160 258 240" stroke-width="4" opacity=".5"/><path d="M90 74 Q150 96 210 76" stroke-width="3" opacity=".5"/><path d="M250 300 Q262 350 246 404" stroke-width="3" opacity=".45"/><path d="M110 404 Q150 414 196 404" stroke-width="3" opacity=".45"/></g>`;
+ s+=`<g fill="none" stroke="#9fb3c1" stroke-opacity=".5" stroke-width="1.1"><path d="M30 120 Q52 128 40 152"/><path d="M270 180 Q252 200 268 226"/><path d="M60 410 Q80 396 104 412"/><path d="M226 60 Q236 84 220 98"/></g>`;
+ // sealed top: heat-seal band with zigzag edge
+ let z="M24 22";for(let x=24;x<=264;x+=12)z+=` L${x+6} 16 L${x+12} 22`;
+ s+=`<path d="${z} L276 58 L24 58 Z" fill="#eef3f7" fill-opacity=".75" stroke="#b8c7d2" stroke-width="1.4"/>`;
+ for(let y=28;y<56;y+=5)s+=`<line x1="30" y1="${y}" x2="270" y2="${y}" stroke="#a9bac6" stroke-opacity=".55" stroke-width=".9"/>`;
+ s+=`<rect x="24" y="22" width="252" height="36" fill="url(#bg${g})"/>`;
+ return s}
+function rster(cap){return `<svg class="rt rster" viewBox="0 0 300 440" direction="ltr" aria-hidden="true">${rsterG("s"+Math.random().toString(36).slice(2,7),cap)}</svg>`}
+
+function tube(k,full){if(full&&RTB[k])return rtube(k,"");if(full&&k==="ster")return rster();const t=TUBE[k]||TUBE.other,id="g"+(uid++);
  if(t.k==="j")return `<svg viewBox="0 0 56 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#e3eef7" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient><clipPath id="c${id}"><rect x="7" y="34" width="42" height="60" rx="8"/></clipPath></defs><rect x="5" y="20" width="46" height="16" rx="5" fill="${t.cap}"/><rect x="5" y="20" width="46" height="5" rx="3" fill="#fff" opacity=".3"/><rect x="7" y="34" width="42" height="60" rx="8" fill="url(#${id})" stroke="#9db7cc" stroke-width="1.2"/><g clip-path="url(#c${id})"><path class="${full?"wave":""}" d="M-10 70 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0 V100 H-10z" fill="${t.liq}" opacity=".85"/></g><rect x="12" y="40" width="5" height="46" rx="2.5" fill="#fff" opacity=".7"/></svg>`;
  if(t.k==="s")return `<svg viewBox="0 0 56 100" aria-hidden="true"><g transform="rotate(-12 28 55)"><rect x="12" y="10" width="30" height="84" rx="3" fill="#eef7fd" stroke="#9db7cc"/><rect x="12" y="10" width="30" height="20" fill="${t.cap}"/><ellipse cx="27" cy="62" rx="8" ry="12" fill="${t.liq}" opacity=".55"/></g><g transform="rotate(8 28 55)" opacity=".85"><rect x="16" y="14" width="30" height="84" rx="3" fill="#f6fbff" stroke="#9db7cc"/><rect x="16" y="14" width="30" height="20" fill="${t.cap}"/></g></svg>`;
  return `<svg viewBox="0 0 40 120" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#dcecf7" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient><clipPath id="c${id}"><path d="M8 30 H32 V104 a12 12 0 0 1 -24 0z"/></clipPath></defs><rect x="4" y="4" width="32" height="28" rx="6" fill="${t.cap}"/><rect x="4" y="4" width="32" height="7" rx="4" fill="#fff" opacity=".28"/><rect x="4" y="22" width="32" height="4" fill="#000" opacity=".12"/><path d="M8 30 H32 V104 a12 12 0 0 1 -24 0z" fill="url(#${id})" stroke="#9db7cc" stroke-width="1.2"/><g clip-path="url(#c${id})"><path class="${full?"wave":""}" d="M-14 66 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0 V124 H-14z" fill="${t.liq}" opacity=".9"/></g><rect x="11" y="36" width="4" height="70" rx="2" fill="#fff" opacity=".6"/><rect x="8" y="44" width="24" height="22" fill="#fff" opacity=".85"/><path d="M11 50h18M11 55h12M11 60h15" stroke="#9db7cc" stroke-width="1.5"/></svg>`}
@@ -2682,7 +2718,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261221212000";
+const BUILD="20261221214000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -2712,7 +2748,7 @@ function spHead(){const k=SP.k,v=SP.v;let ic,ttl,c;
  const DD=DV(),tot=k==="off"?D.filter(isOff).length:k==="pn"?DD.filter(PK[v].f).length:k==="sec"?(v==="all"?DD.length:DD.filter(t=>t.s===v).length):DD.filter(t=>t.tb.includes(v)).length;
  $("spg").style.setProperty("--c",c);
  $("pgh").innerHTML=`<div class="sprow"><button type="button" class="spx" id="spx" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="pgi ${k==="tb"?"pgtu":""}">${ic}</span><div class="spn"><b>${esc(ttl)}</b><small><span id="spc">${tot}</span> ${T("tests")}</small></div></div>
- <label class="spq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="spq" type="search" autocomplete="off" placeholder="${esc(S.lang==="ar"?"ابحث داخل "+ttl+"…":"Search in "+ttl+"…")}" value="${esc(SP.q)}"></label>${k==="off"?`<div class="spoffn">${T("offSN")}</div>`:""}${k==="tb"&&RTB[v]?`<div class="tbban">${rcomp(v,"")}</div>`:""}`;
+ <label class="spq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="spq" type="search" autocomplete="off" placeholder="${esc(S.lang==="ar"?"ابحث داخل "+ttl+"…":"Search in "+ttl+"…")}" value="${esc(SP.q)}"></label>${k==="off"?`<div class="spoffn">${T("offSN")}</div>`:""}${k==="tb"&&RTB[v]?`<div class="tbban">${rcomp(v,"")}</div>`:k==="tb"&&v==="ster"?`<div class="tbban">${rster()}</div>`:""}`;
  $("spx").onclick=spClose;requestAnimationFrame(()=>$("spg").style.setProperty("--sph",($("pgh").offsetHeight-1)+"px"));const q=$("spq");q.oninput=()=>{SP.q=q.value;spRender()};q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();q.blur()}}}
 function spRender(){if(!SP.k)return;const a=spList(),gs=spGroups(a);const c=$("spc");if(c)c.textContent=a.length;
  $("pgb").innerHTML=a.length?gs.map(g=>`<section class="spgr" style="--c:${g.c}"><div class="spgh">${g.ic?`<span class="gi">${g.ic}</span>`:`<i></i>`}<b>${esc(g.n)}</b><em>${g.items.length}</em></div><div class="list">${g.items.map(item).join("")}</div></section>`).join(""):`<div class="spe">${T("empty")}</div>`;
