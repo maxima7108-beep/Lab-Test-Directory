@@ -2052,6 +2052,75 @@ html.oodon,html.oodon body{overflow:hidden!important}
 .oodhl{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:99px;background:rgba(207,20,48,.85);box-shadow:0 6px 16px -8px #cf1430}
 .oodhl i{width:8px;height:8px;border-radius:50%;background:#fff;animation:oodbk 1.4s infinite}
 #oodct{font:700 13px var(--lat,system-ui);opacity:.75;direction:ltr}
+/* special-handling button in test detail */
+.hgb{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:12px 14px;border-radius:18px;border:1px solid color-mix(in srgb,#cf1430 40%,transparent);cursor:pointer;font:inherit;text-align:start;color:#fff;
+ background:linear-gradient(135deg,#f0455a 0%,#cf1430 55%,#930b24 100%);box-shadow:0 14px 30px -16px rgba(207,20,48,.9);overflow:hidden;isolation:isolate;animation:oodal 2.6s 1s ease-out infinite}
+.hgb::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);background-size:250% 100%;animation:oodsh 4.5s ease-in-out infinite}
+.hgbp{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.hgbp svg{width:20px;height:20px;fill:#cf1430;margin-inline-start:2px}
+.hgbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hgbt em{align-self:flex-start;font-style:normal;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:99px;background:#fff;color:#cf1430;margin-bottom:2px}
+.hgbt b{font-size:16.5px;font-weight:800;line-height:1.3}
+.hgbt small{font-size:11.5px;opacity:.9;font-weight:600}
+.hgbi{flex:none;font-size:26px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+/* guide visuals */
+.hgp .oodhl{background:color-mix(in srgb,var(--c) 70%,#000 10%)}
+.hgp .hgct{font:700 13px var(--lat,system-ui);opacity:.75;direction:ltr}
+.hgst .oodvis{width:clamp(220px,36vw,420px)}
+.oodimg svg.hgs{height:100%;width:auto;max-width:100%;overflow:visible;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.oodimg svg.hgs.hgwide{width:100%;height:auto;max-height:100%}
+.oods.in .hgdrop{animation:hgdrop 1.3s .5s cubic-bezier(.3,.8,.3,1.1) both}
+@keyframes hgdrop{0%{transform:translateY(-160px)}100%{transform:none}}
+.oods.in .hgdrop2{animation:hgdrop 1.1s .4s cubic-bezier(.3,.8,.3,1.1) both}
+.oods.in .hgdrop3{animation:hgdrop3 1.4s .5s cubic-bezier(.3,.8,.3,1.1) both}
+@keyframes hgdrop3{0%{transform:translateY(-230px) rotate(-25deg);opacity:0}30%{opacity:1}100%{transform:none}}
+.hgcube{transform-box:fill-box;transform-origin:center;animation:hgbob 3s var(--d) ease-in-out infinite alternate}
+@keyframes hgbob{to{translate:0 -6px}}
+.hgprep .hgcube{animation:hgcube .7s var(--d) cubic-bezier(.3,.9,.3,1.3) both,hgbob 3s 1.5s ease-in-out infinite alternate}
+@keyframes hgcube{0%{opacity:0;translate:0 -200px}100%{opacity:1;translate:0 0}}
+.hgprep .hgwater{animation:hgfillw 1.6s .2s ease-out both;transform-box:fill-box;transform-origin:bottom}
+@keyframes hgfillw{0%{transform:scaleY(0)}100%{transform:none}}
+.hgsnow{animation:hgbk 2s ease-in-out infinite;fill:#bfe6ff}
+@keyframes hgbk{50%{opacity:.35}}
+.hgfoil{transform-box:fill-box;transform-origin:bottom}
+.hgwrap .hgfoil{animation:hgfoil 1.6s .5s cubic-bezier(.3,.8,.3,1) both}
+@keyframes hgfoil{0%{transform:scaleY(0)}100%{transform:none}}
+.hgspin{animation:hgspin 14s linear infinite}
+@keyframes hgspin{to{transform:rotate(360deg)}}
+.hgglow{animation:hgbk 1.6s ease-in-out infinite}
+.hgbeam{animation:hgbeam 1s linear infinite}
+@keyframes hgbeam{to{stroke-dashoffset:-26}}
+.hgx{transform-box:fill-box;transform-origin:center}
+.oods.in .hgx{animation:oodpop .5s .9s cubic-bezier(.2,.9,.3,1.5) both}
+.oods.in .hgpop{animation:oodpop .55s var(--d,.3s) cubic-bezier(.2,.9,.3,1.5) both;transform-box:fill-box;transform-origin:center}
+.oods.in .hgpop .hgx{animation:none}
+.hgarc{stroke-dasharray:100;stroke-dashoffset:100}
+.oods.in .hgarc{animation:hgarc 2.2s .4s ease-out forwards}
+@keyframes hgarc{to{stroke-dashoffset:0}}
+.hghand1,.hghand2{transform-origin:150px 150px}
+.hghand2{animation:hgspin 3s linear infinite}.hghand1{animation:hgspin 36s linear infinite}
+.hgq .hgarc{stroke:#a78bfa}
+.hgmerc{transform-box:fill-box;transform-origin:bottom;animation:hgmerc 2.6s ease-in-out infinite alternate}
+@keyframes hgmerc{0%{transform:scaleY(.85)}100%{transform:scaleY(1)}}
+.hgshk{animation:hgshk .25s linear infinite}
+@keyframes hgshk{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.hgflip{animation:hgflip 2.4s ease-in-out infinite}
+@keyframes hgflip{0%,30%{transform:none}55%,80%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+.hgsweep{transform-origin:170px 160px;animation:hgspin 1.6s linear infinite}
+.hglines{animation:hglines .8s ease-in-out infinite}
+@keyframes hglines{0%{transform:translateX(12px);opacity:.3}100%{transform:translateX(-10px);opacity:1}}
+.hgpin{transform-box:fill-box;transform-origin:bottom}
+.oods.in .hgpin{animation:oodpop .6s var(--d) cubic-bezier(.2,.9,.3,1.5) both}
+.hgtb{animation:hgfloat 3.2s ease-in-out infinite alternate}
+@keyframes hgfloat{to{transform:translateY(-8px)}}
+.hgsum{flex-direction:column;gap:16px}
+.hgsum .oodtxt{align-items:center;text-align:center}
+.hgltr{display:block;direction:ltr;unicode-bidi:isolate}
+.hgchk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;width:min(520px,100%)}
+.hgchk li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-weight:800;font-size:clamp(16px,2vw,20px)}
+.hgchk i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#22c55e;font-style:normal;font-weight:900;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+.oods.in .hgchk li{animation:oodup .5s var(--d) both}
+@media(max-width:760px){.hgst .oodvis{width:78vw;height:min(38vh,320px)}.hgchk li{padding:11px 14px}}
 </style>
 </head>
 <body>
@@ -2141,7 +2210,7 @@ html.oodon,html.oodon body{overflow:hidden!important}
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.40</span><span>Build <span id="bnum">20261222013000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.41</span><span>Build <span id="bnum">20261222020000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -2457,7 +2526,7 @@ function open(id,push=true){hideKb();const t=D.find(x=>x.id===id);if(!t)return;c
  <div class="sldots">${[0,1,2,3,4].map(i=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>
  <div class="db">${isOff(t)?`<div class="offb2"><div class="ofi">${QPAU}</div><div><b>${T("offB")}</b>${t.off?(t.offn?`<p>${esc(t.offn)}</p>`:""):`<p>${t.mrlNA?T("mrlNAR"):T("mrlOffR")}</p>`}${t.offd||t.offe?`<small>${t.offd?`${T("since")} <span class="lt">${esc(t.offd)}</span>`:""}${t.offd&&t.offe?" · ":""}${t.offe?`${T("back")}: <span class="lt">${esc(t.offe)}</span>`:""}</small>`:""}</div></div>`:""}${isOff(t)||!S.admin?"":`<div class="avb"><div class="avi">✓</div><div><b>${T("avB")}</b><p>${t.mid&&MRLV?T("avM"):T("avP")}</p></div></div>`}${t.dest==="mrl"&&MR()&&SOV()?`<div class="mrlb"><div class="mri">🏛</div><div><b>${T("mrlT")}</b><a class="mrll" href="https://mrltam.github.io/mrl-pulse/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span>${T("mrlLive")}</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>`:""}${S.admin?`<div class="aact" style="margin:0 0 14px"><button type="button" class="bt1" data-act="edit">${PEN} ${T("edit")}</button>${t.dest==="mrl"&&!t.off?"":`<button type="button" class="bt2 qob ${t.off?"is":""}" data-qo="${t.id}">${t.off?QPLY+" "+T("qonBtn"):QPAU+" "+T("qoBtn")}</button>`}<button type="button" class="bt2" data-act="dup">${T("dup")}</button><button type="button" class="bt3" data-act="del">${T("del")}</button></div>`:""}
  <div class="kv">${RT()?kv(T("tat"),esc(t.t||"—"),"bt w","--bc:"+bk[2]):""}
- ${t.h?kv("⚠ "+T("hand"),esc(t.h),"w wa"):""}${t.sm?kv(T("samp"),esc(t.sm),"w"):""}</div>${t.inc&&t.inc.length?`<div class="h6">${T("incT")} (${S.admin?t.inc.length:t.inc.length-incOff(t)})${incOff(t)&&S.admin?` <em class="ioffn">— ${T("incOffN")}: ${incOff(t)}</em>`:""}</div><div class="incl">${t.inc.map((x,j)=>{const o=incIsOff(t,j);if(o&&!S.admin)return "";return `<span class="${o?"ioff":""}" style="animation-delay:${Math.min(j,30)*.02}s">${o?"⏸ ":""}${esc(x)}</span>`}).join("")}</div>`:""}${t.u?`<div class="mt">${T("upd")}: <span class="lt">${esc(t.u)}</span></div>`:""}
+ ${t.h?kv("⚠ "+T("hand"),esc(t.h),"w wa"):""}${t.sm?kv(T("samp"),esc(t.sm),"w"):""}</div>${window.hgBtn?hgBtn(t):""}${t.inc&&t.inc.length?`<div class="h6">${T("incT")} (${S.admin?t.inc.length:t.inc.length-incOff(t)})${incOff(t)&&S.admin?` <em class="ioffn">— ${T("incOffN")}: ${incOff(t)}</em>`:""}</div><div class="incl">${t.inc.map((x,j)=>{const o=incIsOff(t,j);if(o&&!S.admin)return "";return `<span class="${o?"ioff":""}" style="animation-delay:${Math.min(j,30)*.02}s">${o?"⏸ ":""}${esc(x)}</span>`}).join("")}</div>`:""}${t.u?`<div class="mt">${T("upd")}: <span class="lt">${esc(t.u)}</span></div>`:""}
  ${t.rr.length&&RRV()?`<div class="h6">${T("rr")}</div><div class="rr">${t.rr.map((r,j)=>`<div style="animation-delay:${.12+j*.06}s"><i>${esc(r[0])}</i>${fmtRR(r[1])}</div>`).join("")}</div>`:""}
  ${rel.length?`<div class="h6">${T("rel")}</div><div class="rel">${rel.map(r=>`<button type="button" data-id="${r.id}">${esc(r.n)} · ${esc(r.sp)}</button>`).join("")}</div>`:""}
  <div class="acts"><button class="p" id="cp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>${T("copy")}</button>
@@ -2956,7 +3025,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261222013000";
+const BUILD="20261222020000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -3028,6 +3097,144 @@ const hio=new IntersectionObserver(([en])=>$("top").classList.toggle("stk",!en.i
 applyLang();{let n=0;const N=D.length,el=$("spt"),t0=performance.now();const st=now=>{const p=Math.min(1,(now-t0)/1100);el.textContent=`Loading ${Math.round(N*p)} of ${N} tests…`;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);setTimeout(()=>{$("splash").classList.add("done");setTimeout(()=>$("splash").remove(),700)},1350)}
 {const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}}),{threshold:.2});document.querySelectorAll(".cc,.vrow,.cline,.tubebar").forEach(x=>io2.observe(x))}
 setTimeout(()=>{$("rack").classList.remove("intro");$("tiles").classList.remove("intro")},1900);
+/* SPECIAL HANDLING visual guides */
+(function(){
+const ar=()=>S.lang==="ar",L2=(a,e)=>ar()?a:e;
+const tk=t=>(t.tb&&t.tb[0])||"red";
+function nest(k,x,y,h,vol){const r=RIMG[k];if(r){const w=h*r.w/r.h;return `<svg x="${x-w/2}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${r.w} ${r.h}">${rimgG(k,vol||"")}</svg>`}if(RTB[k]){const w=h*78/440;return `<svg x="${x-w/2}" y="${y}" width="${w}" height="${h}" viewBox="0 18 78 440">${rtubeG(k,vol||"","n"+(uid++))}</svg>`}return ""}
+const SV=(vb,inner,cls)=>`<svg class="hgs ${cls||""}" viewBox="${vb}" direction="ltr" aria-hidden="true">${inner}</svg>`;
+const X=(cx,cy,r)=>`<g class="hgx"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ff3b4f" stroke-width="${r/6}"/><line x1="${cx-r*.7}" y1="${cy+r*.7}" x2="${cx+r*.7}" y2="${cy-r*.7}" stroke="#ff3b4f" stroke-width="${r/6}" stroke-linecap="round"/></g>`;
+const OK=(cx,cy,r)=>`<g class="hgok"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#22c55e"/><path d="M${cx-r*.45} ${cy} l${r*.32} ${r*.32} l${r*.58} -${r*.62}" fill="none" stroke="#fff" stroke-width="${r/4.5}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+/* illustrations */
+function iceCup(k,vol,drop){const g="i"+(uid++);let cubes="";[[78,250,-12],[200,262,14],[120,300,8],[176,316,-18],[96,336,20],[214,330,-6],[150,262,-24]].forEach(([x,y,r],i)=>{cubes+=`<rect class="hgcube" style="--d:${i*.12}s" x="${x-17}" y="${y-17}" width="34" height="34" rx="8" transform="rotate(${r} ${x} ${y})" fill="url(#c${g})" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`});
+ return SV("0 0 300 400",`<defs><linearGradient id="w${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8ff" stop-opacity=".35"/><stop offset="1" stop-color="#2a86d6" stop-opacity=".6"/></linearGradient><linearGradient id="c${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".7"/></linearGradient></defs>
+ <path d="M40 160 L62 380 Q64 392 76 392 H224 Q236 392 238 380 L260 160Z" fill="rgba(255,255,255,.08)"/>
+ <g class="${drop?"hgdrop":""}">${nest(k,150,40,300,vol)}</g>
+ <path class="hgwater" d="M48 222 Q100 212 150 222 T252 222 L238 380 Q236 392 224 392 H76 Q64 392 62 380Z" fill="url(#w${g})"/>${cubes}
+ <path d="M40 160 L62 380 Q64 392 76 392 H224 Q236 392 238 380 L260 160" fill="none" stroke="#e6f4ff" stroke-width="5" stroke-linejoin="round"/><path d="M58 178 L76 370" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+ <g class="hgsnow"><text x="262" y="120" font-size="34">❄</text><text x="22" y="138" font-size="24">❄</text></g>`)}
+function tubeOnly(k,vol){return SV("0 0 300 400",`<g class="hgtb">${nest(k,150,20,370,vol)}</g>`)}
+function foil(k,vol){const g="f"+(uid++);return SV("0 0 300 400",`<defs><linearGradient id="a${g}" x1="0" x2="1"><stop offset="0" stop-color="#7d868f"/><stop offset=".2" stop-color="#f3f6f8"/><stop offset=".4" stop-color="#a9b3bb"/><stop offset=".6" stop-color="#eef2f5"/><stop offset=".85" stop-color="#8f99a2"/><stop offset="1" stop-color="#c9d0d6"/></linearGradient></defs>
+ ${nest(k,150,20,370,vol)}<g class="hgfoil"><path d="M112 120 L188 120 L192 372 Q150 404 108 372Z" fill="url(#a${g})" stroke="#6c757d" stroke-width="1.5"/>${[150,190,232,276,318].map((y,i)=>`<path d="M112 ${y} l20 ${i%2?6:-5} l24 ${i%2?-4:6} l18 ${i%2?5:-3} l14 ${i%2?-3:4}" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>`).join("")}</g>`)}
+function sunLamp(){return SV("0 0 300 300",`<g class="hgspin" style="transform-origin:95px 105px"><circle cx="95" cy="105" r="40" fill="#ffc83d"/>${[...Array(10)].map((_,i)=>`<line x1="95" y1="45" x2="95" y2="25" stroke="#ffc83d" stroke-width="7" stroke-linecap="round" transform="rotate(${i*36} 95 105)"/>`).join("")}</g>${X(95,105,74)}
+ <g><rect x="170" y="150" width="100" height="22" rx="8" fill="#cfe7ff"/><rect x="178" y="172" width="84" height="12" fill="#8fd0ff" class="hgglow"/><path d="M186 184 L176 240 M220 184 V244 M254 184 L264 240" stroke="#8fd0ff" stroke-width="5" stroke-dasharray="6 7" class="hgbeam"/></g>${X(220,200,66)}`,"hgwide")}
+function clock(h){return SV("0 0 300 300",`<circle cx="150" cy="150" r="118" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="8"/>
+ <path class="hgarc" d="M150 50 A100 100 0 1 1 63.4 200" fill="none" stroke="#ff5f6d" stroke-width="16" stroke-linecap="round" pathLength="100"/>
+ ${[...Array(12)].map((_,i)=>`<line x1="150" y1="40" x2="150" y2="${i%3?52:60}" stroke="#fff" stroke-width="${i%3?3:6}" stroke-linecap="round" transform="rotate(${i*30} 150 150)"/>`).join("")}
+ <line class="hghand1" x1="150" y1="150" x2="150" y2="88" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line class="hghand2" x1="150" y1="150" x2="150" y2="66" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#fff"/>
+ <text x="150" y="214" text-anchor="middle" font-family="Arial" font-weight="800" font-size="34" fill="#fff">${h}</text><text x="150" y="240" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#cfe3ff">HOURS</text>`)}
+function allow(){const it=(x,e,ok,i)=>`<g class="hgpop" style="--d:${.3+i*.35}s"><circle cx="${x}" cy="120" r="44" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="2"/><text x="${x}" y="136" text-anchor="middle" font-size="44">${e}</text>${ok?OK(x+32,84,16):X(x,120,48)}</g>`;
+ return SV("0 0 440 240",it(60,"💧",1,0)+it(165,"🍞",0,1)+it(270,"☕",0,2)+it(375,"🧃",0,3),"hgwide")}
+function thermo(){return SV("0 0 360 300",`<rect x="60" y="30" width="44" height="200" rx="22" fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="5"/><circle cx="82" cy="245" r="34" fill="#ff5f6d" stroke="#fff" stroke-width="5"/><rect class="hgmerc" x="72" y="110" width="20" height="130" rx="10" fill="#ff5f6d"/>
+ ${[60,100,140,180].map(y=>`<line x1="110" y1="${y}" x2="126" y2="${y}" stroke="#fff" stroke-width="3"/>`).join("")}<text x="135" y="122" font-family="Arial" font-weight="800" font-size="30" fill="#fff">18–25°C</text><text x="135" y="150" font-family="Arial" font-weight="700" font-size="15" fill="#cfe3ff">ROOM TEMP</text>
+ <g class="hgpop" style="--d:.6s"><text x="230" y="250" text-anchor="middle" font-size="44">❄️</text>${X(230,236,38)}</g><g class="hgpop" style="--d:1s"><text x="318" y="250" text-anchor="middle" font-size="44">🔥</text>${X(318,236,38)}</g>`,"hgwide")}
+function shake(k){return SV("0 0 360 320",`<g class="hgshk" style="transform-origin:95px 160px">${nest(k,95,20,280,"")}</g><path d="M40 70 q-14 20 0 40 M150 70 q14 20 0 40" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>${X(95,160,78)}
+ <g class="hgflip" style="transform-origin:265px 160px">${nest(k,265,40,240,"")}</g><path d="M318 110 a60 60 0 0 1 0 100" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round" marker-end=""/><path d="M310 205 l10 8 l6 -12" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round"/>${OK(320,60,18)}`,"hgwide")}
+function rush(){return SV("0 0 340 300",`<circle cx="170" cy="160" r="104" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="8"/><rect x="150" y="28" width="40" height="22" rx="6" fill="#fff"/><line x1="170" y1="160" x2="170" y2="80" stroke="#ff5f6d" stroke-width="9" stroke-linecap="round" class="hgsweep"/><circle cx="170" cy="160" r="11" fill="#fff"/>
+ <g class="hglines">${[70,110,150].map((y,i)=>`<line x1="${20+i*8}" y1="${y+60}" x2="${52+i*8}" y2="${y+60}" stroke="#fde68a" stroke-width="7" stroke-linecap="round"/>`).join("")}</g><path d="M246 70 l26 -20 l-8 30 l26 -6 l-36 40 l8 -28 l-24 4z" fill="#fde68a" class="hgpop" style="--d:.5s"/>`)}
+function fridge(k){return SV("0 0 300 400",`<rect x="50" y="20" width="200" height="360" rx="22" fill="#e8f1f8" stroke="#fff" stroke-width="4"/><line x1="50" y1="140" x2="250" y2="140" stroke="#b9c8d4" stroke-width="4"/><rect x="66" y="156" width="168" height="208" rx="10" fill="#cfe2f0"/><rect x="226" y="60" width="10" height="50" rx="5" fill="#9fb2c1"/><rect x="226" y="176" width="10" height="70" rx="5" fill="#9fb2c1"/>
+ <rect x="76" y="44" width="120" height="58" rx="10" fill="#0b2a4a"/><text x="136" y="84" text-anchor="middle" font-family="Arial" font-weight="800" font-size="30" fill="#7dd3fc" class="hgglow">2–8°C</text>
+ <g class="hgdrop2">${nest(k,150,170,185,"")}</g><text x="200" y="356" font-size="24" class="hgsnow">❄</text>`)}
+function jar(fix){const g="j"+(uid++);return SV("0 0 300 400",`<defs><linearGradient id="l${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c7" stop-opacity=".55"/><stop offset="1" stop-color="#f3d98a" stop-opacity=".75"/></linearGradient></defs>
+ <rect x="62" y="70" width="176" height="44" rx="10" fill="${fix?"#2f7de1":"#e5243f"}"/><rect x="70" y="76" width="160" height="10" rx="5" fill="#fff" opacity=".35"/>
+ <path d="M70 114 H230 V352 Q230 380 202 380 H98 Q70 380 70 352Z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="5"/>
+ ${fix?`<path class="hgwater" d="M74 190 Q150 180 226 190 V352 Q226 376 202 376 H98 Q74 376 74 352Z" fill="url(#l${g})"/>`:""}
+ <g class="hgdrop3"><path d="M128 230 q14 -24 40 -10 q26 6 18 30 q-6 26 -34 22 q-30 -2 -24 -42z" fill="#e7798f" stroke="#b84a61" stroke-width="3"/></g>
+ <rect x="92" y="282" width="116" height="62" rx="8" fill="#fff"/><text x="150" y="310" text-anchor="middle" font-family="Arial" font-weight="800" font-size="${fix?16:15}" fill="${fix?"#1f5fb5":"#c81d36"}">${fix?"10% FORMALIN":"NO FORMALIN"}</text><text x="150" y="332" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#5b6873">${fix?"FIXATIVE":"FRESH TISSUE"}</text>
+ ${fix?"":X(236,70,34)}`)}
+function timeline(peak){const D=(x,i)=>`<g class="hgpop" style="--d:${.2+i*.3}s"><rect x="${x}" y="150" width="58" height="34" rx="8" fill="#4aa3df"/><text x="${x+29}" y="173" text-anchor="middle" font-family="Arial" font-weight="800" font-size="15" fill="#fff">DOSE</text></g>`;
+ const pin=(x,c,t,d)=>`<g class="hgpin" style="--d:${d}s"><line x1="${x}" y1="70" x2="${x}" y2="150" stroke="${c}" stroke-width="4" stroke-dasharray="5 5"/><circle cx="${x}" cy="60" r="26" fill="${c}"/><text x="${x}" y="67" text-anchor="middle" font-family="Arial" font-weight="800" font-size="20" fill="#fff">🩸</text><text x="${x}" y="240" text-anchor="middle" font-family="Arial" font-weight="800" font-size="17" fill="${c}">${t}</text></g>`;
+ return SV("0 0 460 260",`<line x1="20" y1="200" x2="440" y2="200" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M440 200 l-12 -8 v16z" fill="#fff"/>${D(40,0)}${D(250,1)}
+ ${pin(238,"#ff5f6d","TROUGH",1)}${peak?`<path d="M308 192 q30 -30 60 0" stroke="#fde68a" stroke-width="3" fill="none" stroke-dasharray="4 5"/><text x="338" y="140" text-anchor="middle" font-family="Arial" font-weight="800" font-size="15" fill="#fde68a">30 min</text>${pin(368,"#22c55e","PEAK",1.8)}`:""}`,"hgwide")}
+function check(items){return `<ul class="hgchk">${items.map((x,i)=>`<li style="--d:${.25+i*.35}s"><i>✓</i><span>${x}</span></li>`).join("")}</ul>`}
+/* guide definitions */
+const G={
+ice:{c:"#38bdf8",ic:"❄",t:["عينة على الثلج","Transport on Ice"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
+ {v:iceCup(k,v),h:["هذا التحليل يُنقل على الثلج","This test must be kept on ice"],p:["العينة حساسة للحرارة: إذا بقيت في حرارة الغرفة تتغيّر قيمتها وتطلع النتيجة غير صحيحة.","The sample is temperature-sensitive: left at room temperature its value changes and the result becomes unreliable."]},
+ {v:iceCup(k,v).replace('class="hgs ','class="hgs hgprep '),h:["جهّز كوب ثلج مع ماء قبل السحب","Prepare an ice-water slurry before the draw"],p:["استخدم <b>ثلج مع ماء</b> وليس ثلج فقط، عشان يبرد الأنبوب كامل بشكل متساوٍ.","Use <b>ice mixed with water</b>, not ice alone, so the whole tube is chilled evenly."]},
+ {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`],n:["املأ الأنبوب للحد المطلوب وأغلقه بإحكام، واقلبه بلطف.","Fill to the required volume, cap tightly and invert gently."]},
+ {v:iceCup(k,v,1),h:["ضع الأنبوب في الثلج فوراً","Place the tube in the slurry immediately"],p:["مباشرة بعد السحب — لا تتركه على الطاولة ولا في الجيب.","Right after collection — never leave it on the bench or in a pocket."]},
+ {v:rush(),h:["أرسلها للمختبر فوراً وهي على الثلج","Deliver to the lab immediately, on ice"],p:["سلّم العينة للمختبر مباشرة بدون أي تأخير.","Hand the sample to the lab without any delay."]},
+ {sum:[["جهّز ثلج مع ماء","Ice-water slurry ready"],["الأنبوب الصحيح والكمية كاملة","Correct tube, full volume"],["في الثلج فوراً بعد السحب","Into the slurry right after the draw"],["للمختبر فوراً","Straight to the lab"]]}]}},
+light:{c:"#f59e0b",ic:"☀",t:["احمِ العينة من الضوء","Protect from Light"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
+ {v:foil(k,v),h:["هذا التحليل يُحمى من الضوء","This test must be protected from light"],p:["البيليروبين يتكسّر إذا تعرّض للضوء، فتطلع النتيجة أقل من الحقيقية.","Bilirubin breaks down on exposure to light, giving a falsely low result."]},
+ {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:foil(k,v).replace('class="hgs ','class="hgs hgwrap '),h:["غلّف الأنبوب فوراً","Wrap the tube immediately"],p:["بورق الألمنيوم أو كيس معتم، مباشرة بعد السحب.","In aluminium foil or an opaque bag, right after collection."]},
+ {v:sunLamp(),h:["أبعدها عن الشمس وأضواء العلاج الضوئي","Keep away from sunlight and phototherapy lamps"],p:["خصوصاً عند سحب العينة من المواليد تحت جهاز العلاج الضوئي.","Especially when sampling newborns under phototherapy."]},
+ {v:rush(),h:["أرسلها للمختبر وهي مغلّفة","Send to the lab still wrapped"],p:["لا تفك الغلاف قبل وصولها للمختبر.","Do not unwrap before it reaches the lab."]},
+ {sum:[["الأنبوب الصحيح","Correct tube"],["تغليف فوري","Wrap immediately"],["بعيداً عن الشمس والعلاج الضوئي","Away from sun & phototherapy"],["للمختبر وهي مغلّفة","To the lab, still wrapped"]]}]}},
+fast:{c:"#a78bfa",ic:"⏱",t:["تحليل صيام","Fasting Test"],slides:t=>{const k=tk(t),v=vfmt(t.v),m=String(t.h).match(/(\d+)\s*-\s*(\d+)/),hh=m?m[1]+"–"+m[2]:"";return[
+ {v:clock(hh),h:[`يحتاج صيام <bdi dir="ltr">${hh}</bdi> ساعات`,`Requires ${hh} hours of fasting`],p:["الأكل يرفع القيمة مؤقتاً، فلازم يكون المريض صايم عشان تطلع النتيجة صحيحة.","Food raises the value temporarily, so the patient must be fasting for an accurate result."]},
+ {v:allow(),h:["الماء فقط مسموح","Only water is allowed"],p:["ممنوع الأكل والمشروبات مثل الشاي والقهوة والعصير خلال فترة الصيام.","No food or drinks such as tea, coffee or juice during the fasting period."]},
+ {v:clock(hh).replace('class="hgs ','class="hgs hgq '),h:["تأكد قبل السحب","Confirm before you draw"],p:["اسأل المريض عن وقت آخر وجبة، ويفضّل السحب في الصباح.","Ask the patient when they last ate; morning collection is preferred."]},
+ {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {sum:[[`صيام <bdi dir="ltr">${hh}</bdi> ساعات`,`${hh} h fasting`],["الماء فقط","Water only"],["تأكيد وقت آخر وجبة","Last meal time confirmed"],["الأنبوب الصحيح","Correct tube"]]}]}},
+flow:{c:"#34d399",ic:"🧬",t:["عينة التدفق الخلوي","Flow Cytometry Sample"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
+ {v:thermo(),h:["الخلايا لازم توصل حيّة وسليمة","Cells must arrive alive and intact"],p:["أي تغيّر في الحرارة أو رجّ قوي يتلف الخلايا ويأثر على النتيجة.","Temperature changes or vigorous shaking damage the cells and affect the result."]},
+ {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:thermo(),h:["في حرارة الغرفة بدون تقلّب","Room temperature, no fluctuation"],p:["لا ثلاجة ولا ثلج ولا حرارة.","No fridge, no ice, no heat."]},
+ {v:shake(k),h:["بدون رجّ قوي","No vigorous shaking"],p:["اقلب الأنبوب بلطف فقط.","Invert the tube gently only."]},
+ {v:rush(),h:["أرسلها لمختبر التدفق الخلوي بأسرع وقت","Send to the Flow Cytometry lab ASAP"],p:["",""]},
+ {sum:[["الأنبوب الصحيح","Correct tube"],["حرارة الغرفة","Room temperature"],["بدون رجّ","No shaking"],["بأسرع وقت","As soon as possible"]]}]}},
+rt:{c:"#34d399",ic:"🧬",t:["عينة طازجة معقّمة","Fresh Sterile Sample"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
+ {v:tubeOnly(k,v),h:["عينة حيّة لزراعة الخلايا","Live cells for culture"],p:["لازم تكون طازجة ومعقّمة عشان تنمو الخلايا في المختبر.","It must be fresh and sterile so the cells can grow in the lab."]},
+ {v:tubeOnly(k,v),h:["اسحب بطريقة معقّمة","Collect aseptically"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:thermo(),h:["انقلها في حرارة الغرفة","Transport at room temperature"],p:["لا تحطها في الثلاجة ولا على الثلج.","Do not refrigerate or put on ice."]},
+ {v:rush(),h:["أرسلها طازجة بأسرع وقت","Send fresh, as soon as possible"],p:["",""]},
+ {sum:[["سحب معقّم","Aseptic collection"],["الأنبوب الصحيح","Correct tube"],["حرارة الغرفة","Room temperature"],["طازجة وبسرعة","Fresh and fast"]]}]}},
+cold:{c:"#38bdf8",ic:"❄",t:["طازجة وفي الثلاجة","Fresh & Refrigerated"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
+ {v:fridge(k),h:["العينة تُحفظ في الثلاجة","Keep the sample refrigerated"],p:["حسب متطلبات التحليل: طازجة وتُحفظ مبرّدة.","As required for this test: fresh and kept cold."]},
+ {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:fridge(k),h:["في الثلاجة 2–8°C","Refrigerate at 2–8°C"],p:["لا تجمّدها.","Do not freeze."]},
+ {sum:[["الأنبوب الصحيح","Correct tube"],["طازجة","Fresh"],["ثلاجة 2–8°C","Fridge 2–8°C"]]}]}},
+fix:{c:"#60a5fa",ic:"🧪",t:["التثبيت بالفورمالين","Formalin Fixation"],slides:t=>[
+ {v:jar(1),h:["العينة تُثبّت بالفورمالين 10%","Fix the specimen in 10% formalin"],p:["التثبيت الصحيح يحافظ على الأنسجة ويضمن دقة الفحص.","Proper fixation preserves the tissue and ensures an accurate examination."]},
+ {v:jar(1).replace('class="hgs ','class="hgs hgdrp '),h:["ضع العينة كاملة داخل الفورمالين فوراً","Immerse the whole specimen immediately"],p:["كمية الفورمالين تقريباً 10 أضعاف حجم العينة.","Use about 10 times the specimen volume of formalin."]},
+ {v:jar(1),h:["أغلق الوعاء بإحكام واكتب البيانات","Close tightly and label"],p:["استخدم القفازات عند التعامل مع الفورمالين.","Wear gloves when handling formalin."]},
+ {sum:[["وعاء فورمالين 10%","10% formalin container"],["العينة مغمورة بالكامل","Specimen fully immersed"],["إغلاق محكم وبيانات كاملة","Tightly closed & labelled"]]}]},
+fresh:{c:"#f87171",ic:"⚡",t:["طازجة بدون فورمالين","Fresh — No Formalin"],slides:t=>[
+ {v:jar(0),h:["بدون فورمالين نهائياً","Absolutely no formalin"],p:["هذا الفحص يتم على عينة طازجة، والفورمالين يمنع إجراؤه.","This examination is performed on fresh tissue; formalin prevents it."]},
+ {v:jar(0).replace('class="hgs ','class="hgs hgdrp '),h:["ضعها في وعاء معقّم بدون أي محلول","Place in a sterile container, no solution"],p:["",""]},
+ {v:rush(),h:["أرسلها لعلم الأمراض فوراً","Send to pathology immediately"],p:["",""]},
+ {sum:[["بدون فورمالين","No formalin"],["وعاء معقّم","Sterile container"],["إرسال فوري","Immediate delivery"]]}]},
+tdm:{c:"#fbbf24",ic:"💊",t:["توقيت سحب مستوى الدواء","Drug Level Timing"],slides:t=>{const k=tk(t),v=vfmt(t.v),pk=/trough|peak/i.test(t.sm);return[
+ {v:timeline(pk),h:["توقيت السحب يحدد صحة النتيجة","Timing determines the result"],p:["مستوى الدواء في الدم يتغيّر حسب وقت الجرعة.","The blood drug level changes with the time of the dose."]},
+ ...(pk?[{v:timeline(0),h:["<bdi>Trough</bdi> — قبل الجرعة التالية مباشرة","Trough: just before the next dose"],p:["أقل مستوى للدواء في الدم.","The lowest drug level in the blood."]},
+ {v:timeline(1),h:["<bdi>Peak</bdi> — بعد 30 دقيقة من التسريب الوريدي","Peak: 30 min after the IV infusion"],p:["أعلى مستوى للدواء في الدم.","The highest drug level in the blood."]}]
+ :[{v:timeline(0),h:["وقت السحب","Sampling time"],p:[`<bdi dir="ltr" class="hgltr">${esc(t.sm)}</bdi>`,esc(t.sm)]}]),
+ {v:rush(),h:["سجّل الأوقات","Record the times"],p:["اكتب وقت آخر جرعة ووقت السحب.","Write the last dose time and the collection time."]},
+ {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {sum:pk?[["Trough قبل الجرعة","Trough before dose"],["Peak بعد 30 دقيقة","Peak 30 min after"],["تسجيل الأوقات","Times recorded"],["الأنبوب الصحيح","Correct tube"]]:[["التوقيت الصحيح","Correct timing"],["تسجيل الأوقات","Times recorded"],["الأنبوب الصحيح","Correct tube"]]}]}}
+};
+function gkey(t){const h=String(t.h||"");if(/\bice\b/i.test(h))return"ice";if(/light/i.test(h))return"light";if(/fasting/i.test(h))return"fast";if(/FC lab|vigorous shaking/i.test(h))return"flow";if(/room temperature/i.test(h))return"rt";if(/refrigerator|refrigerat/i.test(h))return"cold";if(/no formalin/i.test(h))return"fresh";if(/formal/i.test(h)||/^(proper fixation critical|follow fixation requirements)$/i.test(h.trim()))return"fix";if(t.sm&&/dose|infusion|trough|peak/i.test(t.sm))return"tdm";return""}
+window.hgBtn=function(t){const k=gkey(t);if(!k)return"";const g=G[k];return `<button type="button" class="hgb" data-hg="${t.id}" style="--c:${g.c}"><span class="hgbp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span><span class="hgbt"><em>${L2("تعامل خاص","Special handling")}</em><b>${L2(g.t[0],g.t[1])}</b><small>${L2("شاهد الشرح المصوّر خطوة بخطوة","Watch the step-by-step visual guide")}</small></span><span class="hgbi">${g.ic}</span></button>`};
+let el,cur=0,paused=false,SLD=[],GD=null,TT=null;
+function build(){el=document.createElement("div");el.className="ood hgp";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
+ el.innerHTML=`<div class="oodbg"><i></i><i></i><i></i></div><div class="oodtop"><div class="oodbars"></div><button type="button" class="oodx" aria-label="close">×</button></div><div class="oodhd"><span class="oodhl"><i></i><b></b></span><span class="hgct"></span></div><div class="oodstw"></div>
+ <div class="oodctl"><button type="button" class="oodpv" aria-label="prev"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="oodpl" aria-label="play"><svg viewBox="0 0 24 24" class="oodI1"><path d="M8 5v14M16 5v14"/></svg><svg viewBox="0 0 24 24" class="oodI2"><path d="M7 4.5v15l12-7.5z"/></svg></button><button type="button" class="oodnx" aria-label="next"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></div>`;
+ document.body.appendChild(el);
+ el.querySelector(".oodx").onclick=close;el.querySelector(".oodpv").onclick=()=>go(cur-1);el.querySelector(".oodnx").onclick=()=>go(cur+1);el.querySelector(".oodpl").onclick=()=>{paused=!paused;el.classList.toggle("pz",paused)};
+ el.addEventListener("click",e=>{if(e.target.closest(".oodrp"))go(0);else if(e.target.closest(".oodcl"))close()});
+ let sx=0,sy=0;el.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ el.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){const fw=ar()?dx>0:dx<0;go(cur+(fw?1:-1))}},{passive:true});
+ document.addEventListener("keydown",e=>{if(!el.classList.contains("on"))return;if(e.key==="Escape"){e.stopPropagation();close()}else if(e.key===" "){e.preventDefault();paused=!paused;el.classList.toggle("pz",paused)}else if(e.key==="ArrowLeft")go(cur+(ar()?1:-1));else if(e.key==="ArrowRight")go(cur+(ar()?-1:1))},true)}
+function render(s,i){const A=ar()?0:1;
+ if(s.sum)return `<div class="oods hgsum"><div class="oodtxt"><span class="oodref">${esc(TT.n)}</span><h3>${L2("الخلاصة","Summary")}</h3></div>${check(s.sum.map(x=>x[A]))}<div class="oodend"><button type="button" class="oodrp">↻ ${L2("إعادة المشاهدة","Replay")}</button><button type="button" class="oodcl">${L2("إغلاق","Close")}</button></div></div>`;
+ return `<div class="oods oodstep hgst" style="--c:${GD.c}"><div class="oodvis"><div class="oodglow"></div><div class="oodnum">${i+1}</div><div class="oodimg">${s.v}</div></div>
+ <div class="oodtxt"><span class="oodref">${esc(TT.n)}</span><h3>${s.h[A]}</h3>${s.p&&s.p[A]?`<p class="oodp">${s.p[A]}</p>`:""}${s.n?`<p class="oodnote">${s.n[A]}</p>`:""}</div></div>`}
+function go(n){if(n<0)n=0;if(n>=SLD.length)n=SLD.length-1;cur=n;el.dir=ar()?"rtl":"ltr";el.style.setProperty("--c",GD.c);
+ el.querySelector(".oodhl b").textContent=L2(GD.t[0],GD.t[1]);el.querySelector(".hgct").textContent=(n+1)+" / "+SLD.length;
+ const st=el.querySelector(".oodstw");st.innerHTML=render(SLD[n],n);void st.offsetWidth;st.firstElementChild.classList.add("in");
+ const bars=el.querySelector(".oodbars");bars.innerHTML=SLD.map((x,i)=>`<span class="${i<n?"d":""}"><i></i></span>`).join("");
+ const last=n===SLD.length-1,bi=bars.children[n].firstElementChild;if(!last){bi.style.animation=`oodfill 6000ms linear forwards`;bi.onanimationend=()=>{if(cur===n&&el.classList.contains("on"))go(n+1)}}else bars.children[n].classList.add("d");
+ el.classList.toggle("first",n===0);el.classList.toggle("last",last)}
+let lastF=null;
+function open(id){const t=(typeof D!=="undefined"?D:[]).find(x=>String(x.id)===String(id));if(!t)return;const k=gkey(t);if(!k)return;if(!el)build();TT=t;GD=G[k];SLD=GD.slides(t);lastF=document.activeElement;paused=false;el.classList.remove("pz");document.documentElement.classList.add("oodon");el.classList.add("on");go(0);setTimeout(()=>{try{el.querySelector(".oodx").focus({preventScroll:true})}catch(e){}},60)}
+function close(){if(!el)return;el.classList.remove("on");if(!document.querySelector(".ood.on"))document.documentElement.classList.remove("oodon");setTimeout(()=>{if(!el.classList.contains("on"))el.querySelector(".oodstw").innerHTML=""},400);try{lastF&&lastF.focus({preventScroll:true})}catch(e){}}
+window.openHG=open;
+document.addEventListener("click",e=>{const b=e.target.closest(".hgb");if(b){e.preventDefault();e.stopPropagation();open(b.dataset.hg)}},true);
+})();
+
 /* ORDER OF DRAW visual guide */
 (function(){
 const TX={ar:{
