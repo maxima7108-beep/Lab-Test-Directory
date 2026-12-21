@@ -2121,6 +2121,17 @@ html.oodon,html.oodon body{overflow:hidden!important}
 .hgchk i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#22c55e;font-style:normal;font-weight:900;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
 .oods.in .hgchk li{animation:oodup .5s var(--d) both}
 @media(max-width:760px){.hgst .oodvis{width:78vw;height:min(38vh,320px)}.hgchk li{padding:11px 14px}}
+
+/* CTA v2: red only on play button */
+.oodb{background:linear-gradient(110deg,rgba(207,20,48,.42) 0%,rgba(150,14,40,.28) 38%,rgba(20,40,90,.35) 100%)!important;border:1px solid rgba(255,140,150,.45)!important;
+ box-shadow:0 18px 40px -22px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.22)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important;animation:up .7s .4s both!important}
+.oodbp{background:linear-gradient(135deg,#ff4d5e,#d0142f 60%,#9e0b25)!important;box-shadow:0 8px 22px -6px rgba(220,20,50,.95)!important;animation:oodbtn 2.4s 1.2s ease-out infinite}
+@keyframes oodbtn{0%{box-shadow:0 8px 22px -6px rgba(220,20,50,.95),0 0 0 0 rgba(255,77,94,.6)}75%,100%{box-shadow:0 8px 22px -6px rgba(220,20,50,.95),0 0 0 14px rgba(255,77,94,0)}}
+.oodbp::after{border-color:rgba(255,120,130,.8)!important}
+.oodbp svg{fill:#fff!important}
+.oodbw{background:rgba(255,77,94,.18)!important;color:#ffd0d5!important;border:1px solid rgba(255,120,130,.55)}
+.oodbc i{background:linear-gradient(180deg,rgba(255,255,255,.7) 0 30%,rgba(255,255,255,.18) 30%)!important;border-color:rgba(255,255,255,.45)!important}
+.oodph{filter:none!important}
 </style>
 </head>
 <body>
@@ -2210,7 +2221,7 @@ html.oodon,html.oodon body{overflow:hidden!important}
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.41</span><span>Build <span id="bnum">20261222020000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.42</span><span>Build <span id="bnum">20261222023000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -3025,7 +3036,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261222020000";
+const BUILD="20261222023000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -3241,7 +3252,7 @@ const TX={ar:{
  oodT:"ترتيب سحب الأنابيب",oodS:"شرح مصوّر خطوة بخطوة",
  intT:"ترتيب سحب الأنابيب",intE:"Order of Tube Draw",intR:"دليل جمع العينات ومعالجتها",
  intP:"يتم السحب حسب توصيات <b>CLSI GP41</b> لتقليل انتقال المواد المضافة والتلوث بين أنابيب الجمع.",
- step:"الخطوة",of:"من",add:"المادة",first:"تُسحب أولاً دائماً",asap:"حسب الحاجة",
+ step:"الخطوة",of:"من",add:"المادة",first:"تُسحب أولاً دائماً",asap:"لا يوجد أنبوب محدد — حسب الأنبوب الإضافي المطلوب للتحليل",
  bfT:"عند استخدام إبرة الفراشة",bfP:"إذا كان أنبوب التخثر (الأزرق الفاتح) هو أول أنبوب، اسحب <b>أنبوب تخلّص</b> قبله لملء الفراغ الميت في الأنبوب الواصل.",
  bfS:"نفس الترتيب ينطبق على السحب بالأنابيب المفرّغة وبالحقنة.",bf1:"إبرة الفراشة",bf2:"أنبوب تخلّص",bf3:"الأزرق الفاتح",
  smT:"الترتيب الكامل",smP:"احفظه … وطبّقه في كل سحب",start:"ابدأ",replay:"إعادة المشاهدة",close:"إغلاق",
@@ -3250,7 +3261,7 @@ const TX={ar:{
  oodT:"Order of Draw",oodS:"Step-by-step visual guide",
  intT:"Order of Tube Draw",intE:"ترتيب سحب الأنابيب",intR:"Specimen Collection & Handling Manual",
  intP:"The order of draw follows <b>CLSI GP41</b> recommendations to minimize additive carryover and cross-contamination between collection tubes.",
- step:"Step",of:"of",add:"Additive",first:"Always drawn first",asap:"As applicable",
+ step:"Step",of:"of",add:"Additive",first:"Always drawn first",asap:"No specific tube — depends on the additional tube the test requires",
  bfT:"Using a butterfly set",bfP:"If a coagulation (light blue) tube is collected first, draw a <b>discard tube</b> before it to fill the tubing dead space.",
  bfS:"The order of draw is the same for evacuated tube systems and syringe draws.",bf1:"Butterfly",bf2:"Discard tube",bf3:"Light Blue",
  smT:"The complete order",smP:"Remember it … apply it at every draw",start:"Start",replay:"Replay",close:"Close",
@@ -3265,7 +3276,7 @@ const ST=[
  {k:"green",sh:["الأخضر","Green"],c:"#2e9a50",cap:"linear-gradient(135deg,#8fd468 0 50%,#13834a 50%)",ar:"الأخضر",en:"Green Top Tubes",a:["هيبارين","Heparin"]},
  {k:"lav",sh:["البنفسجي / الوردي","Lavender / Pink"],c:"#8a5cc4",cap:"linear-gradient(135deg,#b48ae6 0 50%,#f39cc2 50%)",ar:"البنفسجي / الوردي",en:"Lavender / Pink Top Tubes",a:["EDTA","EDTA"]},
  {k:"gray",sh:["الرمادي","Gray"],c:"#8d939b",cap:"linear-gradient(135deg,#c3c8ce,#6f757d)",ar:"الرمادي",en:"Gray Top Tubes",a:["فلورايد / أوكسالات","Fluoride / Oxalate"]},
- {k:"spec",sh:["الخاصة","Specialty"],c:"#c4a06a",cap:"conic-gradient(#c4a06a,#ef8a3c,#7e4fb0,#4aa3df,#c4a06a)",ar:"الأنابيب الخاصة",en:"Specialty Tubes",a:null,x:"asap"}
+ {k:"spec",sh:["الخاصة","Specialty"],c:"#c4a06a",cap:"conic-gradient(#c4a06a,#ef8a3c,#7e4fb0,#4aa3df,#c4a06a)",ar:"الأنابيب الخاصة حسب الحاجة",en:"Specialty Tubes as applicable",a:null,x:"asap"}
 ];
 const DUR={intro:6500,step:5200,bf:10500};
 function bcSvg(){const g="bc"+(uid++);return `<svg class="rt oodbc" viewBox="0 0 418 760" direction="ltr" aria-hidden="true"><defs><linearGradient id="bcs${g}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".32" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs><image href="${BCI}" width="418" height="760"/><rect x="1" y="404" width="198" height="284" fill="#fbfcfd"/><rect x="1" y="404" width="198" height="284" fill="url(#bcs${g})"/><rect x="1" y="404" width="198" height="58" fill="#1f78c8"/><rect x="1" y="404" width="198" height="58" fill="url(#bcs${g})" opacity=".6"/><text x="100.0" y="443" text-anchor="middle" font-family="Arial" font-weight="800" font-size="26" fill="#fff" letter-spacing="1.5">AEROBIC</text><text x="100.0" y="510" text-anchor="middle" font-family="Arial" font-weight="800" font-size="30" fill="#243442">BLOOD</text><text x="100.0" y="546" text-anchor="middle" font-family="Arial" font-weight="800" font-size="30" fill="#243442">CULTURE</text><text x="17" y="600" font-family="Arial" font-size="17" fill="#5b6873">Name:</text><line x1="73" y1="602" x2="183" y2="602" stroke="#c7ccd1" stroke-width="1.5"/><text x="17" y="640" font-family="Arial" font-size="17" fill="#5b6873">Date:</text><line x1="67" y1="642" x2="183" y2="642" stroke="#c7ccd1" stroke-width="1.5"/><rect x="217" y="404" width="200" height="284" fill="#fbfcfd"/><rect x="217" y="404" width="200" height="284" fill="url(#bcs${g})"/><rect x="217" y="404" width="200" height="58" fill="#7b3fb5"/><rect x="217" y="404" width="200" height="58" fill="url(#bcs${g})" opacity=".6"/><text x="317.0" y="443" text-anchor="middle" font-family="Arial" font-weight="800" font-size="26" fill="#fff" letter-spacing="1.5">ANAEROBIC</text><text x="317.0" y="510" text-anchor="middle" font-family="Arial" font-weight="800" font-size="30" fill="#243442">BLOOD</text><text x="317.0" y="546" text-anchor="middle" font-family="Arial" font-weight="800" font-size="30" fill="#243442">CULTURE</text><text x="233" y="600" font-family="Arial" font-size="17" fill="#5b6873">Name:</text><line x1="289" y1="602" x2="401" y2="602" stroke="#c7ccd1" stroke-width="1.5"/><text x="233" y="640" font-family="Arial" font-size="17" fill="#5b6873">Date:</text><line x1="283" y1="642" x2="401" y2="642" stroke="#c7ccd1" stroke-width="1.5"/></svg>`}
@@ -3276,7 +3287,8 @@ function discSvg(){const g="ds"+(uid++);return `<svg class="rt" viewBox="0 18 78
 <rect x="9" y="170" width="60" height="200" rx="6" fill="#fff" stroke="#d3dbe0"/><text transform="translate(46 270) rotate(-90)" text-anchor="middle" font-family="Arial" font-weight="800" font-size="22" fill="#56636e" letter-spacing="2">DISCARD</text></svg>`}
 function bfSvg(){return `<svg class="oodbfly" viewBox="20 50 190 150" style="width:clamp(110px,19vw,190px) !important;height:auto !important;min-width:110px !important" aria-hidden="true"><path d="M30 118 L118 112" stroke="#c9d3da" stroke-width="4" stroke-linecap="round"/><path d="M118 112 C160 110 170 150 200 190" stroke="#e9f1f6" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>
 <g class="oodw"><path d="M95 112 C70 60 40 58 44 86 C47 104 72 110 95 112Z" fill="#35c27a"/><path d="M95 112 C70 164 40 166 44 138 C47 120 72 114 95 112Z" fill="#1f9a5c"/></g><rect x="88" y="104" width="34" height="16" rx="7" fill="#2bb06c"/></svg>`}
-function vis(k){if(k==="bc")return bcSvg();if(k==="green")return `<div class="ood2">${rtube("lgreen","")}${rtube("dgreen","")}</div>`;if(k==="spec")return resr().replace('viewBox="0 -300 174 1060"','viewBox="0 0 174 760"');return rtube(k,"")}
+function phTube(){return `<svg class="rt oodph" viewBox="0 0 200 460" direction="ltr" aria-hidden="true"><rect x="58" y="14" width="84" height="96" rx="14" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-dasharray="12 9"/><path d="M62 112 H138 V410 a38 38 0 0 1 -76 0 Z" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-dasharray="12 9"/><circle cx="100" cy="270" r="34" fill="#c4a06a"/><path d="M100 252 v36 M82 270 h36" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`}
+function vis(k){if(k==="bc")return bcSvg();if(k==="green")return `<div class="ood2">${rtube("lgreen","")}${rtube("dgreen","")}</div>`;if(k==="spec")return phTube();if(k==="lav")return `<div class="ood2">${rtube("lav","")}${resr()}</div>`;return rtube(k,"")}
 let el,cur=0,paused=false,built=false;
 const SL=()=>["intro",...ST.map((s,i)=>"s"+i),"bf","sum"];
 function rack(n){return ST.map((s,i)=>`<span class="${i<n?"d":i===n?"c":""}" style="--cap:${s.cap};--c:${s.c}"><i></i><b>${i+1}</b></span>`).join("")}
@@ -3286,7 +3298,7 @@ function slide(id){
  if(id==="bf")return `<div class="oods oodbf"><div class="oodflow"><div class="f1"><div class="fv">${bfSvg()}</div><small>${tx("bf1")}</small></div><i class="ar"></i><div class="f2"><div class="fv">${discSvg()}</div><small>${tx("bf2")}</small></div><i class="ar"></i><div class="f3"><div class="fv">${rtube("lblue","")}</div><small>${tx("bf3")}</small></div></div>
   <div class="oodtxt"><span class="oodref">⚠︎</span><h3>${tx("bfT")}</h3><p class="oodp">${tx("bfP")}</p><p class="oodnote">${tx("bfS")}</p></div></div>`;
  if(id==="sum")return `<div class="oods oodsum"><div class="oodtxt"><h3>${tx("smT")}</h3><p class="oodp">${tx("smP")}</p></div>
-  <div class="oodrow">${ST.map((s,i)=>`<div style="--i:${i};--c:${s.c}"><div class="sv">${s.k==="bc"?bcSvg():s.k==="green"?rtube("lgreen",""):s.k==="spec"?resr():rtube(s.k,"")}</div><b>${i+1}</b><small>${s.sh[ar()?0:1]}</small></div>`).join("")}</div>
+  <div class="oodrow">${ST.map((s,i)=>`<div style="--i:${i};--c:${s.c}"><div class="sv">${s.k==="bc"?bcSvg():s.k==="green"?rtube("lgreen",""):s.k==="spec"?phTube():rtube(s.k,"")}</div><b>${i+1}</b><small>${s.sh[ar()?0:1]}</small></div>`).join("")}</div>
   <div class="oodend"><button type="button" class="oodrp">↻ ${tx("replay")}</button><button type="button" class="oodcl">${tx("close")}</button></div><p class="oodsrc">${tx("src")}</p></div>`;
  const i=+id.slice(1),s=ST[i];
  return `<div class="oods oodstep" style="--c:${s.c}"><div class="oodvis"><div class="oodglow"></div><div class="oodnum">${i+1}</div><div class="oodimg">${vis(s.k)}</div></div>
