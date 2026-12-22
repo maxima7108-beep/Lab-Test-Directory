@@ -2112,6 +2112,13 @@ html.oodon,html.oodon body{overflow:hidden!important}
 .hgpin{transform-box:fill-box;transform-origin:bottom}
 .oods.in .hgpin{animation:oodpop .6s var(--d) cubic-bezier(.2,.9,.3,1.5) both}
 .hgtb{animation:hgfloat 3.2s ease-in-out infinite alternate}
+.hgmt{max-height:min(46vh,400px)}
+.hgtk{display:inline-flex;align-items:center;gap:10px;margin:2px auto 0;padding:6px 14px 6px 10px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);max-width:100%}
+.hgtki{display:inline-flex;align-items:flex-end;gap:3px;flex:none}
+.hgtki svg{height:34px;width:auto;display:block}
+.hgtkt{display:flex;flex-direction:column;align-items:flex-start;text-align:start;line-height:1.25;min-width:0}
+.hgtkt small{font-size:10.5px;font-weight:700;opacity:.75;letter-spacing:.02em}
+.hgtkt b{font-size:13.5px;font-weight:800;color:#fff}
 @keyframes hgfloat{to{transform:translateY(-8px)}}
 .hgsum{flex-direction:column;gap:16px}
 .hgsum .oodtxt{align-items:center;text-align:center}
@@ -2488,7 +2495,7 @@ html.oodon,html.oodon body{overflow:hidden!important}
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.55</span><span>Build <span id="bnum">20261222234500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.56</span><span>Build <span id="bnum">20261223000500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -3304,7 +3311,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261222234500";
+const BUILD="20261223000500";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -3380,7 +3387,7 @@ setTimeout(()=>{$("rack").classList.remove("intro");$("tiles").classList.remove(
 (function(){
 const ar=()=>S.lang==="ar",L2=(a,e)=>ar()?a:e;
 const tk=t=>(t.tb&&t.tb[0])||"red";
-function nest(k,x,y,h,vol){if(k==="bcb")try{const w=h*418/760;return `<svg x="${x-w/2}" y="${y}" width="${w}" height="${h}" viewBox="0 0 418 760">${bcIn()}</svg>`}catch(e){}const r=RIMG[k];if(r){const w=h*r.w/r.h;return `<svg x="${x-w/2}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${r.w} ${r.h}">${rimgG(k,vol||"")}</svg>`}if(RTB[k]){const w=h*78/440;return `<svg x="${x-w/2}" y="${y}" width="${w}" height="${h}" viewBox="0 18 78 440">${rtubeG(k,vol||"","n"+(uid++))}</svg>`}return ""}
+function nest(k,x,y,h,vol){if(k==="bcb")try{const w=h*418/760;return `<svg x="${x-w/2}" y="${y}" width="${w}" height="${h}" viewBox="0 0 418 760">${bcIn()}</svg>`}catch(e){}const r=RIMG[k];if(r){const w=h*r.w/r.h;return `<svg x="${x-w/2}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${r.w} ${r.h}">${rimgG(k,vol||"")}</svg>`}if(RTB[k]){const w=h*78/440;return `<svg x="${x-w/2}" y="${y}" width="${w}" height="${h}" viewBox="0 18 78 440">${rtubeG(k,vol||"","n"+(uid++))}</svg>`}try{const m=k==="ster"?rster():k==="nonster"?rnonster():tube(k,true),vb=(m.match(/viewBox="([^"]+)"/)||[])[1];if(!vb)return"";const a=vb.trim().split(/[\s,]+/).map(Number),w=h*a[2]/a[3];return m.replace(/^<svg[^>]*>/,`<svg x="${x-w/2}" y="${y}" width="${w}" height="${h}" viewBox="${vb}">`)}catch(e){return""}}
 const SV=(vb,inner,cls)=>`<svg class="hgs ${cls||""}" viewBox="${vb}" direction="ltr" aria-hidden="true">${inner}</svg>`;
 const X=(cx,cy,r)=>`<g class="hgx"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ff3b4f" stroke-width="${r/6}"/><line x1="${cx-r*.7}" y1="${cy+r*.7}" x2="${cx+r*.7}" y2="${cy-r*.7}" stroke="#ff3b4f" stroke-width="${r/6}" stroke-linecap="round"/></g>`;
 const OK=(cx,cy,r)=>`<g class="hgok"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#22c55e"/><path d="M${cx-r*.45} ${cy} l${r*.32} ${r*.32} l${r*.58} -${r*.62}" fill="none" stroke="#fff" stroke-width="${r/4.5}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
@@ -3392,7 +3399,8 @@ function iceCup(k,vol,drop){const g="i"+(uid++);let cubes="";[[78,250,-12],[200,
  <path class="hgwater" d="M48 222 Q100 212 150 222 T252 222 L238 380 Q236 392 224 392 H76 Q64 392 62 380Z" fill="url(#w${g})"/>${cubes}
  <path d="M40 160 L62 380 Q64 392 76 392 H224 Q236 392 238 380 L260 160" fill="none" stroke="#e6f4ff" stroke-width="5" stroke-linejoin="round"/><path d="M58 178 L76 370" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
  <g class="hgsnow"><text x="262" y="120" font-size="34">❄</text><text x="22" y="138" font-size="24">❄</text></g>`)}
-function tubeOnly(k,vol){return SV("0 0 300 400",`<g class="hgtb">${nest(k,150,20,370,vol)}</g>`)}
+const tks=t=>(t.tb&&t.tb.length)?t.tb:["red"];
+function tubeOnly(k,vol){const ks=Array.isArray(k)?k:[k];if(ks.length<2)return SV("0 0 300 400",`<g class="hgtb">${nest(ks[0],150,20,370,vol)}</g>`);const gp=76,ws=ks.map(x=>(RIMG[x]||RTB[x])?150:270),xs=[];let W=0;ws.forEach((w,i)=>{xs.push(W);W+=w+(i<ws.length-1?gp:0)});return SV(`0 0 ${W} 400`,ks.map((x,i)=>`<g class="hgtb" style="animation-delay:${i*.5}s">${ws[i]>150?nest(x,xs[i]+ws[i]/2,60,310,vol):nest(x,xs[i]+ws[i]/2,20,370,vol)}</g>${i<ks.length-1?`<g class="hgpop" style="--d:${.5+i*.3}s"><rect x="${xs[i]+ws[i]+6}" y="176" width="${gp-12}" height="48" rx="24" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="${xs[i]+ws[i]+gp/2}" y="208" text-anchor="middle" font-family="inherit" font-weight="800" font-size="24" fill="#fff">${L2("أو","or")}</text></g>`:""}`).join(""),"hgwide hgmt")}
 function foil(k,vol){const g="f"+(uid++);return SV("0 0 300 400",`<defs><linearGradient id="a${g}" x1="0" x2="1"><stop offset="0" stop-color="#7d868f"/><stop offset=".2" stop-color="#f3f6f8"/><stop offset=".4" stop-color="#a9b3bb"/><stop offset=".6" stop-color="#eef2f5"/><stop offset=".85" stop-color="#8f99a2"/><stop offset="1" stop-color="#c9d0d6"/></linearGradient></defs>
  ${nest(k,150,20,370,vol)}<g class="hgfoil"><path d="M112 120 L188 120 L192 372 Q150 404 108 372Z" fill="url(#a${g})" stroke="#6c757d" stroke-width="1.5"/>${[150,190,232,276,318].map((y,i)=>`<path d="M112 ${y} l20 ${i%2?6:-5} l24 ${i%2?-4:6} l18 ${i%2?5:-3} l14 ${i%2?-3:4}" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>`).join("")}</g>`)}
 function sunLamp(){return SV("0 0 300 300",`<g class="hgspin" style="transform-origin:95px 105px"><circle cx="95" cy="105" r="40" fill="#ffc83d"/>${[...Array(10)].map((_,i)=>`<line x1="95" y1="45" x2="95" y2="25" stroke="#ffc83d" stroke-width="7" stroke-linecap="round" transform="rotate(${i*36} 95 105)"/>`).join("")}</g>${X(95,105,74)}
@@ -3447,13 +3455,13 @@ const G={
 ice:{c:"#38bdf8",ic:"❄",t:["عينة على الثلج","Transport on Ice"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
  {v:iceCup(k,v),h:["هذا التحليل يُنقل على الثلج","This test must be kept on ice"],p:["العينة حساسة للحرارة: إذا بقيت في حرارة الغرفة تتغيّر قيمتها وتطلع النتيجة غير صحيحة.","The sample is temperature-sensitive: left at room temperature its value changes and the result becomes unreliable."]},
  {v:iceCup(k,v).replace('class="hgs ','class="hgs hgprep '),h:["جهّز كوب ثلج مع ماء قبل السحب","Prepare an ice-water slurry before the draw"],p:["استخدم <b>ثلج مع ماء</b> وليس ثلج فقط، عشان يبرد الأنبوب كامل بشكل متساوٍ.","Use <b>ice mixed with water</b>, not ice alone, so the whole tube is chilled evenly."]},
- {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`],n:["املأ الأنبوب للحد المطلوب وأغلقه بإحكام، واقلبه بلطف.","Fill to the required volume, cap tightly and invert gently."]},
+ {v:tubeOnly(tks(t),v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`],n:["املأ الأنبوب للحد المطلوب وأغلقه بإحكام، واقلبه بلطف.","Fill to the required volume, cap tightly and invert gently."]},
  {v:iceCup(k,v,1),h:["ضع الأنبوب في الثلج فوراً","Place the tube in the slurry immediately"]},
  {v:rush(),h:["أرسلها للمختبر فوراً وهي على الثلج","Deliver to the lab immediately, on ice"],p:["سلّم العينة للمختبر مباشرة بدون أي تأخير.","Hand the sample to the lab without any delay."]},
  {sum:[["جهّز ثلج مع ماء","Ice-water slurry ready"],["الأنبوب الصحيح والكمية كاملة","Correct tube, full volume"],["في الثلج فوراً بعد السحب","Into the slurry right after the draw"],["للمختبر فوراً","Straight to the lab"]]}]}},
 light:{c:"#f59e0b",ic:"☀",t:["احمِ العينة من الضوء","Protect from Light"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
  {v:foil(k,v),h:["هذا التحليل يُحمى من الضوء","This test must be protected from light"],p:["البيليروبين يتكسّر إذا تعرّض للضوء، فتطلع النتيجة أقل من الحقيقية.","Bilirubin breaks down on exposure to light, giving a falsely low result."]},
- {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:tubeOnly(tks(t),v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
  {v:foil(k,v).replace('class="hgs ','class="hgs hgwrap '),h:["غلّف الأنبوب فوراً","Wrap the tube immediately"],p:["بورق الألمنيوم أو كيس معتم، مباشرة بعد السحب.","In aluminium foil or an opaque bag, right after collection."]},
  {v:sunLamp(),h:["أبعدها عن الشمس وأضواء العلاج الضوئي","Keep away from sunlight and phototherapy lamps"],p:["خصوصاً عند سحب العينة من المواليد تحت جهاز العلاج الضوئي.","Especially when sampling newborns under phototherapy."]},
  {v:rush(),h:["أرسلها للمختبر وهي مغلّفة","Send to the lab still wrapped"],p:["لا تفك الغلاف قبل وصولها للمختبر.","Do not unwrap before it reaches the lab."]},
@@ -3462,24 +3470,24 @@ fast:{c:"#a78bfa",ic:"⏱",t:["تحليل صيام","Fasting Test"],slides:t=>{c
  {v:clock(hh),h:[`يحتاج صيام <bdi dir="ltr">${hh}</bdi> ساعات`,`Requires ${hh} hours of fasting`],p:["الأكل يرفع القيمة مؤقتاً، فلازم يكون المريض صايم عشان تطلع النتيجة صحيحة.","Food raises the value temporarily, so the patient must be fasting for an accurate result."]},
  {v:allow(),h:["الماء فقط مسموح","Only water is allowed"],p:["ممنوع الأكل والمشروبات مثل الشاي والقهوة والعصير خلال فترة الصيام.","No food or drinks such as tea, coffee or juice during the fasting period."]},
  {v:clock(hh).replace('class="hgs ','class="hgs hgq '),h:["تأكد قبل السحب","Confirm before you draw"],p:["اسأل المريض عن وقت آخر وجبة، ويفضّل السحب في الصباح.","Ask the patient when they last ate; morning collection is preferred."]},
- {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:tubeOnly(tks(t),v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
  {sum:[[`صيام <bdi dir="ltr">${hh}</bdi> ساعات`,`${hh} h fasting`],["الماء فقط","Water only"],["تأكيد وقت آخر وجبة","Last meal time confirmed"],["الأنبوب الصحيح","Correct tube"]]}]}},
 flow:{c:"#34d399",ic:"🧬",t:["عينة التدفق الخلوي","Flow Cytometry Sample"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
  {v:thermo(),h:["الخلايا لازم توصل حيّة وسليمة","Cells must arrive alive and intact"],p:["أي تغيّر في الحرارة أو رجّ قوي يتلف الخلايا ويأثر على النتيجة.","Temperature changes or vigorous shaking damage the cells and affect the result."]},
- {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:tubeOnly(tks(t),v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
  {v:thermo(),h:["في حرارة الغرفة بدون تقلّب","Room temperature, no fluctuation"],p:["لا ثلاجة ولا ثلج ولا حرارة.","No fridge, no ice, no heat."]},
  {v:shake(k),h:["بدون رجّ قوي","No vigorous shaking"],p:["اقلب الأنبوب بلطف فقط.","Invert the tube gently only."]},
  {v:rush(),h:["أرسلها لمختبر التدفق الخلوي بأسرع وقت","Send to the Flow Cytometry lab ASAP"],p:["",""]},
  {sum:[["الأنبوب الصحيح","Correct tube"],["حرارة الغرفة","Room temperature"],["بدون رجّ","No shaking"],["بأسرع وقت","As soon as possible"]]}]}},
 rt:{c:"#34d399",ic:"🧬",t:["عينة طازجة معقّمة","Fresh Sterile Sample"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
- {v:tubeOnly(k,v),h:["عينة حيّة لزراعة الخلايا","Live cells for culture"],p:["لازم تكون طازجة ومعقّمة عشان تنمو الخلايا في المختبر.","It must be fresh and sterile so the cells can grow in the lab."]},
- {v:tubeOnly(k,v),h:["اسحب بطريقة معقّمة","Collect aseptically"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:tubeOnly(tks(t),v),h:["عينة حيّة لزراعة الخلايا","Live cells for culture"],p:["لازم تكون طازجة ومعقّمة عشان تنمو الخلايا في المختبر.","It must be fresh and sterile so the cells can grow in the lab."]},
+ {v:tubeOnly(tks(t),v),h:["اسحب بطريقة معقّمة","Collect aseptically"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
  {v:thermo(),h:["انقلها في حرارة الغرفة","Transport at room temperature"],p:["لا تحطها في الثلاجة ولا على الثلج.","Do not refrigerate or put on ice."]},
  {v:rush(),h:["أرسلها طازجة بأسرع وقت","Send fresh, as soon as possible"],p:["",""]},
  {sum:[["سحب معقّم","Aseptic collection"],["الأنبوب الصحيح","Correct tube"],["حرارة الغرفة","Room temperature"],["طازجة وبسرعة","Fresh and fast"]]}]}},
 cold:{c:"#38bdf8",ic:"❄",t:["طازجة وفي الثلاجة","Fresh & Refrigerated"],slides:t=>{const k=tk(t),v=vfmt(t.v);return[
  {v:fridge(k),h:["العينة تُحفظ في الثلاجة","Keep the sample refrigerated"],p:["حسب متطلبات التحليل: طازجة وتُحفظ مبرّدة.","As required for this test: fresh and kept cold."]},
- {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:tubeOnly(tks(t),v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
  {v:fridge(k),h:["في الثلاجة 2–8°C","Refrigerate at 2–8°C"],p:["لا تجمّدها.","Do not freeze."]},
  {sum:[["الأنبوب الصحيح","Correct tube"],["طازجة","Fresh"],["ثلاجة 2–8°C","Fridge 2–8°C"]]}]}},
 fix:{c:"#60a5fa",ic:"🧪",t:["التثبيت بالفورمالين","Formalin Fixation"],slides:t=>[
@@ -3498,7 +3506,7 @@ tdm:{c:"#fbbf24",ic:"💊",t:["توقيت سحب مستوى الدواء","Drug 
  {v:timeline(1),h:["<bdi>Peak</bdi> — بعد 30 دقيقة من التسريب الوريدي","Peak: 30 min after the IV infusion"],p:["أعلى مستوى للدواء في الدم.","The highest drug level in the blood."]}]
  :[{v:timeline(0),h:["وقت السحب","Sampling time"],p:[`<bdi dir="ltr" class="hgltr">${esc(t.sm)}</bdi>`,esc(t.sm)]}]),
  {v:rush(),h:["سجّل الأوقات","Record the times"],p:["اكتب وقت آخر جرعة ووقت السحب.","Write the last dose time and the collection time."]},
- {v:tubeOnly(k,v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
+ {v:tubeOnly(tks(t),v),h:["اسحب العينة في الأنبوب الصحيح","Collect in the correct tube"],p:[`${tubeName(t)}${v?" — "+v:""}`,`${tubeName(t)}${v?" — "+v:""}`]},
  {sum:pk?[["Trough قبل الجرعة","Trough before dose"],["Peak بعد 30 دقيقة","Peak 30 min after"],["تسجيل الأوقات","Times recorded"],["الأنبوب الصحيح","Correct tube"]]:[["التوقيت الصحيح","Correct timing"],["تسجيل الأوقات","Times recorded"],["الأنبوب الصحيح","Correct tube"]]}]}},
 ab:{c:"#f59e0b",ic:"🅰🅱",t:["عينتان A و B","Two Samples: A & B"],slides:t=>{const v=vfmt(t.v),vv=v?` (<bdi dir="ltr">${v}</bdi>)`:"";return[
  {v:abBoth(),h:["هذا الفحص يحتاج عينتين منفصلتين","This test needs two separate samples"],p:["عينتان من نفس المريض: الأولى <b>A</b> والثانية <b>B</b>، وبينهما من 24 إلى 48 ساعة.","Two samples from the same patient: the first is <b>A</b> and the second is <b>B</b>, collected 24 to 48 hours apart."]},
@@ -3524,7 +3532,8 @@ function build(){el=document.createElement("div");el.className="ood hgp";el.setA
 function render(s,i){const A=ar()?0:1;
  if(s.sum)return `<div class="oods hgsum"><div class="oodtxt"><span class="oodref">${esc(TT.n)}</span><h3>${L2("الخلاصة","Summary")}</h3></div>${check(s.sum.map(x=>x[A]))}<div class="oodend"><button type="button" class="oodrp">↻ ${L2("إعادة المشاهدة","Replay")}</button><button type="button" class="oodcl">${L2("إغلاق","Close")}</button></div></div>`;
  return `<div class="oods oodstep hgst" style="--c:${GD.c}"><div class="oodvis"><div class="oodglow"></div><div class="oodnum">${i+1}</div><div class="oodimg">${s.v}</div></div>
- <div class="oodtxt"><span class="oodref">${esc(TT.n)}</span><h3>${s.h[A]}</h3>${s.p&&s.p[A]?`<p class="oodp">${s.p[A]}</p>`:""}${s.n?`<p class="oodnote">${s.n[A]}</p>`:""}</div></div>`}
+ <div class="oodtxt"><span class="oodref">${esc(TT.n)}</span>${hgTk()}<h3>${s.h[A]}</h3>${s.p&&s.p[A]?`<p class="oodp">${s.p[A]}</p>`:""}${s.n?`<p class="oodnote">${s.n[A]}</p>`:""}</div></div>`}
+function hgTk(){try{if(!TT||!TT.tb||!TT.tb.length)return"";const nm=tubeName(TT);return `<span class="hgtk"><span class="hgtki">${TT.tb.map(k=>tube(k,false)).join("")}</span><span class="hgtkt"><small>${L2("الأنبوب المستخدم","Tube used")}</small><b>${esc(nm)}</b></span></span>`}catch(e){return""}}
 function go(n){if(n<0)n=0;if(n>=SLD.length)n=SLD.length-1;cur=n;el.dir=ar()?"rtl":"ltr";el.style.setProperty("--c",GD.c);
  el.querySelector(".oodhl b").textContent=L2(GD.t[0],GD.t[1]);el.querySelector(".hgct").textContent=(n+1)+" / "+SLD.length;
  const st=el.querySelector(".oodstw");st.innerHTML=render(SLD[n],n);void st.offsetWidth;st.firstElementChild.classList.add("in");
