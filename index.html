@@ -2605,7 +2605,7 @@ html.pfhid *,html.pfhid *::before,html.pfhid *::after{animation-play-state:pause
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.67</span><span>Build <span id="bnum">20261223214000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.68</span><span>Build <span id="bnum">20261223215000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -3435,7 +3435,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261223214000";
+const BUILD="20261223215000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -3824,7 +3824,7 @@ const ar=()=>S.lang==="ar",tx=k=>TX[ar()?"ar":"en"][k];
 const ST=[
  {k:"bc",sh:["مزارع الدم","Blood Culture"],c:"#f2a51f",cap:"linear-gradient(135deg,#ffc94d,#e58a0c)",ar:"قوارير مزارع الدم",en:"Blood Culture Bottles / Tubes",a:["—","—"],x:"first"},
  {k:"lblue",sh:["الأزرق الفاتح","Light Blue"],c:"#4aa3df",cap:"linear-gradient(135deg,#8fd0f7,#2f86c6)",ar:"الأزرق الفاتح",en:"Light Blue Top",a:["سترات الصوديوم","Sodium Citrate"]},
- {k:"red",sh:["أحمر / SST","Red / SST"],c:"#d0202e",cap:"linear-gradient(135deg,#ff5a64 0 50%,#e7b31f 50%)",ar:"أنابيب المصل — الأحمر و SST",en:"Serum Tubes — Red Top, SST",a:["مصل (بدون مانع تخثر)","Serum — no anticoagulant"]},
+ {k:"red",sh:["أحمر / أصفر","Red / Yellow"],c:"#d0202e",cap:"linear-gradient(135deg,#ff5a64 0 50%,#e7b31f 50%)",ar:"أنابيب المصل — الأحمر والأصفر (جل)",en:"Serum Tubes — Red Top, Yellow (Gel) Top",a:["مصل (بدون مانع تخثر)","Serum — no anticoagulant"]},
  {k:"green",sh:["الأخضر","Green"],c:"#2e9a50",cap:"linear-gradient(135deg,#8fd468 0 50%,#13834a 50%)",ar:"الأخضر",en:"Green Top Tubes",a:["هيبارين","Heparin"]},
  {k:"lav",sh:["البنفسجي / الوردي","Lavender / Pink"],c:"#8a5cc4",cap:"linear-gradient(135deg,#b48ae6 0 50%,#f39cc2 50%)",ar:"البنفسجي / الوردي",en:"Lavender / Pink Top Tubes",a:["EDTA","EDTA"]},
  {k:"gray",sh:["الرمادي","Gray"],c:"#8d939b",cap:"linear-gradient(135deg,#c3c8ce,#6f757d)",ar:"الرمادي",en:"Gray Top Tubes",a:["فلورايد / أوكسالات","Fluoride / Oxalate"]},
@@ -3841,7 +3841,7 @@ function discSvg(){const g="ds"+(uid++);return `<svg class="rt" viewBox="0 18 78
 function bfSvg(){return `<svg class="oodbfly" viewBox="20 50 190 150" style="width:clamp(110px,19vw,190px) !important;height:auto !important;min-width:110px !important" aria-hidden="true"><path d="M30 118 L118 112" stroke="#c9d3da" stroke-width="4" stroke-linecap="round"/><path d="M118 112 C160 110 170 150 200 190" stroke="#e9f1f6" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>
 <g class="oodw"><path d="M95 112 C70 60 40 58 44 86 C47 104 72 110 95 112Z" fill="#35c27a"/><path d="M95 112 C70 164 40 166 44 138 C47 120 72 114 95 112Z" fill="#1f9a5c"/></g><rect x="88" y="104" width="34" height="16" rx="7" fill="#2bb06c"/></svg>`}
 function phTube(){return `<svg class="rt oodph" viewBox="0 0 200 460" direction="ltr" aria-hidden="true"><rect x="58" y="14" width="84" height="96" rx="14" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-dasharray="12 9"/><path d="M62 112 H138 V410 a38 38 0 0 1 -76 0 Z" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-dasharray="12 9"/><circle cx="100" cy="270" r="34" fill="#c4a06a"/><path d="M100 252 v36 M82 270 h36" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`}
-function vis(k){if(k==="bc")return bcSvg();if(k==="green")return `<div class="ood2">${rtube("lgreen","")}${rtube("dgreen","")}</div>`;if(k==="spec")return phTube();if(k==="lav")return `<div class="ood2">${rtube("lav","")}${resr()}</div>`;return rtube(k,"")}
+function vis(k){if(k==="bc")return bcSvg();if(k==="green")return `<div class="ood2">${rtube("lgreen","")}${rtube("dgreen","")}</div>`;if(k==="spec")return phTube();if(k==="red")return `<div class="ood2">${rtube("red","")}${rtube("yel","")}</div>`;if(k==="lav")return `<div class="ood2">${rtube("lav","")}${resr()}</div>`;return rtube(k,"")}
 let el,cur=0,paused=false,built=false;
 const SL=()=>["intro",...ST.map((s,i)=>"s"+i),"bf","sum"];
 function rack(n){return ST.map((s,i)=>`<span class="${i<n?"d":i===n?"c":""}" style="--cap:${s.cap};--c:${s.c}"><i></i><b>${i+1}</b></span>`).join("")}
