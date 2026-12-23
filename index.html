@@ -2418,6 +2418,105 @@ html.oodon,html.oodon body{overflow:hidden!important}
 .oodbg i{animation:none!important;filter:blur(50px)!important}
 @media (pointer:coarse){.oodglow{animation:none!important}}
 html.pfhid *,html.pfhid *::before,html.pfhid *::after{animation-play-state:paused!important}
+
+/* ===== v64: Ask the Lab — in-app inquiries ===== */
+.waf{background:linear-gradient(135deg,#1f7cf0,#6d4bff)!important;box-shadow:0 16px 34px -12px rgba(60,90,255,.85),0 0 0 1px rgba(255,255,255,.25) inset!important}
+.waf:hover{background:linear-gradient(135deg,#2a88ff,#7a5cff)!important}
+.waf .wi{color:#3f63f5!important}
+.waf .wi::after{border-color:rgba(255,255,255,.7)!important}
+.waf .bd2{display:none;place-items:center;width:auto!important;min-width:22px;height:22px!important;padding:0 5px;line-height:18px!important;border-radius:11px!important;top:-5px!important;box-sizing:border-box}
+.waf .bd2.on{display:grid;animation:aqpop .4s cubic-bezier(.3,1.6,.5,1)}
+.w2{background:linear-gradient(90deg,#1f7cf0,#6d4bff)!important}
+.tWa.tAq{background:linear-gradient(90deg,#1f7cf0,#6d4bff)}
+@keyframes aqpop{from{transform:scale(0)}to{transform:scale(1)}}
+.aqw{position:fixed;inset:0;z-index:88;visibility:hidden;pointer-events:none}
+.aqw.on{visibility:visible;pointer-events:auto}
+.aqbk{position:absolute;inset:0;background:rgba(3,12,36,.55);opacity:0;transition:opacity .3s}
+.aqw.on .aqbk{opacity:1}
+.aqp{position:absolute;right:24px;bottom:24px;width:min(430px,calc(100vw - 24px));height:min(700px,calc(100dvh - 48px));background:#f2f5fb;color:#10203a;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 50px 100px -30px rgba(0,10,50,.75);transform:translateY(30px) scale(.96);opacity:0;transition:transform .38s cubic-bezier(.2,.9,.3,1.1),opacity .25s}
+.aqw.on .aqp{transform:none;opacity:1}
+@media(max-width:700px){.aqp{right:0;left:0;bottom:0;width:100%;height:min(94dvh,780px);border-radius:26px 26px 0 0;transform:translateY(100%);opacity:1}}
+.aqh{position:relative;flex:none;padding:18px 18px 46px;color:#fff;background:linear-gradient(135deg,#0d4fc4 0%,#2f6df6 45%,#7a4bff 100%);overflow:hidden}
+.aqh::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%);top:-140px;inset-inline-end:-60px}
+.aqh::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(120,230,255,.35),transparent 65%);bottom:-110px;inset-inline-start:-40px}
+.aqhr{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.aqav{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4)}
+.aqav svg{width:26px;height:26px}
+.aqht{flex:1;min-width:0}
+.aqht b{display:block;font-size:18px;font-weight:800;line-height:1.3}
+.aqht small{display:flex;align-items:center;gap:6px;font-size:12.5px;opacity:.92;margin-top:2px}
+.aqht small i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.3);flex:none}
+.aqx,.aqbk2{flex:none;width:38px;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer}
+.aqx svg,.aqbk2 svg{width:18px;height:18px}
+[dir=rtl] .aqbk2 svg{transform:scaleX(-1)}
+.aqtabs{position:relative;z-index:2;flex:none;display:flex;gap:6px;margin:-30px 14px 0;padding:5px;border-radius:16px;background:#fff;box-shadow:0 14px 30px -16px rgba(20,40,100,.45)}
+.aqtabs button{flex:1;height:40px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:13.5px;font-weight:800;color:#5c6b85;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.aqtabs button.on{background:linear-gradient(135deg,#1f7cf0,#6d4bff);color:#fff;box-shadow:0 8px 18px -8px rgba(60,90,255,.8)}
+.aqtabs em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff4d6d;color:#fff;font-size:11.5px;line-height:20px;box-sizing:border-box}
+.aqtabs button.on em{background:#fff;color:#4d5cf5}
+.aqtabs em:empty{display:none}
+.aqb{flex:1;min-height:0;overflow-y:auto;padding:16px 14px 18px;-webkit-overflow-scrolling:touch}
+.aqf{flex:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e9f3;display:flex;gap:8px;align-items:flex-end}
+.aqf textarea{flex:1;min-height:44px;max-height:120px;resize:none;border:1.5px solid #d9e1ee;border-radius:14px;padding:10px 12px;font:inherit;font-size:14.5px;background:#f6f8fc;color:inherit;outline:0}
+.aqf textarea:focus,.aqfm input:focus,.aqfm textarea:focus{border-color:#4f6df6;background:#fff}
+.aqsend{flex:none;width:46px;height:46px;border-radius:14px;border:0;background:linear-gradient(135deg,#1f7cf0,#6d4bff);color:#fff;display:grid;place-items:center;cursor:pointer}
+.aqsend svg{width:20px;height:20px}
+[dir=rtl] .aqsend svg{transform:scaleX(-1)}
+.aqsend:disabled,.aqgo:disabled{opacity:.55;cursor:default}
+.aqfm{display:grid;gap:11px}
+.aqfm label{display:block;font-size:12.5px;font-weight:800;color:#44536e;margin-bottom:5px}
+.aqfm label i{font-style:normal;font-weight:600;color:#8b97ad}
+.aqfm input,.aqfm textarea{width:100%;box-sizing:border-box;border:1.5px solid #d9e1ee;border-radius:14px;padding:11px 13px;font:inherit;font-size:14.5px;background:#fff;color:inherit;outline:0}
+.aqfm textarea{min-height:120px;resize:vertical;line-height:1.6}
+.aqr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aqcnt{display:flex;justify-content:space-between;font-size:11.5px;color:#8b97ad;margin-top:4px}
+.aqref{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:13px;background:#e8eeff;color:#2f4cd6;font-size:13px;font-weight:700}
+.aqref button{margin-inline-start:auto;border:0;background:transparent;color:inherit;font-size:16px;cursor:pointer;line-height:1}
+.aqnote{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:13px;background:#fff7e6;border:1px solid #ffe2a8;color:#8a5a00;font-size:12.5px;line-height:1.6}
+.aqerr{color:#d92d4b;font-size:12.5px;font-weight:700;min-height:16px}
+.aqgo{height:50px;border:0;border-radius:15px;background:linear-gradient(135deg,#1f7cf0,#6d4bff);color:#fff;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 14px 26px -14px rgba(60,90,255,.9)}
+.aqgo svg{width:19px;height:19px}
+[dir=rtl] .aqgo svg{transform:scaleX(-1)}
+.aqok{text-align:center;padding:26px 10px}
+.aqok .ck{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#22c55e,#0ea371);box-shadow:0 18px 34px -14px rgba(16,160,100,.9);animation:aqpop .5s cubic-bezier(.3,1.6,.5,1)}
+.aqok .ck svg{width:42px;height:42px;stroke-dasharray:40;stroke-dashoffset:40;animation:aqdraw .5s .3s forwards}
+@keyframes aqdraw{to{stroke-dashoffset:0}}
+.aqok h4{margin:0 0 6px;font-size:19px;font-weight:800}
+.aqok p{margin:0 0 6px;color:#5c6b85;font-size:13.5px;line-height:1.7}
+.aqok .no{display:inline-block;margin:8px 0 16px;padding:6px 14px;border-radius:99px;background:#e8eeff;color:#2f4cd6;font:800 14px/1.2 var(--lat,inherit);letter-spacing:.06em}
+.aqcard{display:block;width:100%;text-align:start;border:1px solid #e1e8f3;background:#fff;border-radius:18px;padding:13px 14px;margin-bottom:10px;font:inherit;color:inherit;cursor:pointer;box-shadow:0 10px 22px -18px rgba(20,40,100,.5);transition:transform .2s}
+.aqcard:active{transform:scale(.985)}
+.aqcard.nw{border-color:#b9c7ff;background:linear-gradient(180deg,#f5f7ff,#fff)}
+.aqct{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.aqct b{font-size:14px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aqct time{margin-inline-start:auto;flex:none;font-size:11.5px;color:#8b97ad}
+.aqmeta{font-size:12px;color:#5c6b85;margin-bottom:6px}
+.aqpv{font-size:13.5px;color:#33435e;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.aqst{flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:800}
+.aqst::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.aqst.open{background:#fff3d6;color:#a86b00}.aqst.answered{background:#dcfce7;color:#12803f}.aqst.closed{background:#e9edf3;color:#64728a}
+.aqdot{flex:none;width:10px;height:10px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 3px rgba(255,77,109,.25)}
+.aqchips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}
+.aqchips button{flex:none;height:34px;padding:0 13px;border-radius:99px;border:1px solid #d9e1ee;background:#fff;font:inherit;font-size:12.5px;font-weight:800;color:#5c6b85;cursor:pointer}
+.aqchips button.on{background:#10203a;border-color:#10203a;color:#fff}
+.aqmt{text-align:center;color:#7b88a0;padding:40px 16px;font-size:14px;line-height:1.8}
+.aqmt svg{width:64px;height:64px;color:#b8c4d8;margin-bottom:8px}
+.aqmsgs{display:flex;flex-direction:column;gap:10px}
+.aqm{max-width:86%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;animation:aqup .3s both}
+.aqm time{display:block;margin-top:4px;font-size:10.5px;opacity:.7}
+.aqm.me{align-self:flex-end;background:linear-gradient(135deg,#1f7cf0,#6d4bff);color:#fff;border-end-end-radius:6px}
+.aqm.ot{align-self:flex-start;background:#fff;border:1px solid #e1e8f3;border-end-start-radius:6px}
+.aqm.ot .who{display:block;font-size:11.5px;font-weight:800;color:#3f63f5;margin-bottom:2px}
+@keyframes aqup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.aqinfo{padding:11px 13px;border-radius:15px;background:#fff;border:1px solid #e1e8f3;margin-bottom:12px;font-size:13px;line-height:1.8;color:#33435e}
+.aqinfo b{color:#10203a}
+.aqacts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.aqacts button{flex:1;min-width:90px;height:40px;border-radius:12px;border:1px solid #d9e1ee;background:#fff;font:inherit;font-size:13px;font-weight:800;color:#44536e;cursor:pointer}
+.aqacts button.dng{color:#d92d4b;border-color:#f6c9d2}
+.aqwait{text-align:center;font-size:12.5px;color:#8b97ad;margin-top:12px}
+.aqld{display:grid;place-items:center;padding:50px 0}
+.aqld i{width:34px;height:34px;border-radius:50%;border:3px solid #d5def0;border-top-color:#4f6df6;animation:hgspin .8s linear infinite}
+.aqhp{position:absolute!important;left:-9999px;opacity:0;height:0;width:0}
 </style>
 </head>
 <body>
@@ -2497,18 +2596,17 @@ html.pfhid *,html.pfhid *::before,html.pfhid *::after{animation-play-state:pause
    <div class="c3top"><span class="c3lbl"><span class="aro">فكرة وتنفيذ</span> <em>Idea &amp; Development</em></span></div>
    <div class="c3names c3v">
     <div class="c3n"><span class="c3av c3ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.5A5.5 5.5 0 0 1 10.5 14h3a5.5 5.5 0 0 1 5.5 5.5V21"/><path d="m12 14 1.2 2.2L12 21l-1.2-4.8z" fill="currentColor"/><path d="M12 1.2l.55 1.1 1.2.18-.87.85.2 1.2L12 3.97l-1.08.56.2-1.2-.87-.85 1.2-.18z" fill="currentColor" stroke="none"/></svg></span><span class="c3t"><b><span class="aro">أ. بدر العنزي</span><span class="eno">Mr. Bader Al-Anazi</span><i class="c3sun" aria-hidden="true"></i></b><span class="c3role aro c3r2">رئيس مختبر مستشفى<br>النساء والولادة والأطفال</span><small class="aro">Mr. Bader Al-Anazi</small><small class="c3re">Head of Laboratory<br>Maternity &amp; Children's Hospital</small></span></div>
-    <div class="c3n"><span class="c3av c3ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span class="c3t"><b><span class="aro">أ. أحمد البلوشي</span><span class="eno">Mr. Ahmad Albloshi</span><i class="c3sun" aria-hidden="true"></i></b><small class="aro">Mr. Ahmad Albloshi</small></span></div>
+    <div class="c3n"><span class="c3av c3ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span class="c3t"><b><span class="aro">أ. أحمد البلوشي</span><span class="eno">Mr. Ahmad Albloshi</span><i class="c3sun" aria-hidden="true"></i></b><span class="c3role aro c3r2">أخصائي مختبر</span><small class="aro">Mr. Ahmad Albloshi</small><small class="c3re">Lab Specialist</small></span></div>
    </div>
    <div class="c3div"></div>
    <div class="c3org">
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-11a7 7 0 0 1 14 0c0 6.6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b class="aro">تجمع المدينة المنورة الصحي</b><b class="eno">Madinah Health Cluster</b><small class="aro">Madinah Health Cluster</small></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-5h4v5M12 8v4M10 10h4"/></svg><b class="aro">مدينة الملك سلمان بن عبدالعزيز الطبية</b><b class="eno">King Salman bin Abdulaziz Medical City</b><small class="aro">King Salman bin Abdulaziz Medical City</small></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg><b class="aro">مختبر مستشفى النساء والولادة والأطفال</b><b class="eno">Maternity &amp; Children's Hospital Laboratory</b><small class="aro">Maternity &amp; Children's Hospital Laboratory</small></div>
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.63</span><span>Build <span id="bnum">20261223204500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
-  <div class="copy" dir="ltr"><b>Laboratory Department</b><span>Maternity &amp; Children's Hospital</span><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.64</span><span>Build <span id="bnum">20261223213000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="copy" dir="ltr"><b>Laboratory Department</b><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
 <div class="back" id="back"></div>
@@ -2564,7 +2662,7 @@ setP:"النشر يرفع ملف البيانات إلى مستودع GitHub ا�
 pubing:"جارٍ النشر…",pubOk:"تم النشر للجميع ✓ (يظهر خلال دقيقة)",pubErr:"تعذّر النشر: ",noCfg:"أكمل إعدادات النشر أولًا",nothing:"لا توجد تعديلات جديدة للنشر",upd:"آخر تعديل",lastPub:"آخر نشر",
 pnlT:"الملفات الشائعة",forDr:"للأطباء",pnlS:"اختر ملفًا سريريًا لعرض كل تحاليله دفعة واحدة",pnlTag:"ملف",tests:"تحليل",sPanels:"ملفات سريرية",sTests:"تحاليل",dym:"هل تقصد:",micNo:"البحث الصوتي غير مدعوم في هذا المتصفح",listen:"تحدّث الآن…",
 dhelp:"ابحث باسم التحليل أو الاختصار مثل <b>LFT</b> <b>TFT</b> <b>U&E</b> <b>Hb</b> <b>INR</b> أو بالعربي مثل «سكر» «كلى»",
-wTip:"تواصل مع المختبر 👋",wChat:"تواصل مع المختبر",wTitle:"مختبر مستشفى النساء والولادة والأطفال",wSub:"متصل الآن عبر واتساب",wHi:"السلام عليكم 👋 أهلاً بك في مختبر مستشفى النساء والولادة والأطفال.",wPick:"اختر الجهة اللي تبي تتواصل معها، ثم اكتب استفسارك:",wQ:"أو اختر استفسارًا سريعًا:",wPh:"اكتب رسالتك…",wNoNum:"لم يُضف رقم واتساب لهذه الجهة بعد.",wAddNum:"إضافة الأرقام",wSent:"تم فتح واتساب ✓",wNote:"تُفتح المحادثة في تطبيق واتساب",
+wTip:"تواصل مع المختبر 👋",aqBtn:"اسأل المختبر",wChat:"تواصل مع المختبر",wTitle:"مختبر مستشفى النساء والولادة والأطفال",wSub:"متصل الآن عبر واتساب",wHi:"السلام عليكم 👋 أهلاً بك في مختبر مستشفى النساء والولادة والأطفال.",wPick:"اختر الجهة اللي تبي تتواصل معها، ثم اكتب استفسارك:",wQ:"أو اختر استفسارًا سريعًا:",wPh:"اكتب رسالتك…",wNoNum:"لم يُضف رقم واتساب لهذه الجهة بعد.",wAddNum:"إضافة الأرقام",wSent:"تم فتح واتساب ✓",wNote:"تُفتح المحادثة في تطبيق واتساب",
 q1:"استفسار عن تحليل",q2:"متى تطلع النتيجة؟",q3:"نوع الأنبوب والكمية",q4:"تحليل يُرسل خارجيًا",q5:"إعادة سحب عينة",askT:"استفسار من المختبر",askMsg:"السلام عليكم، استفسار بخصوص تحليل: ",
 cbT:"عندك استفسار عن تحليل؟",cbP:"تواصل مع فريق المختبر مباشرة عبر واتساب — عن نوع العينة، الأنبوب، أو موعد النتيجة.",cbB:"تواصل عبر واتساب",cb1:"السلام عليكم، تحليل Vitamin D وش أنبوبه؟",cb2:"وعليكم السلام 👋 أنبوب أحمر، 3 ml، والنتيجة خلال 3 أيام عمل.",cb3:"شكرًا لكم 🙏",
 waT:"أرقام التواصل (واتساب)",waP:"تظهر هذه الجهات لكل المستخدمين في نافذة واتساب. اكتب الرقم بصيغة دولية مثل 9665XXXXXXXX.",waName:"اسم الجهة (عربي)",waNameEn:"اسم الجهة (English)",waNum:"رقم الواتساب",waNote:"وصف قصير",waAdd:"+ إضافة جهة",waSaved:"تم حفظ أرقام التواصل — انشر التحديث ليظهر للجميع"},
@@ -2581,7 +2679,7 @@ setP:"Publishing uploads the data file to the GitHub repository hosting the tool
 pubing:"Publishing…",pubOk:"Published for everyone ✓ (live within a minute)",pubErr:"Publish failed: ",noCfg:"Complete the publish settings first",nothing:"No new changes to publish",upd:"Last edited",lastPub:"Last published",
 pnlT:"Common panels",forDr:"For doctors",pnlS:"Pick a clinical panel to see all its tests at once",pnlTag:"Panel",tests:"tests",sPanels:"Clinical panels",sTests:"Tests",dym:"Did you mean:",micNo:"Voice search isn't supported in this browser",listen:"Listening…",
 dhelp:"Search by test name or abbreviation like <b>LFT</b> <b>TFT</b> <b>U&E</b> <b>Hb</b> <b>INR</b>",
-wTip:"Chat with the lab 👋",wChat:"Chat with the lab",wTitle:"Maternity & Children's Hospital Lab",wSub:"Online on WhatsApp",wHi:"Hello 👋 Welcome to the Maternity & Children's Hospital laboratory.",wPick:"Choose who you'd like to reach, then type your question:",wQ:"Or pick a quick question:",wPh:"Type a message…",wNoNum:"No WhatsApp number has been added for this contact yet.",wAddNum:"Add numbers",wSent:"WhatsApp opened ✓",wNote:"The chat opens in the WhatsApp app",
+wTip:"Chat with the lab 👋",aqBtn:"Ask the Lab",wChat:"Chat with the lab",wTitle:"Maternity & Children's Hospital Lab",wSub:"Online on WhatsApp",wHi:"Hello 👋 Welcome to the Maternity & Children's Hospital laboratory.",wPick:"Choose who you'd like to reach, then type your question:",wQ:"Or pick a quick question:",wPh:"Type a message…",wNoNum:"No WhatsApp number has been added for this contact yet.",wAddNum:"Add numbers",wSent:"WhatsApp opened ✓",wNote:"The chat opens in the WhatsApp app",
 q1:"Question about a test",q2:"When is the result ready?",q3:"Tube type & volume",q4:"Send-out test",q5:"Specimen recollection",askT:"Ask the lab",askMsg:"Hello, I have a question about the test: ",
 cbT:"Have a question about a test?",cbP:"Reach the lab team directly on WhatsApp — about specimen type, tube, or result time.",cbB:"Chat on WhatsApp",cb1:"Hi, which tube is Vitamin D?",cb2:"Hello 👋 Red top, 3 ml, result within 3 working days.",cb3:"Thank you 🙏",
 waT:"Contact numbers (WhatsApp)",waP:"These contacts appear to every user in the WhatsApp window. Use international format, e.g. 9665XXXXXXXX.",waName:"Contact name (Arabic)",waNameEn:"Contact name (English)",waNum:"WhatsApp number",waNote:"Short description",waAdd:"+ Add contact",waSaved:"Contacts saved — publish so everyone sees them"}};
@@ -2828,14 +2926,14 @@ function open(id,push=true){hideKb();const t=D.find(x=>x.id===id);if(!t)return;c
  ${t.rr.length&&RRV()?`<div class="h6">${T("rr")}</div><div class="rr">${t.rr.map((r,j)=>`<div style="animation-delay:${.12+j*.06}s"><i>${esc(r[0])}</i>${fmtRR(r[1])}</div>`).join("")}</div>`:""}
  ${rel.length?`<div class="h6">${T("rel")}</div><div class="rel">${rel.map(r=>`<button type="button" data-id="${r.id}">${esc(r.n)} · ${esc(r.sp)}</button>`).join("")}</div>`:""}
  <div class="acts"><button class="p" id="cp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>${T("copy")}</button>
- <button class="w2" type="button" id="askLab">${WAI}${T("askT")}</button>
+ <button class="w2" type="button" id="askLab">${aqI.chat}${T("askT")}</button>
  <button class="em2" type="button" id="askMail">${MAILI}${S.lang==="ar"?"إيميل مدير المختبر":"Email the director"}</button>
 </div></div>`;
  dr.querySelector(".db").scrollTop=0;
  clearInterval(window._sl);if(!MOB()){const L=dr.querySelectorAll(".sl i"),Dt=dr.querySelectorAll(".sldots i");let k=0;window._sl=setInterval(()=>{if(!L.length)return;L[k].classList.remove("on");Dt[k]&&Dt[k].classList.remove("on");k=(k+1)%L.length;L[k].classList.add("on");Dt[k]&&Dt[k].classList.add("on")},5500)}
  $("back").classList.add("on");dr.classList.add("on");document.body.style.overflow="hidden";lockB();
  if(push)try{history.replaceState(null,"","#t"+id)}catch(e){}
- $("x").onclick=close;$("cp").onclick=()=>copy(summary(t));$("askMail").onclick=()=>emSheet("LAB TUBE — "+t.n,"Test: "+t.n+"\nSpecimen: "+t.sp+"\nTube: "+t.c+"\n\n");$("askLab").onclick=()=>waOpen(T("askMsg")+t.n+" ("+t.sp+")");dr.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(a==="edit")edit(t.id);else if(a==="dup")edit(t.id,true);else delTest(t.id)});dr.querySelectorAll(".rel button").forEach(b=>b.onclick=()=>open(+b.dataset.id));drag()}
+ $("x").onclick=close;$("cp").onclick=()=>copy(summary(t));$("askMail").onclick=()=>emSheet("LAB TUBE — "+t.n,"Test: "+t.n+"\nSpecimen: "+t.sp+"\nTube: "+t.c+"\n\n");$("askLab").onclick=()=>askOpen({ref:t.n});dr.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(a==="edit")edit(t.id);else if(a==="dup")edit(t.id,true);else delTest(t.id)});dr.querySelectorAll(".rel button").forEach(b=>b.onclick=()=>open(+b.dataset.id));drag()}
 const MOB=()=>matchMedia("(max-width:700px),(pointer:coarse)").matches;let _lk=null;
 function lockB(){if(_dL)return;_dL=true;lkOn()}
 function unlockB(){if(!_dL)return;_dL=false;lkOff()}
@@ -3034,7 +3132,7 @@ function tools(){const cfg=ls.get("labgh",{});setTimeout(()=>{mrlRep().then(r=>{
  ${sw("tMr","🏛","#0aa2c0",T("mbT"),MR())}
  </div></div>
  <div class="tGr"><h4>${T("grData")}</h4>
- <button class="tWa" type="button" id="tWa">💬 ${T("waT")}</button>
+ <button class="tWa tAq" type="button" id="tWa">📥 ${S.lang==="ar"?"صندوق الاستفسارات":"Inquiries inbox"}</button>
  <div class="tAc">
  <button type="button" id="tSet"><i>⚙️</i>${T("setT")}</button>
  <button type="button" id="tExp"><i>⬇️</i>${T("exp")}</button>
@@ -3044,7 +3142,7 @@ function tools(){const cfg=ls.get("labgh",{});setTimeout(()=>{mrlRep().then(r=>{
  <button class="tWa" type="button" id="tPw" style="margin-top:8px">🔑 ${S.lang==="ar"?"تغيير كلمة السر":"Change password"}</button>
  <button class="tDs" type="button" id="tDis">↺ ${T("discard")}</button></div>
  <button class="bt2 tCl" type="button" id="mN">${T("tClose")}</button>`,()=>{$("box").classList.add("tbx");
- $("mN").onclick=hideM;$("tPw").onclick=pwChange;$("tSet").onclick=settings;$("tWa").onclick=waEdit;$("tSo").onclick=()=>{const h=!_cf().hideSo;CFG=Object.assign({},CFG,{hideSo:h});saveDraft();render();try{heroTxt()}catch(e){}tools();toast(h?T("soOff"):T("soOn"))};$("tRr").onclick=()=>{const hide=RRV();CFG=Object.assign({},CFG,{hideRr:hide});saveDraft();render();tools();toast(hide?T("rrHid"):T("rrShw"))};$("tMr").onclick=()=>{const hide=MR();CFG=Object.assign({},CFG,{hideMrl:hide});saveDraft();render();tools();toast(hide?T("mbHid"):T("mbShw"))};$("tSt").onclick=()=>{const hide=SH();CFG=Object.assign({},CFG,{hideSt:hide});saveDraft();heroTxt();render();tools();toast(hide?T("stHid"):T("stShw"))};$("tRt").onclick=()=>{const hide=RT();CFG=Object.assign({},CFG,{hideRt:hide});saveDraft();heroTxt();render();tools();toast(hide?T("rtHid"):T("rtShw"))};
+ $("mN").onclick=hideM;$("tPw").onclick=pwChange;$("tSet").onclick=settings;$("tWa").onclick=()=>{hideM();askOpen()};$("tSo").onclick=()=>{const h=!_cf().hideSo;CFG=Object.assign({},CFG,{hideSo:h});saveDraft();render();try{heroTxt()}catch(e){}tools();toast(h?T("soOff"):T("soOn"))};$("tRr").onclick=()=>{const hide=RRV();CFG=Object.assign({},CFG,{hideRr:hide});saveDraft();render();tools();toast(hide?T("rrHid"):T("rrShw"))};$("tMr").onclick=()=>{const hide=MR();CFG=Object.assign({},CFG,{hideMrl:hide});saveDraft();render();tools();toast(hide?T("mbHid"):T("mbShw"))};$("tSt").onclick=()=>{const hide=SH();CFG=Object.assign({},CFG,{hideSt:hide});saveDraft();heroTxt();render();tools();toast(hide?T("stHid"):T("stShw"))};$("tRt").onclick=()=>{const hide=RT();CFG=Object.assign({},CFG,{hideRt:hide});saveDraft();heroTxt();render();tools();toast(hide?T("rtHid"):T("rtShw"))};
  $("tExp").onclick=()=>{showJson();try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([snap()],{type:"application/json"}));a.download="lab_tests_data.json";document.body.appendChild(a);a.click();a.remove()}catch(e){}};
  $("tCpy").onclick=()=>showJson();
  $("tImp").onclick=()=>$("imp").click();
@@ -3170,8 +3268,7 @@ function ntInit(){nBadge();if(nUnseen().length)setTimeout(nPopup,900)}
 /* ===== WhatsApp ===== */
 const WAI='<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>';
 const normNum=n=>{n=String(n||"").replace(/\D/g,"");if(n.startsWith("00"))n=n.slice(2);if(n.startsWith("05")&&n.length===10)n="966"+n.slice(1);else if(n.startsWith("5")&&n.length===9)n="966"+n;return n};
-function waOpen(pre){const c=(CFG.wa||[])[0];const num=c&&normNum(c.num);if(!num){toast(T("wNoNum"));if(S.admin)waEdit();return}
- const a=document.createElement("a");a.href=`https://wa.me/${num}`+(pre?`?text=${encodeURIComponent(pre)}`:"");a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+function waOpen(pre){askOpen()}
 $("waf").onclick=()=>waOpen();
 function buildTitle(){$("ttl").innerHTML=`<svg class="tti" viewBox="0 0 32 64" aria-hidden="true"><defs><linearGradient id="tcap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fa3"/><stop offset="1" stop-color="#c81d4a"/></linearGradient><linearGradient id="tliq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="tgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="#e6f3ff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".85"/></linearGradient></defs><rect x="5" y="1" width="22" height="13" rx="4" fill="url(#tcap)"/><rect x="5" y="10" width="22" height="4" fill="#9e1239" opacity=".45"/><path d="M8 14h16v38a8 8 0 0 1-16 0z" fill="url(#tgl)"/><path d="M8 34h16v18a8 8 0 0 1-16 0z" fill="url(#tliq)"/><rect x="10.5" y="17" width="3" height="30" rx="1.5" fill="#fff" opacity=".75"/></svg><span class="ttx">${T("title")}</span><i class="ttsun" aria-hidden="true"></i>`;const g=$("ttg");if(g)g.innerHTML=`<i></i>${T("tag")}<i></i>`}
 
@@ -3319,7 +3416,7 @@ function vmOpen(k){vmBg();const D0=VMD[k],L=S.lang==="ar"?D0.ar:D0.en,o=S.lang==
  $("vmsc").innerHTML=`<div class="vmtop"><button type="button" class="vmx" id="vmx" aria-label="Close">✕</button><div class="vmtabs">${tabs}</div></div>
  <div class="vmhero"><div class="vmbig">${VMI[D0.ic]}</div><h2>${esc(L.t)}</h2>${S.lang==="ar"?`<div class="vmsub">${esc(o.t)}</div>`:""}<div class="vmdiv"></div></div>
  <div class="vmcard"><p>${esc(L.p)}</p></div>${list}
- <div class="vmfoot">${S.lang==="ar"?"مختبر مستشفى النساء والولادة والأطفال — مدينة الملك سلمان بن عبدالعزيز الطبية":"Maternity & Children's Hospital Laboratory — King Salman bin Abdulaziz Medical City"}</div>`;
+ <div class="vmfoot">${S.lang==="ar"?"مدينة الملك سلمان بن عبدالعزيز الطبية":"King Salman bin Abdulaziz Medical City"}</div>`;
  $("vmsc").scrollTop=0;p.classList.add("on");document.documentElement.style.overflow="hidden";
  $("vmx").onclick=vmClose;$("vmsc").querySelectorAll("[data-vt]").forEach(b=>b.onclick=()=>vmOpen(b.dataset.vt))}
 function vmClose(){$("vmp").classList.remove("on");document.documentElement.style.overflow=""}
@@ -3338,7 +3435,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261223204500";
+const BUILD="20261223213000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -3786,6 +3883,90 @@ const b=document.getElementById("oodb");if(b){b.onclick=open;b.querySelector(".o
 })();
 
 document.addEventListener("visibilitychange",()=>document.documentElement.classList.toggle("pfhid",document.hidden));
+/* ===== v64: Ask the Lab — in-app inquiries (replaces WhatsApp) ===== */
+const ASKU="https://labtube-ask.mmh-lab.workers.dev";
+const AQ={v:"new",ref:"",cur:null,flt:"open",list:null,sess:null,busy:false,open:0};
+const aqL=(a,e)=>S.lang==="ar"?a:e;
+const aqS=()=>{const d=ls.get("labask",null);return d&&typeof d==="object"&&Array.isArray(d.t)?d:{me:{},t:[]}};
+const aqSave=d=>ls.set("labask",d);
+const aqI={chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.8 8.8 0 0 1-3.9-.9L3 20.5l1.7-4.7a8.1 8.1 0 0 1-.7-3.3A8.4 8.4 0 0 1 12.5 4 8.4 8.4 0 0 1 21 11.5z"/><path d="M10.2 9.6a2.3 2.3 0 0 1 4.5.6c0 1.500-2.2 2-2.2 3.300"/><circle cx="12.5" cy="16" r=".6" fill="currentColor"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7z"/></svg>',
+ box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1.500 3h5l1.500-3h5"/></svg>'};
+const aqAgo=ms=>{const s=Math.max(0,(Date.now()-ms)/1000),A=S.lang==="ar";if(s<60)return A?"الآن":"now";const m=Math.floor(s/60);if(m<60)return A?`قبل ${m} د`:`${m}m ago`;const h=Math.floor(m/60);if(h<24)return A?`قبل ${h} س`:`${h}h ago`;const d=Math.floor(h/24);if(d<30)return A?`قبل ${d} يوم`:`${d}d ago`;const x=new Date(ms);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
+const aqTm=ms=>{const x=new Date(ms),z=n=>String(n).padStart(2,"0");return `${x.getFullYear()}-${z(x.getMonth()+1)}-${z(x.getDate())} ${z(x.getHours())}:${z(x.getMinutes())}`};
+const aqStL=s=>s==="answered"?aqL("تم الرد","Answered"):s==="closed"?aqL("مغلق","Closed"):aqL("بانتظار الرد","Awaiting reply");
+const aqErr=e=>({rate:aqL("محاولات كثيرة، حاول بعد قليل","Too many requests, try again later"),busy:aqL("الخدمة مشغولة، حاول لاحقاً","Service busy, try later"),short:aqL("النص قصير جداً","Text is too short"),fields:aqL("اكتب الاسم والجهة","Enter your name and organization"),closed:aqL("هذا الاستفسار مغلق","This inquiry is closed"),limit:aqL("وصلت الحد الأقصى للرسائل في هذا الاستفسار","Message limit reached for this inquiry"),auth:aqL("لم يتم التحقق من صلاحية المسؤول","Admin access could not be verified"),net:aqL("تعذّر الاتصال، تأكد من الإنترنت","Connection failed, check your internet")}[e]||aqL("حدث خطأ، حاول مرة ثانية","Something went wrong, try again"));
+async function aqApi(p,body,auth){let r;try{r=await fetch(ASKU+p,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},auth?{Authorization:"Bearer "+auth}:{}),body:JSON.stringify(body||{})})}catch(e){throw new Error("net")}
+ let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error)throw new Error(j.error||"server");return j}
+async function aqSess(force){if(!force&&AQ.sess&&AQ.sess.exp>Date.now()+60000)return AQ.sess.s;
+ if(!force){try{const c=JSON.parse(sessionStorage.getItem("labaqs")||"null");if(c&&c.exp>Date.now()+60000){AQ.sess=c;return c.s}}catch(e){}}
+ const g=guessCfg();if(!ghOk(g))throw new Error("nogh");const j=await aqApi("/admin/login",{token:g.token});AQ.sess={s:j.s,exp:j.exp};try{sessionStorage.setItem("labaqs",JSON.stringify(AQ.sess))}catch(e){}return j.s}
+async function aqAdm(p,body){try{return await aqApi(p,body,await aqSess())}catch(e){if(e.message==="auth"){return await aqApi(p,body,await aqSess(true))}throw e}}
+function aqBadge(){const b=$("waf").querySelector(".bd2");if(!b)return;let n=0;if(S.admin)n=AQ.open||0;else n=aqS().t.filter(x=>(x.na||0)>(x.seen||0)).length;b.textContent=n>99?"99+":n||"";b.classList.toggle("on",n>0)}
+async function aqPoll(){if(document.hidden)return;try{if(S.admin){if(!ghOk(guessCfg()))return;const j=await aqAdm("/admin/count");const was=AQ.open;AQ.open=j.open||0;aqBadge();if(AQ.open>was&&$("aqw").classList.contains("on")&&AQ.v==="inbox")aqInbox(true)}
+ else{const d=aqS();if(!d.t.length)return;const j=await aqApi("/mine",{t:d.t.map(x=>({id:x.id,key:x.key}))});const m={};j.t.forEach(x=>m[x.id]=x);d.t=d.t.filter(x=>!(m[x.id]&&m[x.id].gone));d.t.forEach(x=>{const s=m[x.id];if(s){x.st=s.status;x.up=s.updated;x.msgs=s.msgs;x.na=s.msgs.filter(y=>y.w==="a").length}});aqSave(d);aqBadge();
+  if($("aqw").classList.contains("on")){if(AQ.v==="mine")aqDraw();else if(AQ.v==="thread"&&AQ.cur){const t=d.t.find(x=>x.id===AQ.cur);if(t&&t.msgs&&t.msgs.length!==AQ.nm)aqDraw()}}}}catch(e){}}
+function aqShell(){if($("aqw"))return;const w=document.createElement("div");w.className="aqw";w.id="aqw";w.innerHTML=`<div class="aqbk" id="aqbk"></div><div class="aqp" role="dialog" aria-modal="true"><div class="aqh"><div class="aqhr" id="aqhr"></div></div><div class="aqtabs" id="aqtabs"></div><div class="aqb" id="aqb"></div><div class="aqf" id="aqf" hidden></div></div>`;document.body.appendChild(w);$("aqbk").onclick=aqClose}
+function aqClose(){const w=$("aqw");if(w)w.classList.remove("on")}
+function askOpen(o){o=o||{};aqShell();AQ.ref=o.ref||"";if(S.admin){AQ.v="inbox"}else{const d=aqS();AQ.v=o.ref?"new":(d.t.some(x=>(x.na||0)>(x.seen||0))?"mine":"new")}$("aqw").dir=S.lang==="ar"?"rtl":"ltr";$("aqw").classList.add("on");aqDraw();aqPoll()}
+function aqHead(title,sub,back){$("aqhr").innerHTML=`${back?`<button class="aqbk2" type="button" id="aqback" aria-label="back">${aqI.back}</button>`:`<span class="aqav">${aqI.chat}</span>`}<span class="aqht"><b>${title}</b><small>${sub}</small></span><button class="aqx" type="button" id="aqx" aria-label="close">${aqI.x}</button>`;$("aqx").onclick=aqClose;if(back)$("aqback").onclick=back}
+function aqDraw(){const B=$("aqb"),F=$("aqf"),Tb=$("aqtabs");F.hidden=true;F.innerHTML="";
+ if(S.admin){Tb.style.display="none";if(AQ.v==="athread")return aqAThread();return aqInbox()}
+ const d=aqS(),un=d.t.filter(x=>(x.na||0)>(x.seen||0)).length;
+ if(AQ.v==="thread")return aqThread();
+ Tb.style.display="";Tb.innerHTML=`<button type="button" data-v="new" class="${AQ.v==="new"||AQ.v==="ok"?"on":""}">${aqL("استفسار جديد","New inquiry")}</button><button type="button" data-v="mine" class="${AQ.v==="mine"?"on":""}">${aqL("استفساراتي","My inquiries")}<em>${un||""}</em></button>`;
+ Tb.querySelectorAll("button").forEach(b=>b.onclick=()=>{AQ.v=b.dataset.v;aqDraw()});
+ aqHead(aqL("اسأل المختبر","Ask the Lab"),`<i></i>${aqL("نرد عليك هنا داخل البرنامج","We reply right here in the app")}`);
+ if(AQ.v==="ok"){B.innerHTML=`<div class="aqok"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div><h4>${aqL("وصل استفسارك","Your inquiry was sent")}</h4><p>${aqL("رقم الاستفسار","Inquiry number")}</p><span class="no" dir="ltr">#${esc(String(AQ.last||"").toUpperCase())}</span><p>${aqL("راح يظهر لك الرد في «استفساراتي» مع تنبيه على زر «اسأل المختبر» من نفس هذا الجهاز.","The reply will appear under “My inquiries”, with a badge on the “Ask the Lab” button on this same device.")}</p><button class="aqgo" type="button" id="aqgm" style="width:100%;margin-top:14px">${aqL("عرض استفساراتي","View my inquiries")}</button></div>`;$("aqgm").onclick=()=>{AQ.v="mine";aqDraw()};return}
+ if(AQ.v==="mine"){if(!d.t.length){B.innerHTML=`<div class="aqmt">${aqI.box}<div>${aqL("ما عندك استفسارات للحين.<br>اكتب سؤالك وراح يوصل لفريق المختبر.","No inquiries yet.<br>Write your question and it will reach the lab team.")}</div></div>`;return}
+  B.innerHTML=d.t.slice().sort((a,b)=>(b.up||b.at)-(a.up||a.at)).map(x=>{const nw=(x.na||0)>(x.seen||0),st=x.st||"open";return `<button type="button" class="aqcard ${nw?"nw":""}" data-id="${esc(x.id)}"><div class="aqct">${nw?'<i class="aqdot"></i>':""}<span class="aqst ${st}">${aqStL(st)}</span><time>${aqAgo(x.up||x.at)}</time></div><div class="aqpv">${esc(x.q||"")}</div></button>`}).join("");
+  B.querySelectorAll(".aqcard").forEach(c=>c.onclick=()=>{AQ.cur=c.dataset.id;AQ.v="thread";aqDraw()});return}
+ const me=d.me||{};
+ B.innerHTML=`<form class="aqfm" id="aqfm" novalidate>${AQ.ref?`<div class="aqref"><span>🧪 ${aqL("بخصوص تحليل:","About test:")} <bdi dir="ltr">${esc(AQ.ref)}</bdi></span><button type="button" id="aqrx" aria-label="remove">×</button></div>`:""}
+ <div class="aqr2"><div><label>${aqL("الاسم","Name")}</label><input id="aqn" maxlength="60" autocomplete="name" value="${esc(me.name||"")}"></div><div><label>${aqL("القسم","Department")} <i>${aqL("(اختياري)","(optional)")}</i></label><input id="aqd" maxlength="60" value="${esc(me.dept||"")}"></div></div>
+ <div><label>${aqL("المستشفى / الجهة","Hospital / organization")}</label><input id="aqo" maxlength="80" autocomplete="organization" value="${esc(me.org||"")}"></div>
+ <div><label>${aqL("استفسارك","Your question")}</label><textarea id="aqq" maxlength="1500" placeholder="${aqL("اكتب سؤالك هنا…","Type your question here…")}"></textarea><div class="aqcnt"><span></span><span id="aqc" dir="ltr">0 / 1500</span></div></div>
+ <input class="aqhp" id="aqhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <div class="aqnote"><span>🔒</span><span>${aqL("لا تكتب أي بيانات تخص مريض (اسم، رقم ملف، رقم هوية).","Do not include any patient data (name, file number, ID number).")}</span></div>
+ <div class="aqerr" id="aqe"></div>
+ <button class="aqgo" type="submit" id="aqgo">${aqI.send}<span>${aqL("إرسال الاستفسار","Send inquiry")}</span></button></form>`;
+ if(AQ.ref)$("aqrx").onclick=()=>{AQ.ref="";aqDraw()};
+ $("aqq").oninput=()=>{$("aqc").textContent=$("aqq").value.length+" / 1500";$("aqe").textContent=""};
+ $("aqfm").onsubmit=async e=>{e.preventDefault();if(AQ.busy)return;const name=$("aqn").value.trim(),org=$("aqo").value.trim(),dept=$("aqd").value.trim(),q=$("aqq").value.trim(),E=$("aqe");
+  if(!name||!org){E.textContent=aqErr("fields");return}if(q.length<5){E.textContent=aqL("اكتب استفسارك أولاً","Please write your question first");return}
+  AQ.busy=true;$("aqgo").disabled=true;try{const j=await aqApi("/ask",{name,org,dept,q,ref:AQ.ref,lang:S.lang,hp:$("aqhp").value});const s=aqS();s.me={name,org,dept};s.t.unshift({id:j.id,key:j.key,q,at:j.at,up:j.at,st:"open",na:0,seen:0,msgs:[{w:"u",x:q,at:j.at}]});s.t=s.t.slice(0,30);aqSave(s);AQ.last=j.id;AQ.ref="";AQ.v="ok";aqDraw()}catch(x){E.textContent=aqErr(x.message)}finally{AQ.busy=false;const g=$("aqgo");if(g)g.disabled=false}}}
+function aqBub(m,mine,who){return `<div class="aqm ${mine?"me":"ot"}">${!mine&&who?`<span class="who">${who}</span>`:""}${esc(m.x)}<time dir="ltr">${aqTm(m.at)}</time></div>`}
+function aqThread(){const B=$("aqb"),F=$("aqf"),d=aqS(),t=d.t.find(x=>x.id===AQ.cur);$("aqtabs").style.display="none";if(!t){AQ.v="mine";return aqDraw()}
+ const st=t.st||"open",ms=t.msgs||[{w:"u",x:t.q,at:t.at}];AQ.nm=ms.length;t.seen=t.na||0;aqSave(d);aqBadge();
+ aqHead(`${aqL("استفسار","Inquiry")} <bdi dir="ltr">#${esc(t.id.toUpperCase())}</bdi>`,`<span class="aqst ${st}">${aqStL(st)}</span>`,()=>{AQ.v="mine";aqDraw()});
+ B.innerHTML=`<div class="aqmsgs">${ms.map(m=>aqBub(m,m.w==="u",aqL("فريق المختبر","Lab team"))).join("")}</div>${st==="open"?`<div class="aqwait">${aqL("وصل استفسارك وراح يرد عليك فريق المختبر هنا.","Your inquiry was received; the lab team will reply here.")}</div>`:""}`;B.scrollTop=B.scrollHeight;
+ if(st!=="closed"){F.hidden=false;F.innerHTML=`<textarea id="aqfx" rows="1" maxlength="1500" placeholder="${aqL("اكتب متابعة…","Write a follow-up…")}"></textarea><button class="aqsend" type="button" id="aqfs" aria-label="send">${aqI.send}</button>`;
+  $("aqfs").onclick=async()=>{const x=$("aqfx").value.trim();if(x.length<2||AQ.busy)return;AQ.busy=true;$("aqfs").disabled=true;try{const j=await aqApi("/follow",{id:t.id,key:t.key,x});const s=aqS(),u=s.t.find(y=>y.id===t.id);if(u){u.msgs=(u.msgs||[]).concat([{w:"u",x,at:j.at}]);u.st="open";u.up=j.at;aqSave(s)}aqDraw()}catch(e){toast(aqErr(e.message))}finally{AQ.busy=false;const b=$("aqfs");if(b)b.disabled=false}}}}
+async function aqInbox(quiet){const B=$("aqb");AQ.v="inbox";aqHead(aqL("صندوق الاستفسارات","Inquiries inbox"),`<i></i>${aqL("وضع المسؤول","Admin mode")}`);
+ if(!ghOk(guessCfg())){B.innerHTML=`<div class="aqmt">${aqI.box}<div>${aqL("لعرض الاستفسارات اربط النشر (GitHub) من هذا الجهاز أولاً.","To view inquiries, connect publishing (GitHub) on this device first.")}</div><button class="aqgo" type="button" id="aqcg" style="margin:16px auto 0;padding:0 22px">${aqL("ربط النشر","Connect publishing")}</button></div>`;$("aqcg").onclick=()=>{aqClose();connectGH(false)};return}
+ if(!quiet||!AQ.list)B.innerHTML=AQ.list?B.innerHTML:`<div class="aqld"><i></i></div>`;
+ try{const j=await aqAdm("/admin/list");AQ.list=j.t;AQ.open=j.t.filter(x=>x.status==="open").length;aqBadge()}catch(e){B.innerHTML=`<div class="aqmt">${aqErr(e.message)}</div>`;return}
+ if(AQ.v!=="inbox")return;const L=AQ.list,c={open:L.filter(x=>x.status==="open").length,answered:L.filter(x=>x.status==="answered").length,closed:L.filter(x=>x.status==="closed").length};
+ const sh=AQ.flt==="all"?L:L.filter(x=>x.status===AQ.flt);
+ B.innerHTML=`<div class="aqchips">${[["open",aqL("جديدة","New")],["answered",aqL("تم الرد","Answered")],["closed",aqL("مغلقة","Closed")],["all",aqL("الكل","All")]].map(([k,l])=>`<button type="button" data-f="${k}" class="${AQ.flt===k?"on":""}">${l} · ${k==="all"?L.length:c[k]}</button>`).join("")}</div>`+
+ (sh.length?sh.map(x=>`<button type="button" class="aqcard ${x.status==="open"?"nw":""}" data-id="${esc(x.id)}"><div class="aqct">${x.status==="open"?'<i class="aqdot"></i>':""}<b>${esc(x.name||"—")}</b><time>${aqAgo(x.updated)}</time></div><div class="aqmeta">${esc(x.org||"")}${x.dept?" · "+esc(x.dept):""}${x.ref?` · 🧪 <bdi dir="ltr">${esc(x.ref)}</bdi>`:""}</div><div class="aqpv">${x.lastw==="a"?"↩ ":""}${esc(x.last||"")}</div></button>`).join(""):`<div class="aqmt">${aqI.box}<div>${aqL("لا توجد استفسارات هنا","No inquiries here")}</div></div>`);
+ B.querySelectorAll(".aqchips button").forEach(b=>b.onclick=()=>{AQ.flt=b.dataset.f;aqInbox(true)});
+ B.querySelectorAll(".aqcard").forEach(k=>k.onclick=()=>{AQ.cur=k.dataset.id;AQ.v="athread";aqDraw()})}
+async function aqAThread(){const B=$("aqb"),F=$("aqf"),id=AQ.cur;aqHead(`${aqL("استفسار","Inquiry")} <bdi dir="ltr">#${esc(String(id).toUpperCase())}</bdi>`,`<i></i>${aqL("وضع المسؤول","Admin mode")}`,()=>{AQ.v="inbox";aqDraw()});B.innerHTML=`<div class="aqld"><i></i></div>`;
+ let j;try{j=await aqAdm("/admin/thread",{id})}catch(e){B.innerHTML=`<div class="aqmt">${aqErr(e.message)}</div>`;return}if(AQ.v!=="athread"||AQ.cur!==id)return;const t=j.t;
+ B.innerHTML=`<div class="aqinfo"><b>${esc(t.name||"—")}</b> <span class="aqst ${t.status}" style="margin-inline-start:6px">${aqStL(t.status)}</span><br>${esc(t.org||"")}${t.dept?" · "+esc(t.dept):""}${t.ref?`<br>🧪 <bdi dir="ltr">${esc(t.ref)}</bdi>`:""}<br><small dir="ltr">${aqTm(t.created)}</small></div><div class="aqmsgs">${j.msgs.map(m=>aqBub(m,m.w==="a",esc(t.name||""))).join("")}</div>
+ <div class="aqacts"><button type="button" id="aqcl">${t.status==="closed"?aqL("إعادة فتح","Reopen"):aqL("إغلاق الاستفسار","Close inquiry")}</button><button type="button" class="dng" id="aqdl">${aqL("حذف","Delete")}</button></div>`;B.scrollTop=B.scrollHeight;
+ $("aqcl").onclick=async()=>{try{await aqAdm("/admin/status",{id,status:t.status==="closed"?"open":"closed"});AQ.list=null;AQ.v="inbox";aqDraw()}catch(e){toast(aqErr(e.message))}};
+ $("aqdl").onclick=()=>ask(aqL("حذف الاستفسار؟","Delete this inquiry?"),aqL("راح ينحذف نهائياً مع الردود.","It will be permanently removed with its replies."),aqL("حذف","Delete"),async()=>{try{await aqAdm("/admin/delete",{id});AQ.list=null;AQ.v="inbox";aqDraw()}catch(e){toast(aqErr(e.message))}});
+ F.hidden=false;F.innerHTML=`<textarea id="aqrx2" rows="2" maxlength="3000" placeholder="${aqL("اكتب الرد…","Write a reply…")}"></textarea><button class="aqsend" type="button" id="aqrs" aria-label="send">${aqI.send}</button>`;
+ $("aqrs").onclick=async()=>{const x=$("aqrx2").value.trim();if(!x||AQ.busy)return;AQ.busy=true;$("aqrs").disabled=true;try{await aqAdm("/admin/reply",{id,x});toast(aqL("تم إرسال الرد ✓","Reply sent ✓"));AQ.list=null;aqAThread();aqPoll()}catch(e){toast(aqErr(e.message))}finally{AQ.busy=false;const b=$("aqrs");if(b)b.disabled=false}}}
+/* wire up: floating button, test-detail button, polling */
+{const w=$("waf");w.setAttribute("aria-label","Ask the Lab");w.innerHTML=`<span class="wi">${aqI.chat}</span><span class="wl"><small data-t="wChat">${T("wChat")}</small><b data-t="aqBtn">${T("aqBtn")}</b></span><i class="bd2"></i>`;w.onclick=()=>askOpen();
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("aqw")&&$("aqw").classList.contains("on"))aqClose()});
+ setTimeout(aqPoll,3500);setInterval(aqPoll,75000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)aqPoll()});
+ const _a=admUI;admUI=function(){const r=_a.apply(this,arguments);try{if(!S.admin){AQ.open=0;AQ.list=null}aqBadge();setTimeout(aqPoll,800)}catch(e){}return r};aqBadge()}
 }
 </script>
 <script data-goatcounter="https://labtube.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
