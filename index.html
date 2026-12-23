@@ -2605,7 +2605,7 @@ html.pfhid *,html.pfhid *::before,html.pfhid *::after{animation-play-state:pause
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.68</span><span>Build <span id="bnum">20261223215000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.69</span><span>Build <span id="bnum">20261223224500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -2717,8 +2717,9 @@ const mtok=n=>[...new Set(String(n).toLowerCase().replace(/\*/g," ").replace(/[^
 function mrlMatch(t){if(!MRLT)return null;if(t._mmk===t.n)return t._mm;const A=mtok(t.n);let best=null,bs=0,tie=false;
  if(A.length)for(const m of MRLT){const B=m.k;if(!B.length)continue;const I=A.filter(x=>B.includes(x)).length;if(!I)continue;let sc=I/new Set([...A,...B]).size;if(I===A.length||I===B.length)sc=Math.max(sc,.85);if(sc>bs+1e-9){bs=sc;best=m.id;tie=false}else if(Math.abs(sc-bs)<1e-9)tie=true}
  const r=bs>=.6&&!tie?best:null;t._mmk=t.n;t._mm=r;return r}
+const wsplit=x=>norm(x).split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
 function prep(t){if(!SEC[t.s]){SEC[t.s]={ar:t.s,en:t.s,c:"#607d8b",x:1};try{if(!ORD.includes(t.s))ORD.push(t.s)}catch(e){}}if(t.mid||t.dest==="mrl"){const id=t.mid||t.mh||mrlMatch(t);t.mrlNA=!!(MRLT&&!id);t.mrlOff=!!(MRLV&&((id&&MRLV[id]===false)||t.mrlNA))}else{delete t.mrlOff;delete t.mrlNA}const a=AL.filter(([r])=>r.test(t.n)).map(x=>x[1]).join(" ");t.al=a;if(!SEC[t.s])t.s="chem";t.tb=(t.tb||[]).filter(k=>TUBE[k]);if(!t.tb.length)t.tb=["other"];t.sg=t.sg||[];t.rr=t.rr||[];
- t.hay=norm([t.n,t.sp,t.c,SEC[t.s].en,SEC[t.s].ar,a,t.sg.map(g=>SPG[g]?SPG[g].join(" "):"").join(" "),t.tb.map(k=>TUBE[k].ar+" "+TUBE[k].en).join(" "),isOff(t)?"متوقف غير متوفر unavailable":"",t.dest==="mrl"?"المختبر الاقليمي اقليمي mrl regional":"",(t.inc||[]).join(" ")].join(" "));t.nn=norm(t.n);return t}
+ t.hay=norm([t.n,t.sp,t.c,SEC[t.s].en,SEC[t.s].ar,a,t.sg.map(g=>SPG[g]?SPG[g].join(" "):"").join(" "),t.tb.map(k=>TUBE[k].ar+" "+TUBE[k].en).join(" "),isOff(t)?"متوقف غير متوفر unavailable":"",t.dest==="mrl"?"المختبر الاقليمي اقليمي mrl regional":"",(t.inc||[]).join(" ")].join(" "));t.nn=norm(t.n);t.w=wsplit(t.n);t.aw=wsplit(a+" "+(t.inc||[]).join(" "));t.cn=t.nn.replace(/[^a-z0-9\u0600-\u06ff]/g,"");t.ini=t.w.map(w=>w[0]).join("");t.ow=[...new Set(wsplit(t.hay))];return t}
 D.forEach(prep);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -2820,9 +2821,19 @@ function resr(){return `<svg class="rt resr" viewBox="0 -300 174 1060" direction
 const tubes=(t,f)=>{if(f&&/^ESR\b/i.test(t.n)&&t.tb.length===1&&t.tb[0]==="lav")return `<span class="tubes">${rtube("lav",vfmt(t.v))}${resr()}</span>`;if(f&&t.tb.length===1&&t.tb[0]==="vtm")return `<span class="tubes rc">${rvtm(vfmt(t.v))}</span>`;if(f&&/\b(hpv|hvs)\b|\bstd test\b/i.test(t.n))return `<span class="tubes rc">${ramies()}</span>`;if(f){const ks=t.tb,v=vfmt(t.v),sw=/swab/i.test(t.sp||"")&&!ks.includes("vtm")&&!ks.includes("other");if(sw&&ks.length===1&&ks[0]==="ster")return `<span class="tubes rc">${rswabComp()}</span>`;if(sw&&ks.every(k=>RTB[k]))return `<span class="tubes">${ks.map(k=>rtube(k,v)).join("")}${rswab()}</span>`;if(ks.length===1&&RTB[ks[0]])return `<span class="tubes rc">${rcomp(ks[0],v)}</span>`;return `<span class="tubes">${ks.map(k=>RTB[k]?rtube(k,v):tube(k,true)).join("")}</span>`}return `<span class="tubes">${t.tb.map(k=>tube(k,f)).join("")}</span>`};
 {const h=$("hero");for(let i=0;i<0;i++){const b=document.createElement("span");b.className="bub";const s=8+Math.random()*34;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*16}s`;h.prepend(b)}}
 /* filter */
-function base(skip){const toks=norm(S.q).split(" ").filter(Boolean);
- return D.filter(t=>VIS(t)&&(skip==="panel"||!S.panel||PK[S.panel].f(t))&&(skip==="sec"||S.sec==="all"||t.s===S.sec)&&(skip==="tb"||!S.tb||t.tb.includes(S.tb))&&(skip==="sp"||!S.sp||t.sg.includes(S.sp))&&(skip==="b"||!S.b||t.b===S.b)&&(!S.stat||t.st)&&(!S.so||t.so)&&(!S.hd||t.h)&&(!S.off||isOff(t))&&(!S.mrl||t.dest==="mrl")&&(!S.fav||favs.has(t.id))&&toks.every(k=>t.hay.includes(k)))}
-const score=t=>{const n=norm(S.q);return t.nn===n?0:t.nn.startsWith(n)?1:t.nn.includes(n)?2:3};
+/* ===== v69: smarter search — words, abbreviations, initials, compact form, typo fallback ===== */
+let QK=null,QS=new Map(),QF=false;
+function lev1(a,b,mx){if(Math.abs(a.length-b.length)>mx)return false;let p=[...Array(b.length+1).keys()];for(let x=1;x<=a.length;x++){const c=[x];let mn=x;for(let y=1;y<=b.length;y++){c[y]=Math.min(p[y]+1,c[y-1]+1,p[y-1]+(a[x-1]===b[y-1]?0:1));if(c[y]<mn)mn=c[y]}if(mn>mx)return false;p=c}return p[b.length]<=mx}
+function tokSc(t,k,fz){if(t.w.includes(k))return 1;if(t.aw.includes(k))return 1.5;if(t.w.some(w=>w.startsWith(k)))return 2;if(k.length>=3&&t.cn.startsWith(k))return 2.5;if(t.aw.some(w=>w.startsWith(k)))return 3;if(k.length>=2&&t.ini.startsWith(k))return 3.5;if(k.length>=3&&t.cn.includes(k))return k.length<5?6.5:5;if(t.ow.some(w=>w.startsWith(k)))return 6;
+ if(fz&&k.length>=4){const mx=k.length>=8?2:1;if(t.w.concat(t.aw).some(w=>w.length>=3&&lev1(k,w.slice(0,Math.max(k.length,Math.min(w.length,k.length+1))),mx)||lev1(k,w.slice(0,k.length),mx)))return 7}return 99}
+function qScore(t){const q=norm(S.q);if(QK!==q+"|"+QF){QK=q+"|"+QF;QS=new Map()}let v=QS.get(t.id);if(v!==undefined)return v;const toks=wsplit(q);if(!toks.length)v=0;else{v=0;for(const k of toks){const x=tokSc(t,k,QF);if(x>v)v=x;if(v>=99)break}if(v<99){const cq=q.replace(/[^a-z0-9\u0600-\u06ff]/g,"");if(t.nn===q||t.cn===cq)v=0;else if(t.nn.startsWith(q))v=Math.min(v,1.2)}}QS.set(t.id,v);return v}
+function base(skip){const hasQ=wsplit(S.q).length>0;
+ const F=t=>VIS(t)&&(skip==="panel"||!S.panel||PK[S.panel].f(t))&&(skip==="sec"||S.sec==="all"||t.s===S.sec)&&(skip==="tb"||!S.tb||t.tb.includes(S.tb))&&(skip==="sp"||!S.sp||t.sg.includes(S.sp))&&(skip==="b"||!S.b||t.b===S.b)&&(!S.stat||t.st)&&(!S.so||t.so)&&(!S.hd||t.h)&&(!S.off||isOff(t))&&(!S.mrl||t.dest==="mrl")&&(!S.fav||favs.has(t.id));
+ if(!hasQ)return D.filter(F);
+ QF=false;let all=D.filter(t=>qScore(t)<99);if(!all.length&&norm(S.q).length>=4){QF=true;all=D.filter(t=>qScore(t)<99)}
+ const short=norm(S.q).replace(/\s/g,"").length<5;if(short&&all.some(t=>qScore(t)<6.5))all=all.filter(t=>qScore(t)<6.5);
+ return all.filter(F)}
+const score=t=>qScore(t);
 const SEC0=JSON.parse(JSON.stringify(SEC)),ORD=Object.keys(SEC);function applySecs(){const cs=(typeof CFG!=="undefined"&&CFG&&CFG.secs)||{};Object.keys(SEC).forEach(k=>{if(!SEC0[k]&&!cs[k]&&!SEC[k].x)delete SEC[k]});Object.keys(SEC0).forEach(k=>SEC[k]=Object.assign({},SEC0[k],cs[k]||{}));Object.keys(cs).forEach(k=>{if(!SEC0[k])SEC[k]=Object.assign({},cs[k])});ORD.length=0;Object.keys(SEC0).forEach(k=>ORD.push(k));Object.keys(SEC).forEach(k=>{if(!SEC0[k])ORD.push(k)})}
 function list(){const r=base();
  if(S.sort===1)r.sort((a,b)=>a.n.localeCompare(b.n));
@@ -2951,7 +2962,7 @@ let si=-1;
 function sugg(){const box=$("sugg");if(!S.q||document.activeElement!==$("q")){box.classList.remove("on");return}
  const q=norm(S.q);const pm=q.length>=2?PANELS.filter(x=>norm(x.ali+" "+x.ab+" "+x.ar+" "+x.en).split(" ").some(w=>w.startsWith(q))).slice(0,3):[];
  const r=list().slice(0,pm.length?5:7);si=-1;if(!r.length&&!pm.length){box.classList.remove("on");return}
- box.innerHTML=(pm.length?`<div class="ph">${T("sPanels")}</div>`+pm.map(x=>`<button type="button" class="pp" data-panel="${x.k}" style="--c:${x.c}"><span class="gi">${pI(x.ic)}</span><span style="font-weight:700">${esc(x[S.lang])} <span class="lt" style="opacity:.6">(${esc(x.ab)})</span></span><small>${DV().filter(x.f).length} ${T("tests")}</small></button>`).join("")+(r.length?`<div class="ph">${T("sTests")}</div>`:""):"")+r.map(t=>`<button type="button" data-id="${t.id}">${tubes({tb:[t.tb[0]]})}<span class="lt" style="font-weight:600">${hl(t.n)}</span><small class="sgx"><span>${esc(specName(t))}</span><span class="${t.st?"sy":"sn"}">${t.st?"STAT":"No STAT"}</span></small></button>`).join("");box.classList.add("on")}
+ box.innerHTML=(pm.length?`<div class="ph">${T("sPanels")}</div>`+pm.map(x=>`<button type="button" class="pp" data-panel="${x.k}" style="--c:${x.c}"><span class="gi">${pI(x.ic)}</span><span style="font-weight:700">${esc(x[S.lang])} <span class="lt" style="opacity:.6">(${esc(x.ab)})</span></span><small>${DV().filter(x.f).length} ${T("tests")}</small></button>`).join("")+(r.length?`<div class="ph">${T("sTests")}</div>`:""):"")+r.map(t=>`<button type="button" data-id="${t.id}">${tubes({tb:[t.tb[0]]})}<span class="lt" style="font-weight:600">${hl(t.n)}</span><small class="sgx"><span>${esc(specName(t))}</span></small></button>`).join("");box.classList.add("on")}
 /* lang */
 function applyLang(){const ar=S.lang==="ar";document.documentElement.lang=S.lang;document.documentElement.dir=ar?"rtl":"ltr";document.documentElement.style.setProperty("--end",ar?"left":"right");
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));document.querySelectorAll("[data-h]").forEach(e=>e.innerHTML=T(e.dataset.h));document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=T(e.dataset.ph));
@@ -2976,7 +2987,7 @@ const bucketOf=h=>h===null||h===undefined?"na":h<=4?"b4":h<=24?"b24":h<=72?"b72"
 function tubesOf(c){c=(c||"").toLowerCase();const t=[];if(c.includes("light green"))t.push("lgreen");if(c.includes("dark green"))t.push("dgreen");if(c.includes("red top")||/\bred\b/.test(c))t.push("red");if(c.includes("lavender")||c.includes("edta")||c.includes("purple"))t.push("lav");if(c.includes("light blue")||c.includes("citrate"))t.push("lblue");if(c.includes("gray")||c.includes("grey")||c.includes("fluoride")||c.includes("oxalate"))t.push("gray");if(c.includes("streck")||c.includes("cfdna"))t.push("streck");if(c.includes("vtm"))t.push("vtm");if(c.includes("slide"))t.push("slide");if(c.includes("non-sterile")||c.includes("non sterile"))t.push("nonster");else if(c.includes("sterile"))t.push("ster");return [...new Set(t)].length?[...new Set(t)]:["other"]}
 function specsOf(s){s=(s||"").toLowerCase();const g=[];const P=[["serum",["serum"]],["plasma",["plasma"]],["wb",["whole blood"]],["urine",["urine"]],["csf",["csf"]],["fluid",["fluid"]],["stool",["stool"]],["tissue",["tissue"]],["swab",["swab"]],["bm",["bone marrow"]],["sputum",["sputum"]],["all",["all type"]]];
  for(const [k,w] of P)if(w.some(x=>s.includes(x)))g.push(k);if(!g.length&&/\bblood\b/.test(s))g.push("wb");return g}
-const strip=a=>a.map(({hay,nn,mrlOff,mrlNA,_mm,_mmk,al,...r})=>r);
+const strip=a=>a.map(({hay,nn,w,aw,cn,ini,ow,mrlOff,mrlNA,_mm,_mmk,al,...r})=>r);
 let CFG={"wa":[{"ar":"مختبر مستشفى النساء والولادة والأطفال","en":"MCH Hospital Laboratory","num":"966597000503","note":"للاستفسار عن التحاليل والعينات","noteEn":"Test & specimen inquiries"}],"notes":[]};
 const snap=()=>JSON.stringify({cfg:CFG,tests:strip(D)});
 function setData(x){const arr=Array.isArray(x)?x:(x&&x.tests)||[];if(x&&!Array.isArray(x)&&x.cfg)CFG=x.cfg;try{applySecs()}catch(e){}D.length=0;arr.forEach(r=>D.push(prep(r)));try{heroTxt()}catch(e){}}
@@ -3435,7 +3446,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261223215000";
+const BUILD="20261223224500";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
