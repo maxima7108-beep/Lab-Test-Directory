@@ -2605,7 +2605,7 @@ html.pfhid *,html.pfhid *::before,html.pfhid *::after{animation-play-state:pause
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.64</span><span>Build <span id="bnum">20261223213000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.65</span><span>Build <span id="bnum">20261223210000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -3435,7 +3435,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261223213000";
+const BUILD="20261223210000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -3925,8 +3925,8 @@ function aqDraw(){const B=$("aqb"),F=$("aqf"),Tb=$("aqtabs");F.hidden=true;F.inn
   B.querySelectorAll(".aqcard").forEach(c=>c.onclick=()=>{AQ.cur=c.dataset.id;AQ.v="thread";aqDraw()});return}
  const me=d.me||{};
  B.innerHTML=`<form class="aqfm" id="aqfm" novalidate>${AQ.ref?`<div class="aqref"><span>🧪 ${aqL("بخصوص تحليل:","About test:")} <bdi dir="ltr">${esc(AQ.ref)}</bdi></span><button type="button" id="aqrx" aria-label="remove">×</button></div>`:""}
- <div class="aqr2"><div><label>${aqL("الاسم","Name")}</label><input id="aqn" maxlength="60" autocomplete="name" value="${esc(me.name||"")}"></div><div><label>${aqL("القسم","Department")} <i>${aqL("(اختياري)","(optional)")}</i></label><input id="aqd" maxlength="60" value="${esc(me.dept||"")}"></div></div>
- <div><label>${aqL("المستشفى / الجهة","Hospital / organization")}</label><input id="aqo" maxlength="80" autocomplete="organization" value="${esc(me.org||"")}"></div>
+ <div class="aqr2"><div><label>${aqL("الاسم","Name")} <i>${aqL("(اختياري)","(optional)")}</i></label><input id="aqn" maxlength="60" autocomplete="name" value="${esc(me.name||"")}"></div><div><label>${aqL("القسم","Department")} <i>${aqL("(اختياري)","(optional)")}</i></label><input id="aqd" maxlength="60" value="${esc(me.dept||"")}"></div></div>
+ <div><label>${aqL("المستشفى / الجهة","Hospital / organization")} <i>${aqL("(اختياري)","(optional)")}</i></label><input id="aqo" maxlength="80" autocomplete="organization" value="${esc(me.org||"")}"></div>
  <div><label>${aqL("استفسارك","Your question")}</label><textarea id="aqq" maxlength="1500" placeholder="${aqL("اكتب سؤالك هنا…","Type your question here…")}"></textarea><div class="aqcnt"><span></span><span id="aqc" dir="ltr">0 / 1500</span></div></div>
  <input class="aqhp" id="aqhp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <div class="aqnote"><span>🔒</span><span>${aqL("لا تكتب أي بيانات تخص مريض (اسم، رقم ملف، رقم هوية).","Do not include any patient data (name, file number, ID number).")}</span></div>
@@ -3935,7 +3935,7 @@ function aqDraw(){const B=$("aqb"),F=$("aqf"),Tb=$("aqtabs");F.hidden=true;F.inn
  if(AQ.ref)$("aqrx").onclick=()=>{AQ.ref="";aqDraw()};
  $("aqq").oninput=()=>{$("aqc").textContent=$("aqq").value.length+" / 1500";$("aqe").textContent=""};
  $("aqfm").onsubmit=async e=>{e.preventDefault();if(AQ.busy)return;const name=$("aqn").value.trim(),org=$("aqo").value.trim(),dept=$("aqd").value.trim(),q=$("aqq").value.trim(),E=$("aqe");
-  if(!name||!org){E.textContent=aqErr("fields");return}if(q.length<5){E.textContent=aqL("اكتب استفسارك أولاً","Please write your question first");return}
+  if(q.length<5){E.textContent=aqL("اكتب استفسارك أولاً","Please write your question first");return}
   AQ.busy=true;$("aqgo").disabled=true;try{const j=await aqApi("/ask",{name,org,dept,q,ref:AQ.ref,lang:S.lang,hp:$("aqhp").value});const s=aqS();s.me={name,org,dept};s.t.unshift({id:j.id,key:j.key,q,at:j.at,up:j.at,st:"open",na:0,seen:0,msgs:[{w:"u",x:q,at:j.at}]});s.t=s.t.slice(0,30);aqSave(s);AQ.last=j.id;AQ.ref="";AQ.v="ok";aqDraw()}catch(x){E.textContent=aqErr(x.message)}finally{AQ.busy=false;const g=$("aqgo");if(g)g.disabled=false}}}
 function aqBub(m,mine,who){return `<div class="aqm ${mine?"me":"ot"}">${!mine&&who?`<span class="who">${who}</span>`:""}${esc(m.x)}<time dir="ltr">${aqTm(m.at)}</time></div>`}
 function aqThread(){const B=$("aqb"),F=$("aqf"),d=aqS(),t=d.t.find(x=>x.id===AQ.cur);$("aqtabs").style.display="none";if(!t){AQ.v="mine";return aqDraw()}
@@ -3951,12 +3951,12 @@ async function aqInbox(quiet){const B=$("aqb");AQ.v="inbox";aqHead(aqL("صندو
  if(AQ.v!=="inbox")return;const L=AQ.list,c={open:L.filter(x=>x.status==="open").length,answered:L.filter(x=>x.status==="answered").length,closed:L.filter(x=>x.status==="closed").length};
  const sh=AQ.flt==="all"?L:L.filter(x=>x.status===AQ.flt);
  B.innerHTML=`<div class="aqchips">${[["open",aqL("جديدة","New")],["answered",aqL("تم الرد","Answered")],["closed",aqL("مغلقة","Closed")],["all",aqL("الكل","All")]].map(([k,l])=>`<button type="button" data-f="${k}" class="${AQ.flt===k?"on":""}">${l} · ${k==="all"?L.length:c[k]}</button>`).join("")}</div>`+
- (sh.length?sh.map(x=>`<button type="button" class="aqcard ${x.status==="open"?"nw":""}" data-id="${esc(x.id)}"><div class="aqct">${x.status==="open"?'<i class="aqdot"></i>':""}<b>${esc(x.name||"—")}</b><time>${aqAgo(x.updated)}</time></div><div class="aqmeta">${esc(x.org||"")}${x.dept?" · "+esc(x.dept):""}${x.ref?` · 🧪 <bdi dir="ltr">${esc(x.ref)}</bdi>`:""}</div><div class="aqpv">${x.lastw==="a"?"↩ ":""}${esc(x.last||"")}</div></button>`).join(""):`<div class="aqmt">${aqI.box}<div>${aqL("لا توجد استفسارات هنا","No inquiries here")}</div></div>`);
+ (sh.length?sh.map(x=>`<button type="button" class="aqcard ${x.status==="open"?"nw":""}" data-id="${esc(x.id)}"><div class="aqct">${x.status==="open"?'<i class="aqdot"></i>':""}<b>${esc(x.name||aqL("بدون اسم","No name"))}</b><time>${aqAgo(x.updated)}</time></div><div class="aqmeta">${esc(x.org||"")}${x.dept?" · "+esc(x.dept):""}${x.ref?` · 🧪 <bdi dir="ltr">${esc(x.ref)}</bdi>`:""}</div><div class="aqpv">${x.lastw==="a"?"↩ ":""}${esc(x.last||"")}</div></button>`).join(""):`<div class="aqmt">${aqI.box}<div>${aqL("لا توجد استفسارات هنا","No inquiries here")}</div></div>`);
  B.querySelectorAll(".aqchips button").forEach(b=>b.onclick=()=>{AQ.flt=b.dataset.f;aqInbox(true)});
  B.querySelectorAll(".aqcard").forEach(k=>k.onclick=()=>{AQ.cur=k.dataset.id;AQ.v="athread";aqDraw()})}
 async function aqAThread(){const B=$("aqb"),F=$("aqf"),id=AQ.cur;aqHead(`${aqL("استفسار","Inquiry")} <bdi dir="ltr">#${esc(String(id).toUpperCase())}</bdi>`,`<i></i>${aqL("وضع المسؤول","Admin mode")}`,()=>{AQ.v="inbox";aqDraw()});B.innerHTML=`<div class="aqld"><i></i></div>`;
  let j;try{j=await aqAdm("/admin/thread",{id})}catch(e){B.innerHTML=`<div class="aqmt">${aqErr(e.message)}</div>`;return}if(AQ.v!=="athread"||AQ.cur!==id)return;const t=j.t;
- B.innerHTML=`<div class="aqinfo"><b>${esc(t.name||"—")}</b> <span class="aqst ${t.status}" style="margin-inline-start:6px">${aqStL(t.status)}</span><br>${esc(t.org||"")}${t.dept?" · "+esc(t.dept):""}${t.ref?`<br>🧪 <bdi dir="ltr">${esc(t.ref)}</bdi>`:""}<br><small dir="ltr">${aqTm(t.created)}</small></div><div class="aqmsgs">${j.msgs.map(m=>aqBub(m,m.w==="a",esc(t.name||""))).join("")}</div>
+ B.innerHTML=`<div class="aqinfo"><b>${esc(t.name||aqL("بدون اسم","No name"))}</b> <span class="aqst ${t.status}" style="margin-inline-start:6px">${aqStL(t.status)}</span><br>${esc(t.org||"")}${t.dept?" · "+esc(t.dept):""}${t.ref?`<br>🧪 <bdi dir="ltr">${esc(t.ref)}</bdi>`:""}<br><small dir="ltr">${aqTm(t.created)}</small></div><div class="aqmsgs">${j.msgs.map(m=>aqBub(m,m.w==="a",esc(t.name||aqL("السائل","Asker")))).join("")}</div>
  <div class="aqacts"><button type="button" id="aqcl">${t.status==="closed"?aqL("إعادة فتح","Reopen"):aqL("إغلاق الاستفسار","Close inquiry")}</button><button type="button" class="dng" id="aqdl">${aqL("حذف","Delete")}</button></div>`;B.scrollTop=B.scrollHeight;
  $("aqcl").onclick=async()=>{try{await aqAdm("/admin/status",{id,status:t.status==="closed"?"open":"closed"});AQ.list=null;AQ.v="inbox";aqDraw()}catch(e){toast(aqErr(e.message))}};
  $("aqdl").onclick=()=>ask(aqL("حذف الاستفسار؟","Delete this inquiry?"),aqL("راح ينحذف نهائياً مع الردود.","It will be permanently removed with its replies."),aqL("حذف","Delete"),async()=>{try{await aqAdm("/admin/delete",{id});AQ.list=null;AQ.v="inbox";aqDraw()}catch(e){toast(aqErr(e.message))}});
