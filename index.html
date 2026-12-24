@@ -1957,7 +1957,7 @@ html.oodon,html.oodon body{overflow:hidden!important}
 @keyframes oodup{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
 /* intro fan */
 .oodfan{position:relative;flex:none;width:clamp(220px,34vw,380px);height:min(50vh,400px)}
-.oodfan>div{position:absolute;bottom:0;left:50%;height:88%;transform-origin:50% 100%;--r:calc((var(--i) - 2)*14deg);transform:translateX(-50%) rotate(var(--r))}
+.oodfan>div{position:absolute;bottom:0;left:50%;height:88%;transform-origin:50% 100%;--r:calc((var(--i) - 3)*10.5deg);transform:translateX(-50%) rotate(var(--r))}
 .oodfan svg.rt{height:100%;width:auto;filter:drop-shadow(0 16px 20px rgba(0,0,0,.5))}
 .oods.in .oodfan>div{animation:oodfan 1.1s calc(var(--i)*.12s) cubic-bezier(.2,.9,.25,1.2) both}
 @keyframes oodfan{0%{opacity:0;transform:translateX(-50%) rotate(0) translateY(40px)}100%{opacity:1;transform:translateX(-50%) rotate(var(--r))}}
@@ -2605,7 +2605,7 @@ html.pfhid *,html.pfhid *::before,html.pfhid *::after{animation-play-state:pause
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.70</span><span>Build <span id="bnum">20261224093000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.71</span><span>Build <span id="bnum">20261224094000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -3446,7 +3446,7 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
 /* auto-update: reload when a newer build is online */
-const BUILD="20261224093000";
+const BUILD="20261224094000";
 if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
@@ -3857,7 +3857,7 @@ let el,cur=0,paused=false,built=false;
 const SL=()=>["intro",...ST.map((s,i)=>"s"+i),"bf","sum"];
 function rack(n){return ST.map((s,i)=>`<span class="${i<n?"d":i===n?"c":""}" style="--cap:${s.cap};--c:${s.c}"><i></i><b>${i+1}</b></span>`).join("")}
 function slide(id){
- if(id==="intro")return `<div class="oods oodi"><div class="oodfan">${["lblue","red","lgreen","lav","gray"].map((k,i)=>`<div style="--i:${i}">${rtube(k,"")}</div>`).join("")}</div>
+ if(id==="intro")return `<div class="oods oodi"><div class="oodfan">${["lblue","red","yel","lgreen","dgreen","lav","gray"].map((k,i)=>`<div style="--i:${i}">${rtube(k,"")}</div>`).join("")}</div>
   <div class="oodtxt"><span class="oodref">${tx("intR")}</span><h2>${tx("intT")}</h2>${ar()?`<p class="oode">${tx("intE")}</p>`:""}<p class="oodp">${tx("intP")}</p></div></div>`;
  if(id==="bf")return `<div class="oods oodbf"><div class="oodflow"><div class="f1"><div class="fv">${bfSvg()}</div><small>${tx("bf1")}</small></div><i class="ar"></i><div class="f2"><div class="fv">${discSvg()}</div><small>${tx("bf2")}</small></div><i class="ar"></i><div class="f3"><div class="fv">${rtube("lblue","")}</div><small>${tx("bf3")}</small></div></div>
   <div class="oodtxt"><span class="oodref">⚠︎</span><h3>${tx("bfT")}</h3><p class="oodp">${tx("bfP")}</p><p class="oodnote">${tx("bfS")}</p></div></div>`;
