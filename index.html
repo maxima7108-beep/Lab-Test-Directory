@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="lt-build" content="20261225120000">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -2608,7 +2609,7 @@ html.pfhid *,html.pfhid *::before,html.pfhid *::after{animation-play-state:pause
    </div>
    <button type="button" class="c3mail" id="c3mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><b class="em-l">Contact the Laboratory Director</b><small id="c3em">Bamealanazi@moh.gov.sa</small></span></button>
   </div>
-  <div class="vrow"><span class="ver"><i></i>Version 3.0.73</span><span>Build <span id="bnum">20261225113500</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
+  <div class="vrow"><span class="ver"><i></i>Version 3.0.74</span><span>Build <span id="bnum">20261225120000</span></span><span>Doc. KSMC-LAB-SOS-001-TD-01</span><span>Effective 01-01-2026</span><span>Review 01-01-2028</span></div>
   <div class="copy" dir="ltr"><b>Laboratory Department</b><span>King Salman bin Abdulaziz Medical City</span><small>© 2026</small></div>
 </footer>
 
@@ -3448,9 +3449,12 @@ function vmRowsBg(){const v=$("vmw2"),h=document.querySelector(".hphoto");if(!v)
   if(on){pn.innerHTML="";return}b.classList.add("on");b.setAttribute("aria-expanded","true");const ar=S.lang==="ar",D0=VMD[k],L=ar?D0.ar:D0.en,o=ar?D0.en:D0.ar;
   pn.innerHTML=`<article class="vmpc" data-k="${k}"><button type="button" class="vmx" aria-label="${ar?"إغلاق":"Close"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4>${esc(L.t)}${ar?`<small>${esc(o.t)}</small>`:""}</h4><p class="tx">${esc(L.p)}</p>${L.li?`<div class="gl">${L.li.map(it=>`<div><span>${VMI[it[0]]}</span><p style="margin:0"><b>${esc(it[1])}</b><em>${esc(it[2])}</em></p></div>`).join("")}</div>`:""}</article>`;
   const r=pn.getBoundingClientRect();if(r.bottom>innerHeight)pn.scrollIntoView({behavior:"smooth",block:"nearest"})})}
-/* auto-update: reload when a newer build is online */
-const BUILD="20261225113500";
-if(/^https?:$/.test(location.protocol)){fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD){let k="labreload"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(()=>{})}
+/* auto-update: light check (first bytes only), reload at most once per build and never mid-use */
+const BUILD="20261225120000";
+if(/^https?:$/.test(location.protocol)){let acted=false,want=null;const mark=()=>{acted=true};["pointerdown","keydown","touchstart","wheel"].forEach(e=>addEventListener(e,mark,{passive:true,capture:true}));
+ const go=()=>{if(!want)return;const v=want;want=null;try{if(localStorage.getItem("labreloaded")===v)return;localStorage.setItem("labreloaded",v)}catch(e){return}location.replace(location.pathname+"?v="+v+location.hash)};
+ const chk=()=>fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store",headers:{Range:"bytes=0-2999"}}).then(r=>r.ok?r.text():"").then(tx=>{const m=tx.match(/name="lt-build" content="(\d+)"/);if(m&&m[1]!==BUILD&&m[1]>BUILD){want=m[1];if(!acted&&!document.querySelector(".ood,.aqw.on,#mdl.on,.dr.on"))go()}}).catch(()=>{});
+ setTimeout(chk,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(want)go();else chk()}})}
 /* events */
 $("q").addEventListener("input",e=>setQ(e.target.value,"q"));$("q2").addEventListener("input",e=>setQ(e.target.value));
 $("q").addEventListener("focus",sugg);$("q").addEventListener("blur",()=>setTimeout(()=>$("sugg").classList.remove("on"),180));
