@@ -3,7 +3,22 @@
 *{box-sizing:border-box;margin:0}body{min-height:100vh;background:linear-gradient(#03113d,#0b45a4);color:#fff;font-family:MBA,system-ui,sans-serif;text-align:center;padding:22px 18px 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
 img{width:58px}h1{font-size:28px;font-weight:400}p{font:500 15px/1.4 system-ui,sans-serif;direction:ltr;opacity:.9}
 video{width:min(100%,360px);aspect-ratio:9/16;border-radius:22px;background:#03113d;box-shadow:0 16px 40px rgba(0,0,0,.4)}
-a{display:block;width:min(100%,360px);padding:13px;border-radius:16px;background:#ffcf5c;color:#041a55;text-decoration:none;font-size:23px}a small{display:block;font:700 14px system-ui,sans-serif}
-</style></head><body><img src="logo.svg" alt="LAB TUBE"><div><h1>ثبّت البرنامج على جوالك</h1><p>Add LAB TUBE to your phone</p></div>
-<video controls playsinline preload="metadata" poster="poster.jpg"><source src="lab-tube-install.mp4" type="video/mp4"></video>
-<a href="../">افتح البرنامج<small>Open the app</small></a></body></html>
+a.go{display:block;width:min(100%,360px);padding:13px;border-radius:16px;background:#ffcf5c;color:#041a55;text-decoration:none;font-size:23px}a.go small{display:block;font:700 14px system-ui,sans-serif}
+.sw{display:flex;gap:6px;padding:4px;border-radius:30px;background:rgba(255,255,255,.12)}.sw button{border:0;border-radius:26px;padding:7px 18px;background:none;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}.sw button.on{background:#fff;color:#041a55}
+body.en{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}body.en h1{font-size:26px;font-weight:700}body.en a.go{font:700 21px system-ui,sans-serif}
+</style></head><body><img src="logo.svg" alt="LAB TUBE">
+<div class="sw"><button id="bAr" lang="ar">عربي</button><button id="bEn">English</button></div>
+<div><h1 id="t">ثبّت البرنامج على جوالك</h1><p id="s">Add LAB TUBE to your phone</p></div>
+<video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="lab-tube-install.mp4" type="video/mp4"></video>
+<a class="go" id="g" href="../">افتح البرنامج<small>Open the app</small></a>
+<script>
+var T={ar:{d:'rtl',ti:'LAB TUBE | طريقة التثبيت',h:'ثبّت البرنامج على جوالك',s:'Add LAB TUBE to your phone',v:'lab-tube-install.mp4',p:'poster.jpg',g:'افتح البرنامج<small>Open the app</small>'},
+en:{d:'ltr',ti:'LAB TUBE | How to install',h:'Add LAB TUBE to your phone',s:'iPhone & Android — in a few simple steps',v:'en/lab-tube-install-en.mp4',p:'en/poster.jpg',g:'Open the app'}};
+function set(l){var x=T[l],v=document.getElementById('v');document.documentElement.lang=l;document.documentElement.dir=x.d;document.title=x.ti;document.body.className=l;
+document.getElementById('t').textContent=x.h;document.getElementById('s').textContent=x.s;document.getElementById('g').innerHTML=x.g;
+document.getElementById('bAr').className=l=='ar'?'on':'';document.getElementById('bEn').className=l=='en'?'on':'';
+if(v.getAttribute('data-l')!=l){v.setAttribute('data-l',l);v.poster=x.p;v.querySelector('source').src=x.v;v.load();}}
+var q=(location.search.match(/lang=(ar|en)/)||[])[1],n=(navigator.languages&&navigator.languages[0]||navigator.language||'ar').toLowerCase();
+set(q||(n.indexOf('ar')==0?'ar':'en'));
+document.getElementById('bAr').onclick=function(){set('ar')};document.getElementById('bEn').onclick=function(){set('en')};
+</script></body></html>
